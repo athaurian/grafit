@@ -12,6 +12,7 @@ DATASET = ROOT / "data" / "courses" / "ddp1.json"
 DM1_DATASET = ROOT / "data" / "courses" / "dm1.json"
 CALC1_DATASET = ROOT / "data" / "courses" / "calc1.json"
 PSD_DATASET = ROOT / "data" / "courses" / "psd.json"
+KOMBISTEK_DATASET = ROOT / "data" / "courses" / "kombistek.json"
 DM1_BUILDER = ROOT / "scripts" / "build_dm1_dataset.py"
 WRITTEN_DATE = re.compile(
     r"\b\d{1,2} (?:January|February|March|April|May|June|July|August|"
@@ -29,11 +30,17 @@ def test_dataset_shape():
 
 def test_discovery_ignores_the_schema_file():
     courses = discover_courses(ROOT / "data" / "courses")
-    assert set(courses) == {"calc1", "ddp1", "dm1", "psd"}
+    assert set(courses) == {"calc1", "ddp1", "dm1", "psd", "kombistek"}
 
 
 def test_scope_labels_do_not_restate_the_reviewed_date():
-    for path in (DATASET, DM1_DATASET, CALC1_DATASET, PSD_DATASET):
+    for path in (
+        DATASET,
+        DM1_DATASET,
+        CALC1_DATASET,
+        PSD_DATASET,
+        KOMBISTEK_DATASET,
+    ):
         raw = json.loads(path.read_text(encoding="utf-8"))
         scope = raw["course"]["source_scope_label"]
         assert not WRITTEN_DATE.search(scope), (path.name, scope)
@@ -116,7 +123,13 @@ def test_material_keys_match_reference_pointers():
 
 
 def test_supporting_materials_match_their_keys_and_kinds():
-    for path in (DATASET, DM1_DATASET, CALC1_DATASET, PSD_DATASET):
+    for path in (
+        DATASET,
+        DM1_DATASET,
+        CALC1_DATASET,
+        PSD_DATASET,
+        KOMBISTEK_DATASET,
+    ):
         raw = json.loads(path.read_text(encoding="utf-8"))
         for node in raw["nodes"]:
             reference = node["reference"]
@@ -204,6 +217,67 @@ def test_lab_references_are_normalized():
 def test_dm1_builder_matches_the_committed_dataset():
     builder = runpy.run_path(str(DM1_BUILDER))
     assert builder["build"]() == json.loads(DM1_DATASET.read_text(encoding="utf-8"))
+
+
+def test_kombistek_builder_matches_the_committed_dataset():
+    builder = runpy.run_path(str(ROOT / "scripts" / "build_kombistek_dataset.py"))
+    assert builder["build"]() == json.loads(
+        KOMBISTEK_DATASET.read_text(encoding="utf-8")
+    )
+
+
+def test_kombistek_schema_shape_and_weekly_order():
+    raw = json.loads(KOMBISTEK_DATASET.read_text(encoding="utf-8"))
+    assert set(raw) == {"schema_version", "course", "nodes", "edges"}
+    assert raw["schema_version"] == "1.0"
+    assert raw["course"]["id"] == "kombistek"
+    assert raw["course"]["code"] == "CSIM603291"
+    assert raw["course"]["name"] == "Business and Technical Communication"
+    assert len(raw["nodes"]) == 14
+    assert len(raw["edges"]) == 13
+    assert [node["week"] for node in raw["nodes"]] == [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+    ]
+    assert {node["sub_cpmk"] for node in raw["nodes"]} == {
+        "Sub-CPMK 1",
+        "Sub-CPMK 2",
+        "Sub-CPMK 3",
+        "Sub-CPMK 4",
+        "Sub-CPMK 5",
+        "Sub-CPMK 6",
+    }
+    titles = {node["id"]: node["title"] for node in raw["nodes"]}
+    assert titles["kombistek-w01-foundations"] == (
+        "Foundations of business communication and AI"
+    )
+    assert titles["kombistek-w15-presentation-review"] == (
+        "Presentation feedback and reflection"
+    )
+
+
+def test_kombistek_metadata_is_sanitized():
+    texts = (
+        KOMBISTEK_DATASET.read_text(encoding="utf-8"),
+        (ROOT / "scripts" / "build_kombistek_dataset.py").read_text(encoding="utf-8"),
+    )
+    for text in texts:
+        lowered = text.lower()
+        for marker in ("scele", "research/", ".pdf", "http://"):
+            assert marker not in lowered
+        assert re.search(r"\b(?:uts|uas)\b", lowered) is None
 
 
 def test_dm1_schema_shape_and_weekly_order():

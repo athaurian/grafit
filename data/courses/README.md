@@ -4,10 +4,11 @@ The course JSON files in this directory are generated artifacts. Edit the builde
 
 | Builder                          | Output                    |
 | :------------------------------- | :------------------------ |
-| `scripts/build_calc1_dataset.py` | `data/courses/calc1.json` |
-| `scripts/build_ddp1_dataset.py`  | `data/courses/ddp1.json`  |
-| `scripts/build_dm1_dataset.py`   | `data/courses/dm1.json`   |
-| `scripts/build_psd_dataset.py`   | `data/courses/psd.json`   |
+| `scripts/build_calc1_dataset.py`     | `data/courses/calc1.json`     |
+| `scripts/build_ddp1_dataset.py`      | `data/courses/ddp1.json`      |
+| `scripts/build_dm1_dataset.py`       | `data/courses/dm1.json`       |
+| `scripts/build_psd_dataset.py`       | `data/courses/psd.json`       |
+| `scripts/build_kombistek_dataset.py` | `data/courses/kombistek.json` |
 
 `data/courses/course.schema.json` is the authoritative definition of a course file. Each builder validates its dataset against that schema before writing the JSON file.
 
