@@ -3,13 +3,14 @@ name: deploy-site
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -40,6 +41,7 @@ jobs:
 
   build:
     needs: check
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
@@ -56,7 +58,7 @@ jobs:
         working-directory: web
         env:
           VITE_API_BASE_URL: https://optiplex.tail1e8f95.ts.net
-          VITE_BASE_PATH: /grafit-web/
+          VITE_BASE_PATH: /grafit/
         run: bun run build
 
       - name: Configure Pages
@@ -69,6 +71,7 @@ jobs:
 
   deploy:
     needs: build
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
