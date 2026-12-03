@@ -8,12 +8,13 @@ This guide covers the course data structure and curation workflow.
 
 ## Current datasets
 
-| Course                          | File         | Data state                                             |
-| :------------------------------ | :----------- | :----------------------------------------------------- |
-| DDP 1                           | `ddp1.json`  | Curated with published Study content                   |
-| Discrete Mathematics 1          | `dm1.json`   | Sanitized curated dataset with published Study content |
-| Calculus 1                      | `calc1.json` | Unverified archive with published public Study content |
-| Introduction to Digital Systems | `psd.json`   | Unverified archive with published public Study content |
+| Course                               | File             | Data state                                             |
+| :----------------------------------- | :--------------- | :----------------------------------------------------- |
+| DDP 1                                | `ddp1.json`      | Curated with published Study content                   |
+| Discrete Mathematics 1               | `dm1.json`       | Sanitized curated dataset with published Study content |
+| Calculus 1                           | `calc1.json`     | Unverified archive with published public Study content |
+| Introduction to Digital Systems      | `psd.json`       | Unverified archive with published public Study content |
+| Business and Technical Communication | `kombistek.json` | Unverified draft with published public Study content   |
 
 All archive references remain unaudited.
 
@@ -69,12 +70,13 @@ All archive references remain unaudited.
 
 ## Offline curation pipeline
 
-| Builder                          | Input                                              | Output                    |
-| :------------------------------- | :------------------------------------------------- | :------------------------ |
-| `scripts/build_ddp1_dataset.py`  | Local research metadata and authored Study content | `data/courses/ddp1.json`  |
-| `scripts/build_dm1_dataset.py`   | Reviewed sanitized metadata                        | `data/courses/dm1.json`   |
-| `scripts/build_calc1_dataset.py` | Local inventories and sidecars                     | `data/courses/calc1.json` |
-| `scripts/build_psd_dataset.py`   | Local inventories and sidecars                     | `data/courses/psd.json`   |
+| Builder                              | Input                                                | Output                        |
+| :----------------------------------- | :--------------------------------------------------- | :---------------------------- |
+| `scripts/build_ddp1_dataset.py`      | Local research metadata and authored Study content   | `data/courses/ddp1.json`      |
+| `scripts/build_dm1_dataset.py`       | Reviewed sanitized metadata                          | `data/courses/dm1.json`       |
+| `scripts/build_calc1_dataset.py`     | Local inventories and sidecars                       | `data/courses/calc1.json`     |
+| `scripts/build_psd_dataset.py`       | Local inventories and sidecars                       | `data/courses/psd.json`       |
+| `scripts/build_kombistek_dataset.py` | BRP weekly outline and authored public Study content | `data/courses/kombistek.json` |
 
 The builders write course JSON directly and run offline. Run a builder from the repository root with `uv run python scripts/<builder>.py` after its local inputs are in place.
 
@@ -89,7 +91,7 @@ The builders write course JSON directly and run offline. Run a builder from the 
 | Deck metadata            | DDP 1 slide indices and review date                    |
 | Public study source      | Verified citation, locator, and reuse terms            |
 
-Most builders read local inputs at build time. The Discrete Mathematics 1 builder stores curated mappings directly. Public Study sources are authored in each builder.
+Most builders read local inputs at build time. The Discrete Mathematics 1 and Kombistek builders store curated mappings directly. Public Study sources are authored in each builder.
 
 ## Material identity
 

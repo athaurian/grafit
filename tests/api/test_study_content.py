@@ -20,6 +20,7 @@ COURSE_FILES = {
     "dm1": COURSE_DIR / "dm1.json",
     "calc1": COURSE_DIR / "calc1.json",
     "psd": COURSE_DIR / "psd.json",
+    "kombistek": COURSE_DIR / "kombistek.json",
 }
 MINIMUM_COUNTS = {"readings": 2, "exercises": 2, "recommended": 1}
 
