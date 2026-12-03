@@ -1,0 +1,1549 @@
+{
+  "schema_version": "1.0",
+  "course": {
+    "id": "kombistek",
+    "code": "CSIM603291",
+    "name": "Business and Technical Communication",
+    "term": "Odd Semester 2026/2027",
+    "reviewed_on": "2026-12-03",
+    "source_scope_label": "BRP Kombistek 2026, weekly schedule, and public Study sources. Local lecture files are mapped only as unpublished material pointers.",
+    "audit_status": "Not Audited",
+    "publication_status": "pending_confirmation",
+    "data_tier": "development_unverified",
+    "unassigned_materials": [],
+    "bibliography": [
+      {
+        "id": "saylor-bcs",
+        "kind": "open_textbook",
+        "title": "Business Communication for Success",
+        "authors": [
+          "Scott McLean"
+        ],
+        "year": 2012,
+        "publisher": "Saylor Academy",
+        "url": "https://saylordotorg.github.io/text_business-communication-for-success/",
+        "publication_ready": true
+      },
+      {
+        "id": "purdue-owl",
+        "kind": "website",
+        "title": "Purdue Online Writing Lab",
+        "authors": [
+          "Purdue University"
+        ],
+        "publisher": "Purdue University",
+        "url": "https://owl.purdue.edu/owl/purdue_owl.html",
+        "publication_ready": true
+      },
+      {
+        "id": "google-tech-writing",
+        "kind": "course_notes",
+        "title": "Technical Writing Courses",
+        "authors": [
+          "Google"
+        ],
+        "publisher": "Google for Developers",
+        "url": "https://developers.google.com/tech-writing",
+        "publication_ready": true
+      },
+      {
+        "id": "kombistek-ai-case",
+        "kind": "website",
+        "title": "AI in business communication education",
+        "authors": [
+          "Georgia State University"
+        ],
+        "publisher": "Georgia State University",
+        "url": "https://sites.gsu.edu/lt8000-2020/instructional-design-cases-in-various-settings/sp-2026-the-use-of-ai-in-business-communication-education-t-forbes",
+        "publication_ready": true
+      },
+      {
+        "id": "bovee-thill",
+        "kind": "book",
+        "title": "Business Communication Today",
+        "authors": [
+          "Courtland Bovee",
+          "John Thill"
+        ],
+        "edition": "14th",
+        "year": 2018,
+        "publisher": "Pearson",
+        "publication_ready": false
+      },
+      {
+        "id": "kombistek-video-recipe",
+        "kind": "video",
+        "title": "The recipe for great communication",
+        "publisher": "YouTube",
+        "url": "https://www.youtube.com/watch?v=qFWsTsvJ8Xw",
+        "publication_ready": true
+      },
+      {
+        "id": "kombistek-video-planning",
+        "kind": "video",
+        "title": "Planning business messages",
+        "publisher": "YouTube",
+        "url": "https://www.youtube.com/watch?v=L-L6n7bjo0Y",
+        "publication_ready": true
+      },
+      {
+        "id": "kombistek-video-completing",
+        "kind": "video",
+        "title": "Completing business messages",
+        "publisher": "YouTube",
+        "url": "https://www.youtube.com/watch?v=TYRFa8mc-lw",
+        "publication_ready": true
+      },
+      {
+        "id": "kombistek-video-verbal",
+        "kind": "video",
+        "title": "Verbal and non-verbal communication",
+        "publisher": "YouTube",
+        "url": "https://www.youtube.com/watch?v=Nhg1_6NdDfo",
+        "publication_ready": true
+      },
+      {
+        "id": "kombistek-video-social",
+        "kind": "video",
+        "title": "How to use social media for business",
+        "publisher": "YouTube",
+        "url": "https://www.youtube.com/watch?v=rKtijMCqmvM",
+        "publication_ready": true
+      },
+      {
+        "id": "kombistek-video-email",
+        "kind": "video",
+        "title": "Writing an effective business email",
+        "publisher": "YouTube",
+        "url": "https://www.youtube.com/watch?v=amJZXjxnhTI",
+        "publication_ready": true
+      },
+      {
+        "id": "kombistek-video-persuasive",
+        "kind": "video",
+        "title": "Writing persuasive messages",
+        "publisher": "YouTube",
+        "url": "https://www.youtube.com/watch?v=3tdCt2cJxco",
+        "publication_ready": true
+      },
+      {
+        "id": "kombistek-video-research",
+        "kind": "video",
+        "title": "Finding and evaluating sources",
+        "publisher": "YouTube",
+        "url": "https://youtu.be/6aQngN8ml9o",
+        "publication_ready": true
+      },
+      {
+        "id": "kombistek-video-reports",
+        "kind": "video",
+        "title": "Writing proposals",
+        "publisher": "YouTube",
+        "url": "https://youtu.be/moJNIbsjgI4",
+        "publication_ready": true
+      },
+      {
+        "id": "kombistek-video-presentations",
+        "kind": "video",
+        "title": "31 creative presentation ideas",
+        "publisher": "YouTube",
+        "url": "https://youtu.be/BuB7IhWZnJs",
+        "publication_ready": true
+      },
+      {
+        "id": "kombistek-video-careers",
+        "kind": "video",
+        "title": "How to write a powerful CV",
+        "publisher": "YouTube",
+        "url": "https://youtu.be/uG2aEh5xBJE",
+        "publication_ready": true
+      },
+      {
+        "id": "kombistek-video-interviews",
+        "kind": "video",
+        "title": "Applying and interviewing for employment",
+        "publisher": "YouTube",
+        "url": "https://youtu.be/KdXxGicdFe0",
+        "publication_ready": true
+      },
+      {
+        "id": "kombistek-video-enhancing",
+        "kind": "video",
+        "title": "How to avoid death by PowerPoint",
+        "publisher": "YouTube",
+        "url": "https://www.youtube.com/watch?v=Iwpi1Lm6dFo",
+        "publication_ready": true
+      },
+      {
+        "id": "kombistek-video-improve",
+        "kind": "video",
+        "title": "How to improve your business communication",
+        "publisher": "YouTube",
+        "url": "https://www.youtube.com/watch?v=SSgOiUNxlOA",
+        "publication_ready": true
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "id": "kombistek-w01-foundations",
+      "week": 1,
+      "sub_cpmk": "Sub-CPMK 1",
+      "title": "Foundations of business communication and AI",
+      "prerequisites": [],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [],
+        "slide_numbers_by_key": {},
+        "question_codes": [],
+        "provenance": "BRP and schedule; local lecture material is recorded as an unpublished pointer.",
+        "location_label": "Kombistek course archive",
+        "publication_ready": false,
+        "material_keys": [
+          "material:kombistek-w01-foundations"
+        ],
+        "supporting_materials": [
+          {
+            "key": "material:kombistek-w01-foundations",
+            "title": "Foundations of business communication and AI",
+            "kind": "material"
+          }
+        ]
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "kombistek-w01-read-foundations",
+            "title": "Why business communication matters",
+            "bibliography_id": "saylor-bcs",
+            "locator": "Chapter 1, Sections 1.1-1.2",
+            "url": "https://saylordotorg.github.io/text_business-communication-for-success/s05-effective-business-communicati.html",
+            "note": "Connect communication skills to credibility and career outcomes.",
+            "publication_ready": true
+          },
+          {
+            "id": "kombistek-w01-read-context",
+            "title": "Communication context and professional responsibilities",
+            "bibliography_id": "saylor-bcs",
+            "locator": "Chapter 1, Sections 1.3-1.4",
+            "url": "https://saylordotorg.github.io/text_business-communication-for-success/s05-effective-business-communicati.html",
+            "note": "Compare communication contexts and the responsibilities of a communicator.",
+            "publication_ready": true
+          },
+          {
+            "id": "kombistek-w01-read-ai",
+            "title": "Artificial intelligence in business communication",
+            "bibliography_id": "kombistek-ai-case",
+            "locator": "Case overview",
+            "url": "https://sites.gsu.edu/lt8000-2020/instructional-design-cases-in-various-settings/sp-2026-the-use-of-ai-in-business-communication-education-t-forbes",
+            "note": "Review how generative AI changes drafting, revision, and audience analysis.",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "kombistek-w01-ex-communication-model",
+            "title": "Communication model exercises",
+            "kind": "textbook",
+            "bibliography_id": "saylor-bcs",
+            "locator": "Section 1.2 Exercises",
+            "url": "https://saylordotorg.github.io/text_business-communication-for-success/s05-effective-business-communicati.html",
+            "note": "Identify the components and models of communication.",
+            "publication_ready": true
+          },
+          {
+            "id": "kombistek-w01-ex-responsibilities",
+            "title": "Professional communicator exercises",
+            "kind": "textbook",
+            "bibliography_id": "saylor-bcs",
+            "locator": "Section 1.4 Exercises",
+            "url": "https://saylordotorg.github.io/text_business-communication-for-success/s05-effective-business-communicati.html",
+            "note": "Apply preparation, organization, clarity, and ethics to a message.",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "kombistek-w01-rec-recipe",
+            "title": "The recipe for great communication",
+            "bibliography_id": "kombistek-video-recipe",
+            "url": "https://www.youtube.com/watch?v=qFWsTsvJ8Xw",
+            "note": "Use the video as a short introduction to the course theme.",
+            "publication_ready": true
+          }
+        ],
+        "materials": [
+          {
+            "key": "material:kombistek-w01-foundations",
+            "publication_ready": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "kombistek-w02-writing-process",
+      "week": 2,
+      "sub_cpmk": "Sub-CPMK 1",
+      "title": "The three-step writing process",
+      "prerequisites": [
+        "kombistek-w01-foundations"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [],
+        "slide_numbers_by_key": {},
+        "question_codes": [],
+        "provenance": "BRP and schedule; local lecture material is recorded as an unpublished pointer.",
+        "location_label": "Kombistek course archive",
+        "publication_ready": false,
+        "material_keys": [
+          "material:kombistek-w02-writing-process"
+        ],
+        "supporting_materials": [
+          {
+            "key": "material:kombistek-w02-writing-process",
+            "title": "The three-step writing process",
+            "kind": "material"
+          }
+        ]
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "kombistek-w02-read-preparation",
+            "title": "Planning checklist for business messages",
+            "bibliography_id": "saylor-bcs",
+            "locator": "Chapter 5, Sections 5.1-5.2",
+            "url": "https://saylordotorg.github.io/text_business-communication-for-success/s09-writing-preparation.html",
+            "note": "Plan purpose, audience, channel, and timing before drafting.",
+            "publication_ready": true
+          },
+          {
+            "id": "kombistek-w02-read-drafting",
+            "title": "Organizing and drafting the message",
+            "bibliography_id": "saylor-bcs",
+            "locator": "Chapter 6, Sections 6.1-6.2",
+            "url": "https://saylordotorg.github.io/text_business-communication-for-success/s10-writing.html",
+            "note": "Use organization and writing style to draft a business message.",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "kombistek-w02-ex-planning",
+            "title": "Planning checklist exercises",
+            "kind": "textbook",
+            "bibliography_id": "saylor-bcs",
+            "locator": "Section 5.2 Exercises",
+            "url": "https://saylordotorg.github.io/text_business-communication-for-success/s09-writing-preparation.html",
+            "note": "Build a planning checklist for a real message.",
+            "publication_ready": true
+          },
+          {
+            "id": "kombistek-w02-ex-drafting",
+            "title": "Drafting and organization exercises",
+            "kind": "textbook",
+            "bibliography_id": "saylor-bcs",
+            "locator": "Section 6.1 Exercises",
+            "url": "https://saylordotorg.github.io/text_business-communication-for-success/s10-writing.html",
+            "note": "Draft and organize a message for a selected audience.",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "kombistek-w02-rec-planning",
+            "title": "Planning business messages",
+            "bibliography_id": "kombistek-video-planning",
+            "url": "https://www.youtube.com/watch?v=L-L6n7bjo0Y",
+            "note": "Reinforce the planning stage with a short lecture.",
+            "publication_ready": true
+          }
+        ],
+        "materials": [
+          {
+            "key": "material:kombistek-w02-writing-process",
+            "publication_ready": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "kombistek-w03-completing-messages",
+      "week": 3,
+      "sub_cpmk": "Sub-CPMK 1",
+      "title": "Planning and completing business messages",
+      "prerequisites": [
+        "kombistek-w02-writing-process"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [],
+        "slide_numbers_by_key": {},
+        "question_codes": [],
+        "provenance": "BRP and schedule; quiz week, writing-process topic retained.",
+        "location_label": "Kombistek course archive",
+        "publication_ready": false,
+        "material_keys": [
+          "material:kombistek-w03-completing-messages"
+        ],
+        "supporting_materials": [
+          {
+            "key": "material:kombistek-w03-completing-messages",
+            "title": "Planning and completing business messages",
+            "kind": "material"
+          }
+        ]
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "kombistek-w03-read-revision",
+            "title": "Revising business messages",
+            "bibliography_id": "saylor-bcs",
+            "locator": "Chapter 7, Sections 7.1-7.2",
+            "url": "https://saylordotorg.github.io/text_business-communication-for-success/s11-revising-and-presenting-your-w.html",
+            "note": "Revise content, style, and mechanics before delivery.",
+            "publication_ready": true
+          },
+          {
+            "id": "kombistek-w03-read-feedback",
+            "title": "Feedback in the writing process",
+            "bibliography_id": "saylor-bcs",
+            "locator": "Chapter 8, Sections 8.1-8.3",
+            "url": "https://saylordotorg.github.io/text_business-communication-for-success/s12-feedback-in-the-writing-proces.html",
+            "note": "Use feedback to improve a message before it is sent.",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "kombistek-w03-ex-revision",
+            "title": "Revision and proofreading exercises",
+            "kind": "textbook",
+            "bibliography_id": "saylor-bcs",
+            "locator": "Section 7.2 Exercises",
+            "url": "https://saylordotorg.github.io/text_business-communication-for-success/s11-revising-and-presenting-your-w.html",
+            "note": "Revise a draft for clarity, tone, and correctness.",
+            "publication_ready": true
+          },
+          {
+            "id": "kombistek-w03-ex-feedback",
+            "title": "Feedback and research exercises",
+            "kind": "textbook",
+            "bibliography_id": "saylor-bcs",
+            "locator": "Section 8.2 Exercises",
+            "url": "https://saylordotorg.github.io/text_business-communication-for-success/s12-feedback-in-the-writing-proces.html",
+            "note": "Compare qualitative and quantitative feedback.",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "kombistek-w03-rec-completing",
+            "title": "Completing business messages",
+            "bibliography_id": "kombistek-video-completing",
+            "url": "https://www.youtube.com/watch?v=TYRFa8mc-lw",
+            "note": "Review the completing stage before the first graded message.",
+            "publication_ready": true
+          }
+        ],
+        "materials": [
+          {
+            "key": "material:kombistek-w03-completing-messages",
+            "publication_ready": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "kombistek-w04-business-messages",
+      "week": 4,
+      "sub_cpmk": "Sub-CPMK 3",
+      "title": "Business messages and audience needs",
+      "prerequisites": [
+        "kombistek-w01-foundations"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [],
+        "slide_numbers_by_key": {},
+        "question_codes": [],
+        "provenance": "BRP and schedule; guest-lecture week, audience topic retained.",
+        "location_label": "Kombistek course archive",
+        "publication_ready": false,
+        "material_keys": [
+          "material:kombistek-w04-business-messages"
+        ],
+        "supporting_materials": [
+          {
+            "key": "material:kombistek-w04-business-messages",
+            "title": "Business messages and audience needs",
+            "kind": "material"
+          }
+        ]
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "kombistek-w04-read-audience",
+            "title": "Understanding audience and perception",
+            "bibliography_id": "saylor-bcs",
+            "locator": "Chapter 3, Sections 3.3-3.5",
+            "url": "https://saylordotorg.github.io/text_business-communication-for-success/s07-understanding-your-audience.html",
+            "note": "Analyze audience differences and listen for understanding.",
+            "publication_ready": true
+          },
+          {
+            "id": "kombistek-w04-read-messages",
+            "title": "Email, memos, and letters",
+            "bibliography_id": "saylor-bcs",
+            "locator": "Chapter 9, Sections 9.1-9.2",
+            "url": "https://saylordotorg.github.io/text_business-communication-for-success/s13-business-writing-in-action.html",
+            "note": "Match message forms to audience and purpose.",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "kombistek-w04-ex-audience",
+            "title": "Audience analysis exercises",
+            "kind": "textbook",
+            "bibliography_id": "saylor-bcs",
+            "locator": "Section 3.4 Exercises",
+            "url": "https://saylordotorg.github.io/text_business-communication-for-success/s07-understanding-your-audience.html",
+            "note": "Profile an audience before choosing a message strategy.",
+            "publication_ready": true
+          },
+          {
+            "id": "kombistek-w04-ex-messages",
+            "title": "Email and memo exercises",
+            "kind": "textbook",
+            "bibliography_id": "saylor-bcs",
+            "locator": "Section 9.1 Exercises",
+            "url": "https://saylordotorg.github.io/text_business-communication-for-success/s13-business-writing-in-action.html",
+            "note": "Apply netiquette and audience orientation to digital messages.",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "kombistek-w04-rec-verbal",
+            "title": "Verbal and non-verbal communication",
+            "bibliography_id": "kombistek-video-verbal",
+            "url": "https://www.youtube.com/watch?v=Nhg1_6NdDfo",
+            "note": "Connect audience analysis with verbal and non-verbal signals.",
+            "publication_ready": true
+          }
+        ],
+        "materials": [
+          {
+            "key": "material:kombistek-w04-business-messages",
+            "publication_ready": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "kombistek-w05-digital-media",
+      "week": 5,
+      "sub_cpmk": "Sub-CPMK 2",
+      "title": "Digital, social, and visual media",
+      "prerequisites": [
+        "kombistek-w02-writing-process"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [],
+        "slide_numbers_by_key": {},
+        "question_codes": [],
+        "provenance": "BRP and schedule; local lecture material is recorded as an unpublished pointer.",
+        "location_label": "Kombistek course archive",
+        "publication_ready": false,
+        "material_keys": [
+          "material:kombistek-w05-digital-media"
+        ],
+        "supporting_materials": [
+          {
+            "key": "material:kombistek-w05-digital-media",
+            "title": "Digital, social, and visual media",
+            "kind": "material"
+          }
+        ]
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "kombistek-w05-read-digital",
+            "title": "Text, email, and netiquette",
+            "bibliography_id": "saylor-bcs",
+            "locator": "Chapter 9, Section 9.1",
+            "url": "https://saylordotorg.github.io/text_business-communication-for-success/s13-01-text-e-mail-and-netiquette.html",
+            "note": "Choose digital channels and follow professional netiquette.",
+            "publication_ready": true
+          },
+          {
+            "id": "kombistek-w05-read-visual",
+            "title": "Visual aids for communication",
+            "bibliography_id": "saylor-bcs",
+            "locator": "Chapter 11, Section 11.4",
+            "url": "https://saylordotorg.github.io/text_business-communication-for-success/s15-04-visual-aids.html",
+            "note": "Select visual aids that clarify rather than decorate.",
+            "publication_ready": true
+          },
+          {
+            "id": "kombistek-w05-read-social",
+            "title": "Viral messages and social networks",
+            "bibliography_id": "saylor-bcs",
+            "locator": "Chapter 15, Section 15.9",
+            "url": "https://saylordotorg.github.io/text_business-communication-for-success/s19-09-viral-messages.html",
+            "note": "Examine how social messages spread and how to plan them.",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "kombistek-w05-ex-digital",
+            "title": "Digital channel etiquette exercises",
+            "kind": "textbook",
+            "bibliography_id": "saylor-bcs",
+            "locator": "Section 9.1 Exercises",
+            "url": "https://saylordotorg.github.io/text_business-communication-for-success/s13-01-text-e-mail-and-netiquette.html",
+            "note": "Rewrite short digital messages for clarity and tone.",
+            "publication_ready": true
+          },
+          {
+            "id": "kombistek-w05-ex-visual",
+            "title": "Visual aid design exercises",
+            "kind": "textbook",
+            "bibliography_id": "saylor-bcs",
+            "locator": "Section 11.4 Exercises",
+            "url": "https://saylordotorg.github.io/text_business-communication-for-success/s15-04-visual-aids.html",
+            "note": "Evaluate a visual aid for relevance and legibility.",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "kombistek-w05-rec-social",
+            "title": "How to use social media for business",
+            "bibliography_id": "kombistek-video-social",
+            "url": "https://www.youtube.com/watch?v=rKtijMCqmvM",
+            "note": "Review professional social media use before the visual assignment.",
+            "publication_ready": true
+          }
+        ],
+        "materials": [
+          {
+            "key": "material:kombistek-w05-digital-media",
+            "publication_ready": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "kombistek-w06-brief-messages",
+      "week": 6,
+      "sub_cpmk": "Sub-CPMK 3",
+      "title": "Brief messages",
+      "prerequisites": [
+        "kombistek-w04-business-messages"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [],
+        "slide_numbers_by_key": {},
+        "question_codes": [],
+        "provenance": "BRP and schedule; local lecture material is recorded as an unpublished pointer.",
+        "location_label": "Kombistek course archive",
+        "publication_ready": false,
+        "material_keys": [
+          "material:kombistek-w06-brief-messages"
+        ],
+        "supporting_materials": [
+          {
+            "key": "material:kombistek-w06-brief-messages",
+            "title": "Brief messages",
+            "kind": "material"
+          }
+        ]
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "kombistek-w06-read-memos",
+            "title": "Memorandums and letters",
+            "bibliography_id": "saylor-bcs",
+            "locator": "Chapter 9, Section 9.2",
+            "url": "https://saylordotorg.github.io/text_business-communication-for-success/s13-02-memorandums-and-letters.html",
+            "note": "Compare memo and letter formats for routine messages.",
+            "publication_ready": true
+          },
+          {
+            "id": "kombistek-w06-read-sales",
+            "title": "Sales messages",
+            "bibliography_id": "saylor-bcs",
+            "locator": "Chapter 9, Section 9.6",
+            "url": "https://saylordotorg.github.io/text_business-communication-for-success/s13-06-sales-message.html",
+            "note": "Adapt a brief message for a persuasive sales purpose.",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "kombistek-w06-ex-memos",
+            "title": "Memo and letter exercises",
+            "kind": "textbook",
+            "bibliography_id": "saylor-bcs",
+            "locator": "Section 9.2 Exercises",
+            "url": "https://saylordotorg.github.io/text_business-communication-for-success/s13-02-memorandums-and-letters.html",
+            "note": "Draft a memo and a letter for the same business situation.",
+            "publication_ready": true
+          },
+          {
+            "id": "kombistek-w06-ex-sales",
+            "title": "Sales message exercises",
+            "kind": "textbook",
+            "bibliography_id": "saylor-bcs",
+            "locator": "Section 9.6 Exercises",
+            "url": "https://saylordotorg.github.io/text_business-communication-for-success/s13-06-sales-message.html",
+            "note": "Adapt a brief message for a persuasive sales purpose.",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "kombistek-w06-rec-email",
+            "title": "Writing an effective business email",
+            "bibliography_id": "kombistek-video-email",
+            "url": "https://www.youtube.com/watch?v=amJZXjxnhTI",
+            "note": "Use the email checklist before the brief message assignment.",
+            "publication_ready": true
+          }
+        ],
+        "materials": [
+          {
+            "key": "material:kombistek-w06-brief-messages",
+            "publication_ready": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "kombistek-w07-persuasive-messages",
+      "week": 7,
+      "sub_cpmk": "Sub-CPMK 3",
+      "title": "Negative and persuasive messages",
+      "prerequisites": [
+        "kombistek-w06-brief-messages"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [],
+        "slide_numbers_by_key": {},
+        "question_codes": [],
+        "provenance": "BRP and schedule; quiz week, message-strategy topic retained.",
+        "location_label": "Kombistek course archive",
+        "publication_ready": false,
+        "material_keys": [
+          "material:kombistek-w07-persuasive-messages"
+        ],
+        "supporting_materials": [
+          {
+            "key": "material:kombistek-w07-persuasive-messages",
+            "title": "Negative and persuasive messages",
+            "kind": "material"
+          }
+        ]
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "kombistek-w07-read-negative",
+            "title": "Delivering negative news",
+            "bibliography_id": "saylor-bcs",
+            "locator": "Chapter 17, Sections 17.1-17.2",
+            "url": "https://saylordotorg.github.io/text_business-communication-for-success/s21-negative-news-and-crisis-commu.html",
+            "note": "Plan a negative message that preserves the relationship.",
+            "publication_ready": true
+          },
+          {
+            "id": "kombistek-w07-read-persuasion",
+            "title": "Principles of persuasion",
+            "bibliography_id": "saylor-bcs",
+            "locator": "Chapter 14, Sections 14.1-14.2",
+            "url": "https://saylordotorg.github.io/text_business-communication-for-success/s18-presentations-to-persuade.html",
+            "note": "Identify the principles behind a persuasive appeal. The principles transfer to written messages.",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "kombistek-w07-ex-negative",
+            "title": "Negative news message exercises",
+            "kind": "textbook",
+            "bibliography_id": "saylor-bcs",
+            "locator": "Section 17.1 Exercises",
+            "url": "https://saylordotorg.github.io/text_business-communication-for-success/s21-negative-news-and-crisis-commu.html",
+            "note": "Draft a negative message with a clear explanation and next step.",
+            "publication_ready": true
+          },
+          {
+            "id": "kombistek-w07-ex-persuasion",
+            "title": "Persuasion principles exercises",
+            "kind": "textbook",
+            "bibliography_id": "saylor-bcs",
+            "locator": "Section 14.2 Exercises",
+            "url": "https://saylordotorg.github.io/text_business-communication-for-success/s18-presentations-to-persuade.html",
+            "note": "Analyze a persuasive message against the principles of persuasion.",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "kombistek-w07-rec-persuasive",
+            "title": "Writing persuasive messages",
+            "bibliography_id": "kombistek-video-persuasive",
+            "url": "https://www.youtube.com/watch?v=3tdCt2cJxco",
+            "note": "Compare persuasive techniques before the message assignment.",
+            "publication_ready": true
+          }
+        ],
+        "materials": [
+          {
+            "key": "material:kombistek-w07-persuasive-messages",
+            "publication_ready": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "kombistek-w09-reports-research",
+      "week": 9,
+      "sub_cpmk": "Sub-CPMK 4",
+      "title": "Finding and evaluating information for reports",
+      "prerequisites": [
+        "kombistek-w03-completing-messages"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [],
+        "slide_numbers_by_key": {},
+        "question_codes": [],
+        "provenance": "BRP and schedule; local lecture material is recorded as an unpublished pointer.",
+        "location_label": "Kombistek course archive",
+        "publication_ready": false,
+        "material_keys": [
+          "material:kombistek-w09-reports-research"
+        ],
+        "supporting_materials": [
+          {
+            "key": "material:kombistek-w09-reports-research",
+            "title": "Finding and evaluating information for reports",
+            "kind": "material"
+          }
+        ]
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "kombistek-w09-read-research",
+            "title": "Research and investigation",
+            "bibliography_id": "saylor-bcs",
+            "locator": "Chapter 5, Sections 5.3 and 5.5",
+            "url": "https://saylordotorg.github.io/text_business-communication-for-success/s09-writing-preparation.html",
+            "note": "Narrow a topic, plan the investigation, and organize findings.",
+            "publication_ready": true
+          },
+          {
+            "id": "kombistek-w09-read-sources",
+            "title": "Evaluating sources and avoiding plagiarism",
+            "bibliography_id": "saylor-bcs",
+            "locator": "Chapter 5, Section 5.4",
+            "url": "https://saylordotorg.github.io/text_business-communication-for-success/s09-04-ethics-plagiarism-and-reliable.html",
+            "note": "Judge a source for authority, accuracy, and relevance.",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "kombistek-w09-ex-research",
+            "title": "Research planning exercises",
+            "kind": "textbook",
+            "bibliography_id": "saylor-bcs",
+            "locator": "Section 5.3 Exercises",
+            "url": "https://saylordotorg.github.io/text_business-communication-for-success/s09-writing-preparation.html",
+            "note": "Turn a broad topic into a focused research plan.",
+            "publication_ready": true
+          },
+          {
+            "id": "kombistek-w09-ex-sources",
+            "title": "Source evaluation exercises",
+            "kind": "textbook",
+            "bibliography_id": "saylor-bcs",
+            "locator": "Section 5.4 Exercises",
+            "url": "https://saylordotorg.github.io/text_business-communication-for-success/s09-04-ethics-plagiarism-and-reliable.html",
+            "note": "Judge a source for authority, accuracy, and relevance.",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "kombistek-w09-rec-finding",
+            "title": "Finding, evaluating, and processing information",
+            "bibliography_id": "kombistek-video-research",
+            "url": "https://youtu.be/6aQngN8ml9o",
+            "note": "Use the video as a walkthrough before the analytical report.",
+            "publication_ready": true
+          }
+        ],
+        "materials": [
+          {
+            "key": "material:kombistek-w09-reports-research",
+            "publication_ready": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "kombistek-w10-writing-reports",
+      "week": 10,
+      "sub_cpmk": "Sub-CPMK 4",
+      "title": "Writing and completing reports and proposals",
+      "prerequisites": [
+        "kombistek-w09-reports-research"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [],
+        "slide_numbers_by_key": {},
+        "question_codes": [],
+        "provenance": "BRP and schedule; local lecture material is recorded as an unpublished pointer.",
+        "location_label": "Kombistek course archive",
+        "publication_ready": false,
+        "material_keys": [
+          "material:kombistek-w10-writing-reports"
+        ],
+        "supporting_materials": [
+          {
+            "key": "material:kombistek-w10-writing-reports",
+            "title": "Writing and completing reports and proposals",
+            "kind": "material"
+          }
+        ]
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "kombistek-w10-read-proposals",
+            "title": "Business proposals",
+            "bibliography_id": "saylor-bcs",
+            "locator": "Chapter 9, Section 9.3",
+            "url": "https://saylordotorg.github.io/text_business-communication-for-success/s13-03-business-proposal.html",
+            "note": "Identify the common elements of a business proposal.",
+            "publication_ready": true
+          },
+          {
+            "id": "kombistek-w10-read-reports",
+            "title": "Reports and report organization",
+            "bibliography_id": "saylor-bcs",
+            "locator": "Chapter 9, Section 9.4",
+            "url": "https://saylordotorg.github.io/text_business-communication-for-success/s13-04-report.html",
+            "note": "Choose an informational or analytical report structure.",
+            "publication_ready": true
+          },
+          {
+            "id": "kombistek-w10-read-tech-writing",
+            "title": "Organizing technical documents",
+            "bibliography_id": "google-tech-writing",
+            "locator": "Technical Writing Two",
+            "url": "https://developers.google.com/tech-writing/two",
+            "note": "Apply document organization and drafting guidance to the report.",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "kombistek-w10-ex-proposals",
+            "title": "Proposal writing exercises",
+            "kind": "textbook",
+            "bibliography_id": "saylor-bcs",
+            "locator": "Section 9.3 Exercises",
+            "url": "https://saylordotorg.github.io/text_business-communication-for-success/s13-03-business-proposal.html",
+            "note": "Outline a proposal for a real business need.",
+            "publication_ready": true
+          },
+          {
+            "id": "kombistek-w10-ex-reports",
+            "title": "Report organization exercises",
+            "kind": "textbook",
+            "bibliography_id": "saylor-bcs",
+            "locator": "Section 9.4 Exercises",
+            "url": "https://saylordotorg.github.io/text_business-communication-for-success/s13-04-report.html",
+            "note": "Organize findings into a report structure.",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "kombistek-w10-rec-reports",
+            "title": "Writing proposals",
+            "bibliography_id": "kombistek-video-reports",
+            "url": "https://youtu.be/moJNIbsjgI4",
+            "note": "Focus on proposal structure; pair it with the report reading.",
+            "publication_ready": true
+          }
+        ],
+        "materials": [
+          {
+            "key": "material:kombistek-w10-writing-reports",
+            "publication_ready": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "kombistek-w11-presentations",
+      "week": 11,
+      "sub_cpmk": "Sub-CPMK 5",
+      "title": "Developing and delivering business presentations",
+      "prerequisites": [
+        "kombistek-w10-writing-reports"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [],
+        "slide_numbers_by_key": {},
+        "question_codes": [],
+        "provenance": "BRP and schedule; local lecture material is recorded as an unpublished pointer.",
+        "location_label": "Kombistek course archive",
+        "publication_ready": false,
+        "material_keys": [
+          "material:kombistek-w11-presentations"
+        ],
+        "supporting_materials": [
+          {
+            "key": "material:kombistek-w11-presentations",
+            "title": "Developing and delivering business presentations",
+            "kind": "material"
+          }
+        ]
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "kombistek-w11-read-development",
+            "title": "Developing a business presentation",
+            "bibliography_id": "saylor-bcs",
+            "locator": "Chapter 10, Sections 10.1-10.3",
+            "url": "https://saylordotorg.github.io/text_business-communication-for-success/s14-developing-business-presentati.html",
+            "note": "Choose a topic, find resources, and plan the presentation.",
+            "publication_ready": true
+          },
+          {
+            "id": "kombistek-w11-read-outline",
+            "title": "Organizing and outlining a presentation",
+            "bibliography_id": "saylor-bcs",
+            "locator": "Chapter 12, Sections 12.4-12.6",
+            "url": "https://saylordotorg.github.io/text_business-communication-for-success/s16-organization-and-outlines.html",
+            "note": "Build an outline that fits the rhetorical situation.",
+            "publication_ready": true
+          },
+          {
+            "id": "kombistek-w11-read-visuals",
+            "title": "Visual aids for presentations",
+            "bibliography_id": "saylor-bcs",
+            "locator": "Chapter 11, Section 11.4",
+            "url": "https://saylordotorg.github.io/text_business-communication-for-success/s15-04-visual-aids.html",
+            "note": "Design visual aids that support the presentation.",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "kombistek-w11-ex-development",
+            "title": "Presentation planning exercises",
+            "kind": "textbook",
+            "bibliography_id": "saylor-bcs",
+            "locator": "Section 10.2 Exercises",
+            "url": "https://saylordotorg.github.io/text_business-communication-for-success/s14-developing-business-presentati.html",
+            "note": "Turn a course topic into a presentation plan.",
+            "publication_ready": true
+          },
+          {
+            "id": "kombistek-w11-ex-outline",
+            "title": "Presentation outline exercises",
+            "kind": "textbook",
+            "bibliography_id": "saylor-bcs",
+            "locator": "Section 12.4 Exercises",
+            "url": "https://saylordotorg.github.io/text_business-communication-for-success/s16-organization-and-outlines.html",
+            "note": "Create and test a presentation outline.",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "kombistek-w11-rec-developing",
+            "title": "31 creative presentation ideas",
+            "bibliography_id": "kombistek-video-presentations",
+            "url": "https://youtu.be/BuB7IhWZnJs",
+            "note": "Use the examples to plan the presentation.",
+            "publication_ready": true
+          }
+        ],
+        "materials": [
+          {
+            "key": "material:kombistek-w11-presentations",
+            "publication_ready": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "kombistek-w12-employment",
+      "week": 12,
+      "sub_cpmk": "Sub-CPMK 6",
+      "title": "Employment messages and interviews",
+      "prerequisites": [
+        "kombistek-w11-presentations"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [],
+        "slide_numbers_by_key": {},
+        "question_codes": [],
+        "provenance": "BRP and schedule; local lecture material is recorded as an unpublished pointer.",
+        "location_label": "Kombistek course archive",
+        "publication_ready": false,
+        "material_keys": [
+          "material:kombistek-w12-employment"
+        ],
+        "supporting_materials": [
+          {
+            "key": "material:kombistek-w12-employment",
+            "title": "Employment messages and interviews",
+            "kind": "material"
+          }
+        ]
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "kombistek-w12-read-resume",
+            "title": "Resume sections and design",
+            "bibliography_id": "saylor-bcs",
+            "locator": "Chapter 9, Section 9.5",
+            "url": "https://saylordotorg.github.io/text_business-communication-for-success/s13-05-resume.html",
+            "note": "Identify the sections and design choices of a scannable resume.",
+            "publication_ready": true
+          },
+          {
+            "id": "kombistek-w12-read-owl-resume",
+            "title": "Resumes and CVs",
+            "bibliography_id": "purdue-owl",
+            "locator": "Resumes and CVs",
+            "url": "https://owl.purdue.edu/owl/job_search_writing/resumes_and_vitas/index.html",
+            "note": "Compare resume and CV expectations before drafting.",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "kombistek-w12-ex-resume",
+            "title": "Resume writing exercises",
+            "kind": "textbook",
+            "bibliography_id": "saylor-bcs",
+            "locator": "Section 9.5 Exercises",
+            "url": "https://saylordotorg.github.io/text_business-communication-for-success/s13-05-resume.html",
+            "note": "Draft resume content for a target role.",
+            "publication_ready": true
+          },
+          {
+            "id": "kombistek-w12-ex-owl-workshop",
+            "title": "Resume workshop",
+            "kind": "practice_set",
+            "bibliography_id": "purdue-owl",
+            "locator": "Resume Workshop",
+            "url": "https://owl.purdue.edu/owl/job_search_writing/resumes_and_vitas/resume_workshop/index.html",
+            "note": "Review and revise a resume against the workshop checklist.",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "kombistek-w12-rec-careers",
+            "title": "Building careers and writing resumes",
+            "bibliography_id": "kombistek-video-careers",
+            "url": "https://youtu.be/uG2aEh5xBJE",
+            "note": "Connect the resume to the wider job search.",
+            "publication_ready": true
+          }
+        ],
+        "materials": [
+          {
+            "key": "material:kombistek-w12-employment",
+            "publication_ready": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "kombistek-w13-cv-interview",
+      "week": 13,
+      "sub_cpmk": "Sub-CPMK 6",
+      "title": "CV and interview preparation",
+      "prerequisites": [
+        "kombistek-w12-employment"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [],
+        "slide_numbers_by_key": {},
+        "question_codes": [],
+        "provenance": "BRP and schedule; quiz and review week, CV topic retained.",
+        "location_label": "Kombistek course archive",
+        "publication_ready": false,
+        "material_keys": [
+          "material:kombistek-w13-cv-interview"
+        ],
+        "supporting_materials": [
+          {
+            "key": "material:kombistek-w13-cv-interview",
+            "title": "CV and interview preparation",
+            "kind": "material"
+          }
+        ]
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "kombistek-w13-read-cv",
+            "title": "Writing the curriculum vitae",
+            "bibliography_id": "purdue-owl",
+            "locator": "Writing the Curriculum Vitae",
+            "url": "https://owl.purdue.edu/owl/job_search_writing/resumes_and_vitas/writing_the_cv.html",
+            "note": "Distinguish a CV from a resume and plan the sections.",
+            "publication_ready": true
+          },
+          {
+            "id": "kombistek-w13-read-interviews",
+            "title": "Rituals of conversation and interviews",
+            "bibliography_id": "saylor-bcs",
+            "locator": "Chapter 16, Section 16.5",
+            "url": "https://saylordotorg.github.io/text_business-communication-for-success/s20-05-rituals-of-conversation-and-in.html",
+            "note": "Prepare for the structure and expectations of an interview.",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "kombistek-w13-ex-interviews",
+            "title": "Interview preparation exercises",
+            "kind": "textbook",
+            "bibliography_id": "saylor-bcs",
+            "locator": "Section 16.5 Exercises",
+            "url": "https://saylordotorg.github.io/text_business-communication-for-success/s20-05-rituals-of-conversation-and-in.html",
+            "note": "Plan answers for common interview questions.",
+            "publication_ready": true
+          },
+          {
+            "id": "kombistek-w13-ex-sample-resumes",
+            "title": "Sample resume review",
+            "kind": "practice_set",
+            "bibliography_id": "purdue-owl",
+            "locator": "Sample Resumes",
+            "url": "https://owl.purdue.edu/owl/job_search_writing/resumes_and_vitas/sample_resumes/index.html",
+            "note": "Compare sample resumes and identify effective choices.",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "kombistek-w13-rec-interviewing",
+            "title": "Applying and interviewing for employment",
+            "bibliography_id": "kombistek-video-interviews",
+            "url": "https://youtu.be/KdXxGicdFe0",
+            "note": "Review the interview sequence before the mock interview.",
+            "publication_ready": true
+          }
+        ],
+        "materials": [
+          {
+            "key": "material:kombistek-w13-cv-interview",
+            "publication_ready": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "kombistek-w14-proposal-presentation",
+      "week": 14,
+      "sub_cpmk": "Sub-CPMK 5",
+      "title": "Business proposal presentation",
+      "prerequisites": [
+        "kombistek-w11-presentations"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [],
+        "slide_numbers_by_key": {},
+        "question_codes": [],
+        "provenance": "BRP and schedule; BRP table says Sub-CPMK 6, Sub-CPMK 5 retained for the final presentation.",
+        "location_label": "Kombistek course archive",
+        "publication_ready": false,
+        "material_keys": [
+          "material:kombistek-w14-proposal-presentation"
+        ],
+        "supporting_materials": [
+          {
+            "key": "material:kombistek-w14-proposal-presentation",
+            "title": "Business proposal presentation",
+            "kind": "material"
+          }
+        ]
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "kombistek-w14-read-persuasive-presentation",
+            "title": "Persuasive presentation functions",
+            "bibliography_id": "saylor-bcs",
+            "locator": "Chapter 14, Sections 14.3-14.5",
+            "url": "https://saylordotorg.github.io/text_business-communication-for-success/s18-presentations-to-persuade.html",
+            "note": "Adapt a proposal to the audience and the persuasive purpose.",
+            "publication_ready": true
+          },
+          {
+            "id": "kombistek-w14-read-business-presentations",
+            "title": "Business presentations in action",
+            "bibliography_id": "saylor-bcs",
+            "locator": "Chapter 15, Sections 15.1-15.5",
+            "url": "https://saylordotorg.github.io/text_business-communication-for-success/s19-business-presentations-in-acti.html",
+            "note": "Compare formats for meetings, sound bites, and media appearances.",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "kombistek-w14-ex-persuasive",
+            "title": "Persuasive presentation exercises",
+            "kind": "textbook",
+            "bibliography_id": "saylor-bcs",
+            "locator": "Section 14.5 Exercises",
+            "url": "https://saylordotorg.github.io/text_business-communication-for-success/s18-presentations-to-persuade.html",
+            "note": "Build a persuasive case for a proposal.",
+            "publication_ready": true
+          },
+          {
+            "id": "kombistek-w14-ex-meetings",
+            "title": "Meeting and presentation exercises",
+            "kind": "textbook",
+            "bibliography_id": "saylor-bcs",
+            "locator": "Section 15.3 Exercises",
+            "url": "https://saylordotorg.github.io/text_business-communication-for-success/s19-business-presentations-in-acti.html",
+            "note": "Plan a short business presentation for a meeting.",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "kombistek-w14-rec-enhancing",
+            "title": "How to avoid death by PowerPoint",
+            "bibliography_id": "kombistek-video-enhancing",
+            "url": "https://www.youtube.com/watch?v=Iwpi1Lm6dFo",
+            "note": "Use the talk to improve slide design and delivery.",
+            "publication_ready": true
+          }
+        ],
+        "materials": [
+          {
+            "key": "material:kombistek-w14-proposal-presentation",
+            "publication_ready": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "kombistek-w15-presentation-review",
+      "week": 15,
+      "sub_cpmk": "Sub-CPMK 5",
+      "title": "Presentation feedback and reflection",
+      "prerequisites": [
+        "kombistek-w14-proposal-presentation"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [],
+        "slide_numbers_by_key": {},
+        "question_codes": [],
+        "provenance": "BRP and schedule; BRP table says Sub-CPMK 6, Sub-CPMK 5 retained for the final presentation.",
+        "location_label": "Kombistek course archive",
+        "publication_ready": false,
+        "material_keys": [
+          "material:kombistek-w15-presentation-review"
+        ],
+        "supporting_materials": [
+          {
+            "key": "material:kombistek-w15-presentation-review",
+            "title": "Presentation feedback and reflection",
+            "kind": "material"
+          }
+        ]
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "kombistek-w15-read-feedback",
+            "title": "Diverse forms of feedback",
+            "bibliography_id": "saylor-bcs",
+            "locator": "Chapter 8, Sections 8.1-8.3",
+            "url": "https://saylordotorg.github.io/text_business-communication-for-success/s12-feedback-in-the-writing-proces.html",
+            "note": "Use peer and instructor feedback to improve a presentation.",
+            "publication_ready": true
+          },
+          {
+            "id": "kombistek-w15-read-evaluation",
+            "title": "Evaluating the work of others",
+            "bibliography_id": "saylor-bcs",
+            "locator": "Chapter 7, Section 7.4",
+            "url": "https://saylordotorg.github.io/text_business-communication-for-success/s11-04-evaluating-the-work-of-others.html",
+            "note": "Apply a fair evaluation framework to a peer presentation.",
+            "publication_ready": true
+          }
+        ],
+        "exercises": [
+          {
+            "id": "kombistek-w15-ex-feedback",
+            "title": "Feedback practice exercises",
+            "kind": "textbook",
+            "bibliography_id": "saylor-bcs",
+            "locator": "Section 8.1 Exercises",
+            "url": "https://saylordotorg.github.io/text_business-communication-for-success/s12-feedback-in-the-writing-proces.html",
+            "note": "Write specific and actionable feedback for a draft.",
+            "publication_ready": true
+          },
+          {
+            "id": "kombistek-w15-ex-evaluation",
+            "title": "Peer evaluation exercises",
+            "kind": "textbook",
+            "bibliography_id": "saylor-bcs",
+            "locator": "Section 7.4 Exercises",
+            "url": "https://saylordotorg.github.io/text_business-communication-for-success/s11-04-evaluating-the-work-of-others.html",
+            "note": "Evaluate a peer presentation against clear criteria.",
+            "publication_ready": true
+          }
+        ],
+        "recommended": [
+          {
+            "id": "kombistek-w15-rec-improve",
+            "title": "How to improve your business communication",
+            "bibliography_id": "kombistek-video-improve",
+            "url": "https://www.youtube.com/watch?v=SSgOiUNxlOA",
+            "note": "Close the course with a reflection on communication habits.",
+            "publication_ready": true
+          }
+        ],
+        "materials": [
+          {
+            "key": "material:kombistek-w15-presentation-review",
+            "publication_ready": false
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "kombistek-w01-foundations",
+      "to": "kombistek-w02-writing-process",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "kombistek-w02-writing-process",
+      "to": "kombistek-w03-completing-messages",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "kombistek-w01-foundations",
+      "to": "kombistek-w04-business-messages",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "kombistek-w02-writing-process",
+      "to": "kombistek-w05-digital-media",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "kombistek-w04-business-messages",
+      "to": "kombistek-w06-brief-messages",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "kombistek-w06-brief-messages",
+      "to": "kombistek-w07-persuasive-messages",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "kombistek-w03-completing-messages",
+      "to": "kombistek-w09-reports-research",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "kombistek-w09-reports-research",
+      "to": "kombistek-w10-writing-reports",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "kombistek-w10-writing-reports",
+      "to": "kombistek-w11-presentations",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "kombistek-w11-presentations",
+      "to": "kombistek-w12-employment",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "kombistek-w12-employment",
+      "to": "kombistek-w13-cv-interview",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "kombistek-w11-presentations",
+      "to": "kombistek-w14-proposal-presentation",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "kombistek-w14-proposal-presentation",
+      "to": "kombistek-w15-presentation-review",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    }
+  ]
+}
