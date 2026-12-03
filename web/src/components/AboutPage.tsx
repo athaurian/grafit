@@ -5,9 +5,7 @@ import {
   ABOUT_ATTRIBUTIONS_INTRO,
   ABOUT_BACK,
   ABOUT_ATTRIBUTIONS_TITLE,
-  ABOUT_CONTRIBUTOR_LINK,
-  ABOUT_CONTRIBUTOR_NAME,
-  ABOUT_CONTRIBUTOR_ROLE,
+  ABOUT_CONTRIBUTORS,
   ABOUT_CONTRIBUTORS_TITLE,
   ABOUT_FEATURES_TITLE,
   ABOUT_FONTS,
@@ -34,6 +32,7 @@ import {
   ABOUT_REFERENCE_OBSIDIAN_DESCRIPTION,
   ABOUT_REFERENCE_ROADMAP,
   ABOUT_REFERENCE_ROADMAP_DESCRIPTION,
+  contributorLink,
 } from "../strings";
 import coursevizIcon from "../assets/courseviz.png";
 import faviconDarkUrl from "../assets/favicon.svg";
@@ -162,22 +161,33 @@ export function AboutPage({
             aria-labelledby="about-contributors-title"
           >
             <h2 id="about-contributors-title">{ABOUT_CONTRIBUTORS_TITLE}</h2>
-            <div className="gf-contributor">
-              <span className="gf-contributor-avatar" aria-hidden="true" />
-              <div className="gf-contributor-copy">
-                <h3>{ABOUT_CONTRIBUTOR_NAME}</h3>
-                <p>{ABOUT_CONTRIBUTOR_ROLE}</p>
-              </div>
-              <a
-                className="gf-contributor-github"
-                href="https://github.com/athaurian"
-                target="_blank"
-                rel="noreferrer"
-                aria-label={ABOUT_CONTRIBUTOR_LINK}
-                title={ABOUT_GITHUB}
-              >
-                <Icon name="github" size={20} />
-              </a>
+            <div className="gf-contributors">
+              {ABOUT_CONTRIBUTORS.map((contributor) => (
+                <div className="gf-contributor" key={contributor.github}>
+                  <img
+                    className="gf-contributor-avatar"
+                    src={`https://github.com/${contributor.github}.png?size=160`}
+                    alt=""
+                    width={44}
+                    height={44}
+                    loading="lazy"
+                  />
+                  <div className="gf-contributor-copy">
+                    <h3>{contributor.name}</h3>
+                    <p>{contributor.role}</p>
+                  </div>
+                  <a
+                    className="gf-contributor-github"
+                    href={`https://github.com/${contributor.github}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={contributorLink(contributor.name)}
+                    title={ABOUT_GITHUB}
+                  >
+                    <Icon name="github" size={20} />
+                  </a>
+                </div>
+              ))}
             </div>
           </section>
         </div>

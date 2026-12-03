@@ -1959,6 +1959,10 @@ button.gf-text-link {
 .gf-about-contributors h2 {
   margin-bottom: var(--gf-space-16);
 }
+.gf-contributors {
+  display: grid;
+  gap: var(--gf-space-16);
+}
 .gf-contributor {
   display: flex;
   align-items: center;
@@ -1972,9 +1976,7 @@ button.gf-text-link {
   height: 44px;
   border-radius: var(--md-sys-shape-corner-full);
   background-color: var(--md-sys-color-surface-container-highest);
-  background-image: url("./assets/contributor.jpg");
-  background-position: center;
-  background-size: cover;
+  object-fit: cover;
 }
 .gf-contributor-copy {
   flex: 1;

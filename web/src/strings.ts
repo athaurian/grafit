@@ -306,10 +306,28 @@ export const ABOUT_LIMITATIONS_GUIDANCE = "not official academic guidance.";
 export const ABOUT_LIMITATIONS_PROGRESS =
   "Progress is stored only in this browser unless you export it.";
 export const ABOUT_CONTRIBUTORS_TITLE = "Contributors";
-export const ABOUT_CONTRIBUTOR_NAME = "Hanif Ilham Athaurrahman";
-export const ABOUT_CONTRIBUTOR_ROLE = "Project author";
+export const ABOUT_CONTRIBUTORS = [
+  {
+    name: "Hanif Ilham Athaurrahman",
+    role: "Lead developer and maintainer",
+    github: "athaurian",
+  },
+  {
+    name: "Freinta Yemima Mokanne",
+    role: "Landing page and Kombistek course build",
+    github: "raiynarey",
+  },
+  {
+    name: "Aiko Taneisha Najla Adifa",
+    role: "Setup wizard and Manbis course build",
+    github: "aikotaneishaa",
+  },
+] as const;
 export const ABOUT_GITHUB = "GitHub";
-export const ABOUT_CONTRIBUTOR_LINK = "Hanif Ilham Athaurrahman on GitHub";
+
+export function contributorLink(name: string): string {
+  return `${name} on GitHub`;
+}
 export const ABOUT_ATTRIBUTIONS_TITLE = "Attributions";
 export const ABOUT_ATTRIBUTIONS_INTRO =
   "Grafit takes cues from these projects. Credit goes to their authors.";
