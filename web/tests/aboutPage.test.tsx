@@ -116,6 +116,34 @@ describe("AboutPage card spacing", () => {
   });
 });
 
+describe("AboutPage contributors", () => {
+  test("lists every contributor with a role and a profile link", () => {
+    const markup = renderAbout();
+
+    expect(markup.match(/class="gf-contributor"/g)).toHaveLength(3);
+    expect(markup.match(/<img class="gf-contributor-avatar"/g)).toHaveLength(3);
+    expect(markup).toContain("<h3>Hanif Ilham Athaurrahman</h3>");
+    expect(markup).toContain("<p>Lead developer and maintainer</p>");
+    expect(markup).toContain("<h3>Freinta Yemima Mokanne</h3>");
+    expect(markup).toContain("<p>Landing page and Kombistek course build</p>");
+    expect(markup).toContain("<h3>Aiko Taneisha Najla Adifa</h3>");
+    expect(markup).toContain("<p>Setup wizard and Manbis course build</p>");
+    expect(markup).not.toContain("Project author");
+
+    for (const github of ["athaurian", "raiynarey", "aikotaneishaa"]) {
+      expect(markup).toContain(`href="https://github.com/${github}"`);
+      expect(markup).toContain(`src="https://github.com/${github}.png?size=160"`);
+    }
+
+    expect(markup).toContain('aria-label="Freinta Yemima Mokanne on GitHub"');
+
+    const css = readFileSync(new URL("../src/index.css", import.meta.url), "utf8");
+    const list = css.match(/\n\.gf-contributors \{([\s\S]*?)\n\}/)?.[1] ?? "";
+    expect(list).toContain("display: grid");
+    expect(list).toContain("gap: var(--gf-space-16)");
+  });
+});
+
 describe("AboutPage references", () => {
   test("credits external reference projects with safe links", () => {
     const markup = renderAbout();
