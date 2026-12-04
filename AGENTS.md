@@ -17,7 +17,7 @@ Run these from the repository root unless a row says otherwise.
 | Run the backend tests    | `uv run pytest`                                 |
 | Run the frontend tests   | `cd web && bun test`                            |
 
-Use `uv run` for every Python command so the locked environment is used. Use `bun` for frontend installs and scripts. Run `make check` before you finish a change. All checks and builds must pass.
+Use `uv run` for every Python command so the locked environment is used. Use `bun` for frontend installs and scripts. Run `make check` before finishing a change. All checks and builds must pass.
 
 ## Architecture boundaries
 
@@ -37,13 +37,21 @@ Use `uv run` for every Python command so the locked environment is used. Use `bu
 
 ## Frontend conventions
 
+### CSS classes and styles
+
 - Prefix every custom CSS class with `gf-`, for example `gf-dag-node` or `gf-sidebar`
 - Keep component styles in `web/src/index.css` alongside the existing classes
+
+### Design tokens and spacing
+
 - Use Material 3 CSS custom properties for design tokens, with names that follow the `--md-sys-*` pattern such as `--md-sys-color-surface`
 - Aliases such as `--color-surface` point back to those system tokens
 - Do not introduce hard-coded color literals where a system token exists
 - Layout spacing uses the `--gf-space-*` scale in `web/src/index.css`, where the name is the pixel value, for example `--gf-space-12` is 12px
 - Shell density uses `--gf-header-height`, `--gf-tab-height`, and `--gf-control-height-*`
+
+### Components and imports
+
 - Use Material Web controls with app theme tokens, which override menu container color and outlined text-field shape
 - Do not use Tailwind utility classes in markup
 - A Tailwind import remains in `web/src/index.css` for theme setup, but the components use `gf-` classes and Material Web elements
@@ -82,7 +90,8 @@ Use `uv run` for every Python command so the locked environment is used. Use `bu
 
 ## Documentation writing rules
 
-Write documentation in English. Never use the em dash character. Never use semicolons in prose. Avoid the `label: explanation` colon pattern in prose, and use a table or a new sentence instead. A colon at the end of a lead-in to a list or a code block is acceptable. Do not put a trailing period on unordered list items.
+Write documentation in English. Never use the em dash character or semicolons in prose. Avoid the `label: explanation` colon pattern in prose, and use a table or a new sentence instead. A colon at the end of a lead-in to a list or a code block is acceptable.
 
 - Prettier formats the frontend sources and documentation. Run `make format` after edits
 - Use `docs/architecture.md` and `README.md` for current state
+- Do not add a trailing period to unordered list items
