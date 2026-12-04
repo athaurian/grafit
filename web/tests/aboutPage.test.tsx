@@ -14,7 +14,7 @@ describe("AboutPage name", () => {
 
     expect(markup).toContain('class="gf-page gf-about"');
     expect(markup).toContain('class="gf-about-nav"');
-    expect(markup).toContain('class="gf-about-back" href="#app"');
+    expect(markup).toContain('<button type="button" class="gf-about-back">');
     expect(markup).toContain("Back to app");
     expect(markup).not.toContain("#landing");
     expect(markup).toContain('width="16" height="16"');

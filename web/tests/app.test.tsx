@@ -154,15 +154,36 @@ async function settle(_runtime: Runtime): Promise<void> {
   });
 }
 
+function installTabsStub(runtime: Runtime): void {
+  if (runtime.window.customElements.get("md-tabs")) return;
+  class TabsStub extends runtime.window.HTMLElement {
+    private activeIndex = 0;
+
+    get activeTabIndex(): number {
+      return this.activeIndex;
+    }
+
+    set activeTabIndex(value: number) {
+      if (this.activeIndex === value) return;
+      this.activeIndex = value;
+      this.dispatchEvent(new runtime.window.Event("change"));
+    }
+  }
+  runtime.window.customElements.define("md-tabs", TabsStub);
+}
+
 interface RenderAppOptions {
   courses?: CourseMeta[];
   savedProgress?: Record<string, Record<string, Status>>;
   importedCourses?: Record<string, { statuses: Record<string, Status> }>;
   failView?: boolean;
   deferView?: Promise<ViewData>;
+  deferViews?: Record<string, Promise<ViewData>>;
   deferCourse?: Promise<Course>;
+  deferSecondCourse?: Promise<Course>;
   failCourses?: boolean;
   hash?: string;
+  historyState?: unknown;
 }
 
 async function renderApp(
@@ -170,6 +191,7 @@ async function renderApp(
   options: RenderAppOptions = {},
 ): Promise<AppRuntime> {
   const runtime = await createRuntimeDom();
+  installTabsStub(runtime);
   let currentWidth = width;
   const mediaListeners = new Map<string, Set<() => void>>();
   const mediaMatches = (query: string) => {
@@ -233,14 +255,20 @@ async function renderApp(
     }
     if (url === `/api/courses/${course.id}/view`) {
       if (options.failView) throw new Error("View unavailable");
+      const deferred = options.deferViews?.[course.id];
+      if (deferred) return jsonResponse(await deferred);
       if (options.deferView) return jsonResponse(await options.deferView);
       return jsonResponse(view);
     }
     if (url === `/api/courses/${secondCourse.id}`) {
+      if (options.deferSecondCourse)
+        return jsonResponse(await options.deferSecondCourse);
       return jsonResponse(secondCourse);
     }
     if (url === `/api/courses/${secondCourse.id}/view`) {
       if (options.failView) throw new Error("View unavailable");
+      const deferred = options.deferViews?.[secondCourse.id];
+      if (deferred) return jsonResponse(await deferred);
       if (options.deferView) return jsonResponse(await options.deferView);
       return jsonResponse(secondView);
     }
@@ -249,7 +277,20 @@ async function renderApp(
     }
     throw new Error(`Unexpected request: ${url}`);
   });
-  if (options.hash) runtime.window.location.hash = options.hash;
+  const defaultCourse = (options.courses ?? [courseMeta])[0];
+  runtime.window.location.hash =
+    options.hash === undefined
+      ? defaultCourse
+        ? `#/courses/${defaultCourse.id}/matrix`
+        : ""
+      : options.hash;
+  if (options.historyState !== undefined) {
+    runtime.window.history.replaceState(
+      options.historyState,
+      "",
+      runtime.window.location.href,
+    );
+  }
   await runtime.render(<App />);
   await settle(runtime);
   await settle(runtime);
@@ -273,7 +314,6 @@ async function selectView(runtime: Runtime, index: number): Promise<void> {
   };
   await act(async () => {
     tabs.activeTabIndex = index;
-    tabs.dispatchEvent(new runtime.window.Event("change"));
   });
 }
 
@@ -452,6 +492,387 @@ describe("App overview portfolio", () => {
       expect(
         runtime.window.localStorage.getItem("grafit:progress:second-course"),
       ).toContain('"four":"Partial"');
+    } finally {
+      await runtime.cleanup();
+    }
+  });
+});
+
+describe("App routes", () => {
+  test("opens Overview at the bare root and canonicalizes the address", async () => {
+    const runtime = await renderApp(1340, { hash: "" });
+
+    try {
+      expect(runtime.query(".gf-main").classList.contains("is-overview")).toBe(true);
+      expect(runtime.window.location.hash).toBe("#/overview");
+    } finally {
+      await runtime.cleanup();
+    }
+  });
+
+  test("opens a deep-linked course topic", async () => {
+    const runtime = await renderApp(1340, {
+      hash: "#/courses/test-course/study/two",
+    });
+
+    try {
+      expect(runtime.query(".gf-main").classList.contains("is-study")).toBe(true);
+      expect(runtime.query(".gf-reading-page").textContent).toContain("Second topic");
+      const tabs = runtime.query<HTMLElement>("md-tabs.gf-tabs") as HTMLElement & {
+        activeTabIndex: number;
+      };
+      expect(tabs.activeTabIndex).toBe(2);
+    } finally {
+      await runtime.cleanup();
+    }
+  });
+
+  test("canonicalizes a course address to its first topic", async () => {
+    const runtime = await renderApp(1340, {
+      hash: "#/courses/test-course/matrix",
+    });
+
+    try {
+      expect(runtime.window.location.hash).toBe("#/courses/test-course/matrix/one");
+    } finally {
+      await runtime.cleanup();
+    }
+  });
+
+  test("canonicalizes an unknown topic to the first topic", async () => {
+    const runtime = await renderApp(1340, {
+      hash: "#/courses/test-course/matrix/missing",
+    });
+
+    try {
+      expect(runtime.window.location.hash).toBe("#/courses/test-course/matrix/one");
+    } finally {
+      await runtime.cleanup();
+    }
+  });
+
+  test("pushes view and topic changes onto the history stack", async () => {
+    const runtime = await renderApp(1340);
+
+    try {
+      await selectView(runtime, 1);
+      await settle(runtime);
+      expect(runtime.window.location.hash).toBe("#/courses/test-course/graph/one");
+
+      await click(runtime, runtime.query("button[aria-label='Search']"));
+      await click(runtime, switcherRow(runtime, "Second topic"));
+      await settle(runtime);
+      expect(runtime.window.location.hash).toBe("#/courses/test-course/matrix/two");
+
+      await act(async () => {
+        runtime.window.history.back();
+        await new Promise((resolve) => setTimeout(resolve, 25));
+      });
+      await settle(runtime);
+
+      expect(runtime.window.location.hash).toBe("#/courses/test-course/graph/one");
+      expect(runtime.query(".gf-main").classList.contains("is-graph")).toBe(true);
+    } finally {
+      await runtime.cleanup();
+    }
+  });
+
+  test("closes Help back to the course address", async () => {
+    const runtime = await renderApp(1340);
+
+    try {
+      const courseHash = runtime.window.location.hash;
+      await click(runtime, runtime.query("button[aria-label='Help']"));
+      expect(runtime.window.location.hash).toBe("#/help");
+
+      await click(runtime, runtime.query("button[aria-label='Help']"));
+      expect(runtime.window.location.hash).toBe(courseHash);
+      expect(runtime.query(".gf-main").classList.contains("is-matrix")).toBe(true);
+    } finally {
+      await runtime.cleanup();
+    }
+  });
+
+  test("replaces the destination entry when a course is opened from Help", async () => {
+    const runtime = await renderApp(1340, {
+      courses: [courseMeta, secondCourseMeta],
+    });
+
+    try {
+      await click(runtime, runtime.query("button[aria-label='Help']"));
+      const secondRow = Array.from(
+        runtime.container.querySelectorAll(".gf-side-row"),
+      ).find((item) => item.textContent?.includes("Second course"));
+      expect(secondRow).toBeDefined();
+      await click(runtime, secondRow!);
+      await settle(runtime);
+
+      expect(runtime.window.location.hash).toBe("#/courses/second-course/matrix/three");
+
+      await act(async () => {
+        runtime.window.history.back();
+        await new Promise((resolve) => setTimeout(resolve, 25));
+      });
+      await settle(runtime);
+
+      expect(runtime.window.location.hash).toBe("#/courses/test-course/matrix/one");
+      expect(runtime.query(".gf-main").classList.contains("is-matrix")).toBe(true);
+    } finally {
+      await runtime.cleanup();
+    }
+  });
+
+  test("replaces the previous destination when About opens from Help", async () => {
+    const runtime = await renderApp(1340);
+
+    try {
+      await click(runtime, runtime.query("button[aria-label='Help']"));
+      await click(runtime, runtime.query(".gf-help-about"));
+      expect(runtime.query(".gf-main").classList.contains("is-about")).toBe(true);
+
+      await act(async () => {
+        runtime.window.history.back();
+        await new Promise((resolve) => setTimeout(resolve, 25));
+      });
+      await settle(runtime);
+
+      expect(runtime.query(".gf-main").classList.contains("is-matrix")).toBe(true);
+      expect(runtime.query(".gf-main").classList.contains("is-help")).toBe(false);
+    } finally {
+      await runtime.cleanup();
+    }
+  });
+
+  test("ignores a stale return target that names a missing course", async () => {
+    const runtime = await renderApp(1340, {
+      hash: "#/help",
+      historyState: {
+        grafit: true,
+        returnTo: "#/courses/missing/matrix/one",
+      },
+    });
+
+    try {
+      await click(runtime, runtime.query("button[aria-label='Help']"));
+      await settle(runtime);
+
+      expect(runtime.window.location.hash).toBe("#/courses/test-course/matrix/one");
+      expect(runtime.container.querySelector(".gf-status-page")).toBeNull();
+    } finally {
+      await runtime.cleanup();
+    }
+  });
+
+  test("closes a deep-linked Overview to the first course", async () => {
+    const runtime = await renderApp(1340, { hash: "#/overview" });
+
+    try {
+      expect(runtime.query(".gf-main").classList.contains("is-overview")).toBe(true);
+
+      await click(runtime, runtime.query("button[aria-label='Overview']"));
+      expect(runtime.query(".gf-main").classList.contains("is-matrix")).toBe(true);
+      expect(runtime.window.location.hash).toBe("#/courses/test-course/matrix/one");
+    } finally {
+      await runtime.cleanup();
+    }
+  });
+
+  test("closes the docked Details pane for deep-linked destinations", async () => {
+    for (const hash of ["#/help", "#/overview", "#/about"] as const) {
+      const runtime = await renderApp(1340, { hash });
+
+      try {
+        const detailDock = runtime.query(".gf-dock.is-end");
+        expect(detailDock.classList.contains("is-open")).toBe(false);
+        expect(detailDock.hasAttribute("inert")).toBe(true);
+        if (hash === "#/about") {
+          expect(runtime.query(".gf-dock.is-start").classList.contains("is-open")).toBe(
+            false,
+          );
+        }
+      } finally {
+        await runtime.cleanup();
+      }
+    }
+  });
+
+  test("keeps destination Details closed through Back and Forward", async () => {
+    const runtime = await renderApp(1340);
+
+    try {
+      const detailDock = runtime.query(".gf-dock.is-end");
+      expect(detailDock.classList.contains("is-open")).toBe(true);
+
+      await click(runtime, runtime.query("button[aria-label='Help']"));
+      expect(detailDock.classList.contains("is-open")).toBe(false);
+
+      await act(async () => {
+        runtime.window.history.back();
+        await new Promise((resolve) => setTimeout(resolve, 25));
+      });
+      await settle(runtime);
+
+      expect(runtime.query(".gf-main").classList.contains("is-matrix")).toBe(true);
+      expect(detailDock.classList.contains("is-open")).toBe(true);
+
+      await act(async () => {
+        runtime.window.history.forward();
+        await new Promise((resolve) => setTimeout(resolve, 25));
+      });
+      await settle(runtime);
+
+      expect(runtime.query(".gf-main").classList.contains("is-help")).toBe(true);
+      expect(detailDock.classList.contains("is-open")).toBe(false);
+    } finally {
+      await runtime.cleanup();
+    }
+  });
+
+  test("restores the destination course from history state on reload", async () => {
+    const runtime = await renderApp(1340, {
+      courses: [courseMeta, secondCourseMeta],
+      hash: "#/help",
+      historyState: {
+        grafit: true,
+        returnTo: "#/courses/second-course/matrix/three",
+      },
+    });
+
+    try {
+      expect(runtime.query(".gf-side-row.is-active").textContent).toContain(
+        "Second course",
+      );
+
+      await click(runtime, runtime.query("button[aria-label='Help']"));
+      expect(runtime.window.location.hash).toBe("#/courses/second-course/matrix/three");
+    } finally {
+      await runtime.cleanup();
+    }
+  });
+
+  test("ignores a stale view response after switching course", async () => {
+    let resolveFirstView!: (value: ViewData) => void;
+    const firstView = new Promise<ViewData>((resolve) => {
+      resolveFirstView = resolve;
+    });
+    let resolveSecondCourse!: (value: Course) => void;
+    const secondCourseDetail = new Promise<Course>((resolve) => {
+      resolveSecondCourse = resolve;
+    });
+    let resolveSecondView!: (value: ViewData) => void;
+    const secondViewPending = new Promise<ViewData>((resolve) => {
+      resolveSecondView = resolve;
+    });
+
+    const runtime = await renderApp(1340, {
+      courses: [courseMeta, secondCourseMeta],
+      deferViews: {
+        [course.id]: firstView,
+        [secondCourse.id]: secondViewPending,
+      },
+      deferSecondCourse: secondCourseDetail,
+    });
+
+    try {
+      const secondRow = Array.from(
+        runtime.container.querySelectorAll(".gf-side-row"),
+      ).find((item) => item.textContent?.includes("Second course"));
+      expect(secondRow).toBeDefined();
+      await click(runtime, secondRow!);
+      await settle(runtime);
+
+      await act(async () => {
+        resolveFirstView(view);
+      });
+      await settle(runtime);
+
+      await act(async () => {
+        resolveSecondCourse(secondCourse);
+      });
+      await settle(runtime);
+
+      expect(runtime.query(".gf-dock.is-end").textContent).not.toContain(
+        "No unlocked topics",
+      );
+
+      await act(async () => {
+        resolveSecondView(secondView);
+      });
+      await settle(runtime);
+
+      const unlocks = Array.from(
+        runtime.container.querySelectorAll(".gf-section-head"),
+      ).find((item) => item.textContent?.includes("Unlocks"));
+      expect(unlocks).toBeDefined();
+      await click(runtime, unlocks!);
+      await settle(runtime);
+
+      expect(runtime.query("#detail-panel").textContent).toContain("Fourth topic");
+    } finally {
+      await runtime.cleanup();
+    }
+  });
+
+  test("updates the document title with the route", async () => {
+    const runtime = await renderApp(1340);
+
+    try {
+      expect(runtime.window.document.title).toBe("Test course Matrix - Grafit");
+
+      await click(runtime, runtime.query("button[aria-label='Help']"));
+      expect(runtime.window.document.title).toBe("Help - Grafit");
+
+      await click(runtime, runtime.query("button[aria-label='Help']"));
+      await click(runtime, runtime.query("button[aria-label='Overview']"));
+      expect(runtime.window.document.title).toBe("Overview - Grafit");
+    } finally {
+      await runtime.cleanup();
+    }
+  });
+
+  test("navigates to a topic from a Study prerequisite", async () => {
+    const runtime = await renderApp(1340);
+
+    try {
+      await click(runtime, runtime.query("button[aria-label='Search']"));
+      await click(runtime, switcherRow(runtime, "Second topic"));
+      await settle(runtime);
+      await selectView(runtime, 2);
+      await settle(runtime);
+
+      const prerequisite = runtime.query(".gf-study-prerequisite");
+      expect(prerequisite.textContent).toContain("First topic");
+      await click(runtime, prerequisite);
+      await settle(runtime);
+
+      expect(runtime.window.location.hash).toBe("#/courses/test-course/study/one");
+      expect(runtime.query(".gf-reading-page").textContent).toContain("First topic");
+    } finally {
+      await runtime.cleanup();
+    }
+  });
+
+  test("renders the not-found page for an unknown course", async () => {
+    const runtime = await renderApp(1340, {
+      hash: "#/courses/missing/matrix",
+    });
+
+    try {
+      expect(runtime.query(".gf-status-page").classList.contains("is-not-found")).toBe(
+        true,
+      );
+      expect(runtime.container.textContent).toContain("Page not found");
+    } finally {
+      await runtime.cleanup();
+    }
+  });
+
+  test("recovers from an unknown hash at the root", async () => {
+    const runtime = await renderApp(1340, { hash: "#/not-a-route" });
+
+    try {
+      expect(runtime.query(".gf-main").classList.contains("is-overview")).toBe(true);
+      expect(runtime.window.location.hash).toBe("#/overview");
     } finally {
       await runtime.cleanup();
     }
@@ -891,7 +1312,7 @@ describe("App information navigation", () => {
         runtime.query("button[aria-label='Help']").getAttribute("aria-pressed"),
       ).toBe("false");
       expect(runtime.query(".gf-about-back").textContent).toContain("Back to app");
-      expect(runtime.query(".gf-about-back").getAttribute("href")).toBe("#app");
+      expect(runtime.query(".gf-about-back").tagName).toBe("BUTTON");
       expect(runtime.window.document.activeElement).toBe(
         runtime.query(".gf-about-back"),
       );
@@ -923,6 +1344,32 @@ describe("App information navigation", () => {
     }
   });
 
+  test("restores Help focus after leaving About with browser Back", async () => {
+    const runtime = await renderApp(1340);
+
+    try {
+      await click(runtime, runtime.query("button[aria-label='Help']"));
+      await click(runtime, runtime.query(".gf-help-about"));
+      expect(runtime.query(".gf-main").classList.contains("is-about")).toBe(true);
+      expect(runtime.window.document.activeElement).toBe(
+        runtime.query(".gf-about-back"),
+      );
+
+      await act(async () => {
+        runtime.window.history.back();
+        await new Promise((resolve) => setTimeout(resolve, 25));
+      });
+      await settle(runtime);
+
+      expect(runtime.query(".gf-main").classList.contains("is-matrix")).toBe(true);
+      expect(runtime.window.document.activeElement).toBe(
+        runtime.query("button[aria-label='Help']"),
+      );
+    } finally {
+      await runtime.cleanup();
+    }
+  });
+
   test("returns to Matrix with Ctrl+G from About", async () => {
     const runtime = await renderApp(1340);
     try {
@@ -946,6 +1393,40 @@ describe("App information navigation", () => {
       expect(runtime.window.document.activeElement).toBe(
         runtime.query("button[aria-label='Help']"),
       );
+    } finally {
+      await runtime.cleanup();
+    }
+  });
+
+  test("keeps the selected topic with Ctrl+G from a manually opened Help page", async () => {
+    const runtime = await renderApp(1340, {
+      hash: "#/courses/test-course/matrix/two",
+    });
+
+    try {
+      expect(runtime.window.location.hash).toBe("#/courses/test-course/matrix/two");
+
+      await act(async () => {
+        runtime.window.location.hash = "#/help";
+        await new Promise((resolve) => setTimeout(resolve, 0));
+      });
+      await settle(runtime);
+      expect(runtime.query(".gf-main").classList.contains("is-help")).toBe(true);
+
+      await act(async () => {
+        runtime.window.dispatchEvent(
+          new runtime.window.KeyboardEvent("keydown", {
+            key: "g",
+            ctrlKey: true,
+            bubbles: true,
+            cancelable: true,
+          }),
+        );
+      });
+      await settle(runtime);
+
+      expect(runtime.window.location.hash).toBe("#/courses/test-course/matrix/two");
+      expect(runtime.query(".gf-main").classList.contains("is-matrix")).toBe(true);
     } finally {
       await runtime.cleanup();
     }
@@ -1230,6 +1711,34 @@ describe("App Study navigation", () => {
       await selectView(runtime, 0);
       await settle(runtime);
       expect(detailDock.classList.contains("is-open")).toBe(false);
+    } finally {
+      await runtime.cleanup();
+    }
+  });
+
+  test("restores Details when returning to Study from Help", async () => {
+    const runtime = await renderApp(1340);
+
+    try {
+      const detailDock = runtime.query(".gf-dock.is-end");
+      const details = runtime.query<HTMLButtonElement>("button[aria-label='Details']");
+      const help = runtime.query<HTMLButtonElement>("button[aria-label='Help']");
+
+      await selectView(runtime, 2);
+      await settle(runtime);
+      expect(detailDock.classList.contains("is-open")).toBe(false);
+
+      await click(runtime, details);
+      expect(detailDock.classList.contains("is-open")).toBe(true);
+
+      await click(runtime, help);
+      await settle(runtime);
+      expect(detailDock.classList.contains("is-open")).toBe(false);
+
+      await click(runtime, help);
+      await settle(runtime);
+      expect(runtime.window.location.hash).toContain("/study/");
+      expect(detailDock.classList.contains("is-open")).toBe(true);
     } finally {
       await runtime.cleanup();
     }

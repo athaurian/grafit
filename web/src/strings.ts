@@ -9,6 +9,7 @@ export function requestFailed(status: number): string {
 }
 
 // App shell
+export const APP_TITLE = "Grafit";
 export const APP_LOADING = "Loading Grafit…";
 export const APP_LOAD_ERROR = "Grafit could not be loaded.";
 export const APP_ERROR_DESCRIPTION =

@@ -1803,11 +1803,15 @@ button.gf-text-link {
   align-items: center;
   gap: var(--gf-space-6);
   padding: var(--gf-space-4) 0;
+  border: 0;
+  background: none;
   color: var(--md-sys-color-primary);
+  font-family: inherit;
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;
   text-decoration: none;
+  cursor: pointer;
 }
 .gf-about-back:hover {
   text-decoration: underline;

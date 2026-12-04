@@ -1,6 +1,7 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { api } from "./lib/api";
+import { parseRoute, serializeRoute, type Route } from "./lib/route";
 import { AboutPage } from "./components/AboutPage";
 import { AppStatusPage } from "./components/AppStatusPage";
 import { CourseSidebar } from "./components/CourseSidebar";
@@ -41,10 +42,12 @@ import {
   APP_NO_COURSES,
   APP_OVERVIEW,
   APP_STUDY,
+  APP_TITLE,
   APP_VIEW_ARIA,
   courseCountLabel,
   HELP_ARIA,
   HELP_HEADLINE,
+  NOT_FOUND_TITLE,
   RIBBON_DETAILS,
   SIDEBAR_ARIA,
   STATUS_NOT_SAVED,
@@ -99,10 +102,16 @@ function saveProgress(courseId: string, statuses: Record<string, Status>): boole
   }
 }
 
+function historyReturnTo(): string | undefined {
+  const state = window.history.state as { returnTo?: unknown } | null;
+  return typeof state?.returnTo === "string" ? state.returnTo : undefined;
+}
+
 export default function App() {
   const isLarge = useMediaQuery(SIDEBAR_DOCK_QUERY);
   const isExpanded = useMediaQuery(DETAIL_DOCK_QUERY);
   const [courses, setCourses] = useState<CourseMeta[]>([]);
+  const [coursesLoaded, setCoursesLoaded] = useState(false);
   const [courseId, setCourseId] = useState<string | null>(null);
   const [course, setCourse] = useState<Course | null>(null);
   const [view, setView] = useState<ViewData | null>(null);
@@ -110,14 +119,24 @@ export default function App() {
     Record<string, Record<string, Status>>
   >({});
   const [selectedTopic, setSelectedTopic] = useState("");
-  const [viewMode, setViewMode] = useState<ViewMode>("matrix");
+  const [viewMode, setViewMode] = useState<ViewMode>(() => {
+    const initial = parseRoute(window.location.hash);
+    return initial?.name === "course" ? initial.view : "matrix";
+  });
+  const [route, setRoute] = useState<Route>(
+    () => parseRoute(window.location.hash) ?? { name: "overview" },
+  );
+  const [courseNotFound, setCourseNotFound] = useState(false);
   const [chainOnly, setChainOnly] = useState(false);
-  const [sidebarOpen, setSidebarOpen] = useState(isLarge);
-  const [detailOpen, setDetailOpen] = useState(isExpanded);
+  const [sidebarOpen, setSidebarOpen] = useState(() => {
+    const initial = parseRoute(window.location.hash);
+    return initial?.name === "about" ? false : isLarge;
+  });
+  const [detailOpen, setDetailOpen] = useState(() => {
+    const initial = parseRoute(window.location.hash);
+    return initial?.name === "course" ? isExpanded : false;
+  });
   const [switcherOpen, setSwitcherOpen] = useState(false);
-  const [helpOpen, setHelpOpen] = useState(false);
-  const [aboutOpen, setAboutOpen] = useState(false);
-  const [overviewOpen, setOverviewOpen] = useState(false);
   const [theme, setTheme] = useState<Theme>(() =>
     resolveTheme(readStoredTheme(), prefersLight()),
   );
@@ -128,9 +147,20 @@ export default function App() {
   const [retryToken, setRetryToken] = useState(0);
   const [courseRetryToken, setCourseRetryToken] = useState(0);
   const [tabsElement, setTabsElement] = useState<HTMLElement | null>(null);
+  const overviewOpen = route.name === "overview";
+  const helpOpen = route.name === "help";
+  const aboutOpen = route.name === "about";
+  const destinationOpen = overviewOpen || helpOpen || aboutOpen;
+  const routeView = route.name === "course" ? route.view : null;
+  const displayViewMode = routeView ?? viewMode;
+
   const viewRequest = useRef(0);
-  const focusReturnOnAboutClose = useRef(false);
-  const pendingTopic = useRef<string | null>(null);
+  const previousAboutOpen = useRef(aboutOpen);
+  const routeRef = useRef(route);
+  const courseIdRef = useRef(courseId);
+  const activeTopicIdRef = useRef("");
+  const previousRouteName = useRef(route.name);
+  const previousRouteView = useRef<ViewMode | null>(null);
   const sidebarMode: PanelMode = isLarge ? "docked" : "overlay";
   const detailMode: PanelMode = isExpanded ? "docked" : "overlay";
   const previousSidebarMode = useRef(sidebarMode);
@@ -138,33 +168,107 @@ export default function App() {
   const sidebarPreference = useRef<boolean | null>(null);
   const detailPreference = useRef<boolean | null>(null);
   const studyDetailDesired = useRef(false);
-  const viewModeRef = useRef(viewMode);
+  const viewModeRef = useRef(displayViewMode);
   const detailOpenRef = useRef(detailOpen);
-  viewModeRef.current = viewMode;
+  const changeViewModeRef = useRef<(view: ViewMode) => void>(() => {});
+  routeRef.current = route;
+  courseIdRef.current = courseId;
+  viewModeRef.current = displayViewMode;
   detailOpenRef.current = detailOpen;
 
-  function desiredDetailOpen(view: ViewMode): boolean {
-    if (view === "study") return studyDetailDesired.current;
-    return detailPreference.current ?? detailMode === "docked";
-  }
+  const navigate = useCallback(
+    (next: Route, options: { replace?: boolean; returnTo?: string } = {}) => {
+      const hash = serializeRoute(next);
+      const state: { grafit: true; returnTo?: string } = { grafit: true };
+      if (options.returnTo) state.returnTo = options.returnTo;
+      if (options.replace || hash === serializeRoute(routeRef.current)) {
+        window.history.replaceState(state, "", hash);
+      } else {
+        window.history.pushState(state, "", hash);
+      }
+      setRoute(next);
+    },
+    [],
+  );
+
+  const desiredDetailOpen = useCallback(
+    (view: ViewMode): boolean => {
+      if (view === "study") return studyDetailDesired.current;
+      return detailPreference.current ?? detailMode === "docked";
+    },
+    [detailMode],
+  );
 
   function applyDetailOpen(open: boolean) {
     detailOpenRef.current = open;
     setDetailOpen(open);
   }
 
-  function changeViewMode(next: ViewMode) {
+  function changeViewMode(
+    next: ViewMode,
+    options: { forceDetailClose?: boolean } = {},
+  ) {
     const current = viewModeRef.current;
+    if (current === next) {
+      if (options.forceDetailClose && next === "study") {
+        studyDetailDesired.current = false;
+        applyDetailOpen(false);
+      }
+      setViewMode(next);
+      return;
+    }
     if (next === "study") {
       studyDetailDesired.current = false;
       applyDetailOpen(false);
     }
-    if (current === next) {
-      setViewMode(next);
-      return;
-    }
     viewModeRef.current = next;
     setViewMode(next);
+    if (courseId && routeRef.current.name === "course") {
+      navigate({
+        name: "course",
+        courseId,
+        view: next,
+        topicId: routeRef.current.topicId ?? selectedTopic ?? null,
+      });
+    }
+  }
+
+  changeViewModeRef.current = changeViewMode;
+
+  function openDestination(name: "overview" | "help" | "about") {
+    const returnTo =
+      route.name === "course" ? serializeRoute(route) : historyReturnTo();
+    navigate({ name }, { replace: route.name !== "course", returnTo });
+    applyDetailOpen(false);
+  }
+
+  function validReturnRoute(target: Route | null): Route | null {
+    if (target?.name !== "course") return target;
+    return courses.some((item) => item.id === target.courseId) ? target : null;
+  }
+
+  function closeDestination() {
+    const returnTo = historyReturnTo();
+    const next = validReturnRoute(returnTo ? parseRoute(returnTo) : null);
+    if (next) {
+      navigate(next, { replace: true });
+      return;
+    }
+    if (courseId) {
+      navigate(
+        {
+          name: "course",
+          courseId,
+          view: viewModeRef.current,
+          topicId: selectedTopic || null,
+        },
+        { replace: true },
+      );
+      return;
+    }
+    if (route.name !== "overview") {
+      navigate({ name: "overview" }, { replace: true });
+    }
   }
 
   useLayoutEffect(() => {
@@ -192,8 +296,9 @@ export default function App() {
   }, [detailMode, overviewOpen, helpOpen, aboutOpen]);
 
   useLayoutEffect(() => {
-    if (aboutOpen || !focusReturnOnAboutClose.current) return;
-    focusReturnOnAboutClose.current = false;
+    const wasOpen = previousAboutOpen.current;
+    previousAboutOpen.current = aboutOpen;
+    if (!wasOpen || aboutOpen) return;
     const help = document.querySelector<HTMLButtonElement>("button[aria-label='Help']");
     const target =
       help && !help.disabled ? help : document.querySelector<HTMLElement>(".gf-main");
@@ -205,22 +310,20 @@ export default function App() {
     function onChange() {
       const index =
         (tabsElement as HTMLElement & { activeTabIndex?: number }).activeTabIndex ?? 0;
-      setOverviewOpen(false);
-      changeViewMode(VIEW_MODES[index] ?? "matrix");
+      changeViewModeRef.current(VIEW_MODES[index] ?? "matrix");
     }
     tabsElement.addEventListener("change", onChange);
     return () => tabsElement.removeEventListener("change", onChange);
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- the handler reads the latest view state through refs
   }, [tabsElement]);
 
   useEffect(() => {
     if (!tabsElement) return;
     const tabs = tabsElement as HTMLElement & { activeTabIndex?: number };
-    const index = VIEW_MODES.indexOf(viewMode);
+    const index = VIEW_MODES.indexOf(displayViewMode);
     if (index >= 0 && tabs.activeTabIndex !== index) {
       tabs.activeTabIndex = index;
     }
-  }, [tabsElement, viewMode]);
+  }, [tabsElement, displayViewMode]);
 
   useLayoutEffect(() => {
     applyTheme(theme);
@@ -238,6 +341,51 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    if (!parseRoute(window.location.hash)) {
+      window.history.replaceState({ grafit: true }, "", "#/overview");
+    }
+
+    function onHashChange() {
+      const next = parseRoute(window.location.hash);
+      if (next) {
+        setRoute(next);
+      } else {
+        window.history.replaceState({ grafit: true }, "", "#/overview");
+        setRoute({ name: "overview" });
+      }
+    }
+
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, []);
+
+  useLayoutEffect(() => {
+    if (!routeView) return;
+    if (routeView === "study" && previousRouteView.current !== "study") {
+      studyDetailDesired.current = false;
+      applyDetailOpen(false);
+    }
+    previousRouteView.current = routeView;
+    setViewMode(routeView);
+  }, [routeView]);
+
+  useLayoutEffect(() => {
+    if (destinationOpen) applyDetailOpen(false);
+  }, [destinationOpen, route.name]);
+
+  useLayoutEffect(() => {
+    if (aboutOpen) setSidebarOpen(false);
+  }, [aboutOpen]);
+
+  useEffect(() => {
+    const previous = previousRouteName.current;
+    previousRouteName.current = route.name;
+    if (route.name === "course" && previous !== "course") {
+      applyDetailOpen(desiredDetailOpen(route.view));
+    }
+  }, [route, desiredDetailOpen]);
+
+  useEffect(() => {
     let alive = true;
     setBootError(null);
     api
@@ -245,6 +393,7 @@ export default function App() {
       .then((data) => {
         if (!alive) return;
         setCourses(data.courses);
+        setCoursesLoaded(true);
         setAllStatuses(
           Object.fromEntries(
             data.courses.map((item) => [
@@ -253,9 +402,7 @@ export default function App() {
             ]),
           ),
         );
-        if (data.courses.length > 0) {
-          setCourseId(data.courses[0].id);
-        } else {
+        if (data.courses.length === 0) {
           setBootError(APP_NO_COURSES);
         }
       })
@@ -266,6 +413,33 @@ export default function App() {
       alive = false;
     };
   }, []);
+
+  useEffect(() => {
+    if (!coursesLoaded) return;
+    const first = courses[0];
+    if (!first) return;
+
+    if (route.name !== "course") {
+      setCourseNotFound(false);
+      const returnTo = historyReturnTo();
+      const suspended = returnTo ? parseRoute(returnTo) : null;
+      const suspendedId = suspended?.name === "course" ? suspended.courseId : null;
+      const validSuspended =
+        suspendedId && courses.some((item) => item.id === suspendedId)
+          ? suspendedId
+          : null;
+      setCourseId((current) => validSuspended ?? current ?? first.id);
+      return;
+    }
+
+    if (!courses.some((item) => item.id === route.courseId)) {
+      setCourseNotFound(true);
+      return;
+    }
+
+    setCourseNotFound(false);
+    setCourseId(route.courseId);
+  }, [route, courses, coursesLoaded]);
 
   useEffect(() => {
     if (!courseId) return;
@@ -285,8 +459,10 @@ export default function App() {
         const topicIds = data.topics.map((topic) => topic.id);
         const initial = statusesForTopics(topicIds, loadProgress(courseId, topicIds));
         setAllStatuses((previous) => ({ ...previous, [courseId]: initial }));
-        const queued = pendingTopic.current;
-        pendingTopic.current = null;
+        const queued =
+          routeRef.current.name === "course" && routeRef.current.courseId === courseId
+            ? routeRef.current.topicId
+            : null;
         setSelectedTopic(
           queued && topicIds.includes(queued) ? queued : (data.topics[0]?.id ?? ""),
         );
@@ -302,32 +478,89 @@ export default function App() {
 
   const statuses = courseId ? allStatuses[courseId] : undefined;
   const activeCourse = course?.id === courseId ? course : null;
+  const requestedTopic =
+    route.name === "course" ? (route.topicId ?? selectedTopic) : selectedTopic;
   const activeTopic = activeCourse
-    ? (activeCourse.topics.find((topic) => topic.id === selectedTopic) ??
+    ? (activeCourse.topics.find((topic) => topic.id === requestedTopic) ??
       activeCourse.topics[0])
     : null;
+  activeTopicIdRef.current = activeTopic?.id ?? "";
   const selectedCourse = courses.find((item) => item.id === courseId) ?? null;
   const contentError = viewError ?? bootError;
 
   useEffect(() => {
+    if (route.name !== "course" || !activeCourse) return;
+    if (activeCourse.id !== route.courseId) return;
+
+    const ids = new Set(activeCourse.topics.map((topic) => topic.id));
+    if (route.topicId && ids.has(route.topicId)) {
+      if (selectedTopic !== route.topicId) setSelectedTopic(route.topicId);
+      return;
+    }
+
+    const first = activeCourse.topics[0]?.id;
+    if (!first) return;
+    if (selectedTopic !== first) setSelectedTopic(first);
+    navigate({ ...route, topicId: first }, { replace: true });
+  }, [route, activeCourse, selectedTopic, navigate]);
+
+  useEffect(() => {
+    if (courseNotFound) {
+      document.title = `${NOT_FOUND_TITLE} - ${APP_TITLE}`;
+      return;
+    }
+    if (route.name === "overview") {
+      document.title = `${APP_OVERVIEW} - ${APP_TITLE}`;
+      return;
+    }
+    if (route.name === "help") {
+      document.title = `${HELP_ARIA} - ${APP_TITLE}`;
+      return;
+    }
+    if (route.name === "about") {
+      document.title = ABOUT_TITLE;
+      return;
+    }
+    if (!selectedCourse) {
+      document.title = APP_TITLE;
+      return;
+    }
+    const view =
+      route.view === "matrix"
+        ? APP_MATRIX
+        : route.view === "graph"
+          ? APP_GRAPH
+          : APP_STUDY;
+    document.title = `${selectedCourse.name} ${view} - ${APP_TITLE}`;
+  }, [route, selectedCourse, courseNotFound]);
+
+  useEffect(() => {
     if (!courseId || !course || course.id !== courseId) return;
-    if (!statuses || !selectedTopic) return;
+    if (!statuses || !activeTopic) return;
+    let alive = true;
+    const requestedCourseId = courseId;
+    const requestedTopicId = activeTopic.id;
     const sequence = ++viewRequest.current;
     setViewPending(true);
     api
-      .view(courseId, statuses, selectedTopic)
+      .view(requestedCourseId, statuses, requestedTopicId)
       .then((data) => {
-        if (sequence !== viewRequest.current) return;
+        if (!alive || sequence !== viewRequest.current) return;
+        if (courseIdRef.current !== requestedCourseId) return;
+        if (activeTopicIdRef.current !== requestedTopicId) return;
         setView(data);
         setViewError(null);
         setViewPending(false);
       })
       .catch((error: Error) => {
-        if (sequence !== viewRequest.current) return;
+        if (!alive || sequence !== viewRequest.current) return;
         setViewError(error.message);
         setViewPending(false);
       });
-  }, [courseId, course, statuses, selectedTopic, retryToken]);
+    return () => {
+      alive = false;
+    };
+  }, [courseId, course, statuses, activeTopic, retryToken]);
 
   useEffect(() => {
     if (!courseId || !statuses) return;
@@ -353,16 +586,30 @@ export default function App() {
       }
       if (modifier && key === "g") {
         event.preventDefault();
-        const returningToMatrix = overviewOpen || helpOpen || aboutOpen;
-        if (aboutOpen) focusReturnOnAboutClose.current = true;
-        setAboutOpen(false);
-        setHelpOpen(false);
-        if (returningToMatrix) {
-          setOverviewOpen(false);
-          changeViewMode("matrix");
-          applyDetailOpen(desiredDetailOpen("matrix"));
+
+        if (route.name !== "course") {
+          const returnTo = historyReturnTo();
+          const suspended = validReturnRoute(returnTo ? parseRoute(returnTo) : null);
+          const targetCourseId =
+            suspended?.name === "course" ? suspended.courseId : courseId;
+          if (targetCourseId) {
+            navigate(
+              {
+                name: "course",
+                courseId: targetCourseId,
+                view: "matrix",
+                topicId:
+                  suspended?.name === "course"
+                    ? suspended.topicId
+                    : selectedTopic || null,
+              },
+              { replace: true },
+            );
+            applyDetailOpen(desiredDetailOpen("matrix"));
+          }
           return;
         }
+
         const index = VIEW_MODES.indexOf(viewModeRef.current);
         changeViewMode(VIEW_MODES[(index + 1) % VIEW_MODES.length] ?? "matrix");
         return;
@@ -371,7 +618,7 @@ export default function App() {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- keyboard actions read the latest view state through refs
-  }, [helpOpen, aboutOpen, overviewOpen, detailMode]);
+  }, [aboutOpen, detailMode, route, courseId, courses, selectedTopic]);
 
   function handleStatus(topicId: string, status: Status) {
     if (!courseId) return;
@@ -403,24 +650,39 @@ export default function App() {
     persistCourses(reset);
   }
 
-  function handleInspect(topicId: string) {
-    setAboutOpen(false);
-    setHelpOpen(false);
+  function handleTopicLink(topicId: string) {
     setSelectedTopic(topicId);
-    if (overviewOpen) {
-      setOverviewOpen(false);
-      changeViewMode("matrix");
-    } else if (viewModeRef.current === "study") {
-      return;
+    if (!courseId) return;
+    navigate({
+      name: "course",
+      courseId,
+      view: route.name === "course" ? route.view : viewModeRef.current,
+      topicId,
+    });
+  }
+
+  function handleInspect(topicId: string) {
+    if (!courseId) return;
+    setSelectedTopic(topicId);
+    if (route.name === "course") {
+      navigate({ ...route, topicId });
+    } else {
+      navigate({
+        name: "course",
+        courseId,
+        view: overviewOpen ? "matrix" : viewModeRef.current,
+        topicId,
+      });
     }
     detailPreference.current = true;
     applyDetailOpen(true);
   }
 
   function handleMatrixSelect(topicId: string) {
-    setAboutOpen(false);
-    setHelpOpen(false);
     setSelectedTopic(topicId);
+    if (courseId) {
+      navigate({ name: "course", courseId, view: "matrix", topicId });
+    }
     if (detailMode === "docked") {
       detailPreference.current = true;
       applyDetailOpen(true);
@@ -428,9 +690,10 @@ export default function App() {
   }
 
   function handleGraphSelect(topicId: string) {
-    setAboutOpen(false);
-    setHelpOpen(false);
     setSelectedTopic(topicId);
+    if (courseId) {
+      navigate({ name: "course", courseId, view: "graph", topicId });
+    }
     if (detailMode === "docked") {
       detailPreference.current = true;
       applyDetailOpen(true);
@@ -438,12 +701,13 @@ export default function App() {
   }
 
   function handleCourseSelect(id: string) {
-    pendingTopic.current = null;
-    setAboutOpen(false);
-    setOverviewOpen(false);
-    setHelpOpen(false);
-    setCourseId(id);
-    changeViewMode("matrix");
+    const replace = route.name === "help" || route.name === "about";
+    const currentTopic =
+      routeRef.current.name === "course" ? routeRef.current.topicId : selectedTopic;
+    const topicId = id === courseId ? (currentTopic ?? null) : null;
+    navigate({ name: "course", courseId: id, view: "matrix", topicId }, { replace });
+    viewModeRef.current = "matrix";
+    setViewMode("matrix");
     if (sidebarMode === "overlay") {
       setSidebarOpen(false);
     }
@@ -452,66 +716,57 @@ export default function App() {
   function handleSwitcherSelect(topicId: string) {
     const match = courses.find((item) => item.topic_ids.includes(topicId));
     setSwitcherOpen(false);
-    setHelpOpen(false);
-    setAboutOpen(false);
-    setOverviewOpen(false);
-    changeViewMode("matrix");
-    detailPreference.current = true;
-    applyDetailOpen(true);
     if (sidebarMode === "overlay") {
       setSidebarOpen(false);
     }
     if (!match) return;
-    if (match.id === courseId) {
-      if (course?.id === courseId) {
-        pendingTopic.current = null;
-        setSelectedTopic(topicId);
-      } else {
-        pendingTopic.current = topicId;
-      }
-    } else {
-      pendingTopic.current = topicId;
-      setCourseId(match.id);
-    }
+
+    const replace = route.name === "help" || route.name === "about";
+    navigate(
+      { name: "course", courseId: match.id, view: "matrix", topicId },
+      { replace },
+    );
+    viewModeRef.current = "matrix";
+    setViewMode("matrix");
+    detailPreference.current = true;
+    applyDetailOpen(true);
   }
 
   function handleToggleOverview() {
-    const next = !overviewOpen;
-    setAboutOpen(false);
-    setHelpOpen(false);
-    setOverviewOpen(next);
-    applyDetailOpen(next ? false : desiredDetailOpen(viewModeRef.current));
+    if (overviewOpen) {
+      closeDestination();
+      applyDetailOpen(desiredDetailOpen(viewModeRef.current));
+      return;
+    }
+    openDestination("overview");
   }
 
   function handleToggleHelp() {
-    const next = !helpOpen;
-    setAboutOpen(false);
-    setOverviewOpen(false);
-    setHelpOpen(next);
-    applyDetailOpen(next ? false : desiredDetailOpen(viewModeRef.current));
+    if (helpOpen) {
+      closeDestination();
+      applyDetailOpen(desiredDetailOpen(viewModeRef.current));
+      return;
+    }
+    openDestination("help");
   }
 
   function handleCloseOverview() {
-    setOverviewOpen(false);
+    closeDestination();
     applyDetailOpen(desiredDetailOpen(viewModeRef.current));
   }
 
   function handleCloseHelp() {
-    setHelpOpen(false);
+    closeDestination();
     applyDetailOpen(desiredDetailOpen(viewModeRef.current));
   }
 
   function handleOpenAbout() {
-    setHelpOpen(false);
-    setAboutOpen(true);
-    setOverviewOpen(false);
+    openDestination("about");
     setSidebarOpen(false);
-    applyDetailOpen(false);
   }
 
   function handleCloseAbout() {
-    focusReturnOnAboutClose.current = true;
-    setAboutOpen(false);
+    closeDestination();
     applyDetailOpen(desiredDetailOpen(viewModeRef.current));
   }
 
@@ -566,6 +821,10 @@ export default function App() {
     else setCourseRetryToken((value) => value + 1);
   }
 
+  if (courseNotFound) {
+    return <AppStatusPage variant="not-found" />;
+  }
+
   if (!courseId) {
     if (bootError) {
       return <AppStatusPage variant="error" />;
@@ -586,10 +845,10 @@ export default function App() {
         topic={activeTopic}
         view={view}
         statuses={statuses}
-        onSelectTopic={setSelectedTopic}
+        onSelectTopic={handleTopicLink}
         onStatusChange={handleStatus}
         onClose={handleDetailClose}
-        onOpenStudy={() => changeViewMode("study")}
+        onOpenStudy={() => changeViewMode("study", { forceDetailClose: true })}
       />
     ) : (
       <DetailLoading />
@@ -647,7 +906,7 @@ export default function App() {
           </SidePanel>
 
           <main
-            className={`gf-main is-${aboutOpen ? "about" : helpOpen ? "help" : overviewOpen ? "overview" : viewMode}`}
+            className={`gf-main is-${aboutOpen ? "about" : helpOpen ? "help" : overviewOpen ? "overview" : displayViewMode}`}
             tabIndex={-1}
           >
             <header className="gf-course-head">
@@ -673,11 +932,12 @@ export default function App() {
                   </div>
                 )}
               </div>
-              {showViewBar && (viewMode === "matrix" || viewMode === "graph") && (
-                <div className="gf-course-head-actions">
-                  {renderChainToggle("gf-chain-toggle-mobile")}
-                </div>
-              )}
+              {showViewBar &&
+                (displayViewMode === "matrix" || displayViewMode === "graph") && (
+                  <div className="gf-course-head-actions">
+                    {renderChainToggle("gf-chain-toggle-mobile")}
+                  </div>
+                )}
             </header>
 
             {showViewBar && (
@@ -700,7 +960,7 @@ export default function App() {
                     {APP_STUDY}
                   </md-primary-tab>
                 </md-tabs>
-                {(viewMode === "matrix" || viewMode === "graph") && (
+                {(displayViewMode === "matrix" || displayViewMode === "graph") && (
                   <div className="gf-pane-actions">
                     {renderChainToggle("gf-chain-toggle-desktop", "chain-toggle")}
                   </div>
@@ -748,7 +1008,7 @@ export default function App() {
                   chainOnly={chainOnly}
                   onSelectTopic={handleMatrixSelect}
                   onInspect={handleInspect}
-                  hidden={aboutOpen || viewMode !== "matrix"}
+                  hidden={aboutOpen || displayViewMode !== "matrix"}
                 />
                 <DagView
                   key={activeCourse.id}
@@ -758,7 +1018,7 @@ export default function App() {
                   selectedTopic={activeTopic?.id ?? ""}
                   chainOnly={chainOnly}
                   onSelectTopic={handleGraphSelect}
-                  hidden={aboutOpen || viewMode !== "graph"}
+                  hidden={aboutOpen || displayViewMode !== "graph"}
                 />
                 {activeTopic && (
                   <StudyView
@@ -766,8 +1026,8 @@ export default function App() {
                     topic={activeTopic}
                     view={view}
                     statuses={statuses}
-                    onSelectTopic={setSelectedTopic}
-                    hidden={aboutOpen || viewMode !== "study"}
+                    onSelectTopic={handleTopicLink}
+                    hidden={aboutOpen || displayViewMode !== "study"}
                   />
                 )}
               </>
@@ -775,7 +1035,7 @@ export default function App() {
               contentError ? (
                 <ErrorPane message={contentError} onRetry={handleContentRetry} />
               ) : (
-                <CourseViewLoading mode={viewMode} />
+                <CourseViewLoading mode={displayViewMode} />
               )
             ) : null}
 
@@ -795,7 +1055,7 @@ export default function App() {
         </div>
 
         <StatusBar
-          viewMode={viewMode}
+          viewMode={displayViewMode}
           overviewOpen={overviewOpen}
           helpOpen={helpOpen}
           aboutOpen={aboutOpen}
