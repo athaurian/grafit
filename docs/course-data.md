@@ -15,6 +15,7 @@ This guide covers the course data structure and curation workflow.
 | Calculus 1                           | `calc1.json`     | Unverified archive with published public Study content |
 | Introduction to Digital Systems      | `psd.json`       | Unverified archive with published public Study content |
 | Business and Technical Communication | `kombistek.json` | Unverified draft with published public Study content   |
+| Business Management                  | `manbis.json`    | Unverified draft with published public Study content   |
 
 All archive references remain unaudited.
 
@@ -77,6 +78,7 @@ All archive references remain unaudited.
 | `scripts/build_calc1_dataset.py`     | Local inventories and sidecars                       | `data/courses/calc1.json`     |
 | `scripts/build_psd_dataset.py`       | Local inventories and sidecars                       | `data/courses/psd.json`       |
 | `scripts/build_kombistek_dataset.py` | BRP weekly outline and authored public Study content | `data/courses/kombistek.json` |
+| `scripts/build_manbis_dataset.py`    | BRP weekly outline and authored public Study content | `data/courses/manbis.json`    |
 
 The builders write course JSON directly and run offline. Run a builder from the repository root with `uv run python scripts/<builder>.py` after its local inputs are in place.
 
@@ -91,7 +93,7 @@ The builders write course JSON directly and run offline. Run a builder from the 
 | Deck metadata            | DDP 1 slide indices and review date                    |
 | Public study source      | Verified citation, locator, and reuse terms            |
 
-Most builders read local inputs at build time. The Discrete Mathematics 1 and Kombistek builders store curated mappings directly. Public Study sources are authored in each builder.
+Most builders read local inputs at build time. The Discrete Mathematics 1, Kombistek, and Manbis builders store curated mappings directly. Public Study sources are authored in each builder.
 
 ## Material identity
 

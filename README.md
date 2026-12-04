@@ -53,6 +53,7 @@ The workflow in `.github/workflows/deploy-site.yml` builds the self-contained HT
 | Calculus 1                           | Unverified draft          |
 | Introduction to Digital Systems      | Unverified draft          |
 | Business and Technical Communication | Unverified draft          |
+| Business Management                  | Unverified draft          |
 
 All archive references remain unaudited. Every course publishes Study content with public readings, exercises, and recommendations. DDP 1 also publishes sanitized slide and lab titles. Prerequisite links are illustrative team proposals, and recommendations are not official academic guidance.
 
