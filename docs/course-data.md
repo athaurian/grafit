@@ -56,11 +56,11 @@ All archive references remain unaudited.
 
 ### Publication coverage
 
-| Rule              | Value                                                                             |
-| :---------------- | :-------------------------------------------------------------------------------- |
-| Minimum per topic | 2 published readings, 2 published exercises, and 1 published recommendation       |
-| Source policy     | Public HTTPS links with verified locators and no copied source text               |
-| Archive materials | DDP 1 slide and lab titles are published. Other archive pointers stay unpublished |
+| Rule              | Value                                                                                                                                    |
+| :---------------- | :--------------------------------------------------------------------------------------------------------------------------------------- |
+| Minimum per topic | 2 published readings, 2 published exercises, and 1 published recommendation                                                              |
+| Source policy     | Public HTTPS links with verified locators and no copied source text                                                                      |
+| Archive materials | DDP 1 slide and lab titles are present in Study. Reference metadata stays in topic details, and other archive pointers stay out of Study |
 
 ## Discovery and loading
 
@@ -93,7 +93,7 @@ The builders write course JSON directly and run offline. Run a builder from the 
 | Deck metadata            | DDP 1 slide indices and review date                    |
 | Public study source      | Verified citation, locator, and reuse terms            |
 
-Most builders read local inputs at build time. The Discrete Mathematics 1, Kombistek, and Manbis builders store curated mappings directly. Public Study sources are authored in each builder.
+The DDP 1, Calculus 1, and PSD builders read local inputs at build time. The Discrete Mathematics 1, Kombistek, and Manbis builders store curated mappings directly. Public Study sources are authored in each builder.
 
 ## Material identity
 
