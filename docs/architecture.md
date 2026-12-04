@@ -50,12 +50,33 @@ Pydantic models in `grafit_server/schema.py` define request and response contrac
 - React and TypeScript render the application shell and study views
 - The course tabs order Matrix, Graph, and Study, and the tab strip scrolls horizontally when the tabs do not fit
 - Overview and Help are rail destinations outside the course tabs, and About opens from Help and returns through Back to app
-- The app opens directly into the course shell without an entry prompt
+- The root route opens Overview, and course routes open directly into the course shell without an entry prompt
 - Study centers the selected topic and shows its published content, with a collapsible bibliography
 - Keyboard shortcuts open quick search, cycle the three course views, and close transient panels
 - `Ctrl G` advances through the course tabs and returns from Overview or Help to Matrix
 - Entering Study or Overview collapses Details, and closing Overview, Help, or About restores the state suspended when the destination opened
 - Leaving Study keeps the current Details state, a manual toggle in Study takes precedence, and selecting a prerequisite stays in Study
+
+### Routes
+
+- The client uses hash routes so GitHub Pages and FastAPI serve the same single-file build without a fallback rewrite
+- `#/overview` and `#/help` are rail destinations, and `#/about` opens from Help
+- `#/courses/{id}/{matrix|graph|study}` selects a course view, and an optional topic segment selects a topic
+- A course route without a topic replaces the address with the first topic, and an unknown course shows the shared not-found page
+- An unknown topic also canonicalizes to the first topic, while the course remains visible
+- Theme, panel state, and progress stay out of the URL, so a shared link never carries personal progress
+- `document.title` follows the active route
+
+#### History
+
+| Action                                              | History |
+| :-------------------------------------------------- | :------ |
+| Course, view, or topic change from a course         | Push    |
+| Open a destination from a course                    | Push    |
+| Switch between destinations                         | Replace |
+| Select a course or search result from Help or About | Replace |
+| Close a destination                                 | Replace |
+| Default topic selection or invalid route            | Replace |
 
 ### Help and search
 
@@ -251,8 +272,8 @@ Overview is a rail destination that presents browser-local progress across every
 
 ## About
 
-- Help links to About from a top-right plain link with an external-link icon, and Back to app is a plain link with an arrow icon
-- Opening About focuses the Back link, and the Back link or Escape returns focus to the Help control
+- Help links to About from a top-right plain text button with an external-link icon, and Back to app is a plain text button with an arrow icon
+- Opening About focuses the Back button, and the Back button or Escape returns focus to the Help control
 - Ctrl+G from About returns to Matrix and focus to the Help control
 - The Contributors card lists each contributor with a GitHub avatar, display name, role, and a link to their profile
 - CourseViz uses its bundled 256x256 transparent favicon in Attributions

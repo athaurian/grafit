@@ -67,7 +67,7 @@ export function AboutPage({
   theme: Theme;
   onBack: () => void;
 }) {
-  const backRef = useRef<HTMLAnchorElement>(null);
+  const backRef = useRef<HTMLButtonElement>(null);
 
   useDismissLayer(!hidden, onBack);
 
@@ -79,18 +79,15 @@ export function AboutPage({
     <div className="gf-scroll" hidden={hidden}>
       <article className="gf-page gf-about">
         <div className="gf-about-nav">
-          <a
+          <button
             ref={backRef}
+            type="button"
             className="gf-about-back"
-            href="#app"
-            onClick={(event) => {
-              event.preventDefault();
-              onBack();
-            }}
+            onClick={onBack}
           >
             <Icon name="arrow-back" size={16} />
             {ABOUT_BACK}
-          </a>
+          </button>
         </div>
         <div className="gf-about-definition">
           <h1 className="gf-about-name">

@@ -179,7 +179,7 @@ describe("HelpPage content", () => {
     expect(markup).toContain('class="gf-help-top"');
     expect(markup).not.toContain('class="gf-help-nav"');
     expect(markup).toContain(
-      '<a class="gf-text-link gf-help-about" href="#about">About Grafit',
+      '<button type="button" class="gf-text-link gf-help-about">About Grafit',
     );
     expect(markup.indexOf('class="gf-text-link gf-help-about"')).toBeLessThan(
       markup.indexOf('<h2 id="help-shortcuts-title">'),

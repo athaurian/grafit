@@ -166,17 +166,14 @@ export function HelpPage({ theme, onToggleTheme, onOpenAbout, onClose }: Props) 
               />
               <span className="gf-sr-only">{HELP_THEME_DESCRIPTION}</span>
             </label>
-            <a
+            <button
+              type="button"
               className="gf-text-link gf-help-about"
-              href="#about"
-              onClick={(event) => {
-                event.preventDefault();
-                onOpenAbout();
-              }}
+              onClick={onOpenAbout}
             >
               {HELP_ABOUT}
               <Icon name="arrow-outward" size={16} />
-            </a>
+            </button>
           </div>
           <p className="gf-help-intro">{HELP_INTRO}</p>
         </div>
