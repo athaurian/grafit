@@ -12,9 +12,9 @@ Open <https://athaurian.github.io/grafit/>. The Pages site calls the FastAPI ser
 
 ## Interface
 
-| Matrix                                                                   | Graph                                                                   |
-| :----------------------------------------------------------------------- | :---------------------------------------------------------------------- |
-| ![Weekly matrix with course topics and progress](docs/assets/matrix.png) | ![Prerequisite graph with topic nodes and edges](docs/assets/graph.png) |
+| Matrix                                                                   | Graph                                                                                          |
+| :----------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------- |
+| ![Weekly matrix with course topics and progress](docs/assets/matrix.png) | ![Prerequisite graph focused on the earlier topics of a selected topic](docs/assets/graph.png) |
 
 ## Explore a course
 
