@@ -13,6 +13,8 @@ DM1_DATASET = ROOT / "data" / "courses" / "dm1.json"
 CALC1_DATASET = ROOT / "data" / "courses" / "calc1.json"
 PSD_DATASET = ROOT / "data" / "courses" / "psd.json"
 KOMBISTEK_DATASET = ROOT / "data" / "courses" / "kombistek.json"
+MANBIS_DATASET = ROOT / "data" / "courses" / "manbis.json"
+MANBIS_BUILDER = ROOT / "scripts" / "build_manbis_dataset.py"
 DM1_BUILDER = ROOT / "scripts" / "build_dm1_dataset.py"
 WRITTEN_DATE = re.compile(
     r"\b\d{1,2} (?:January|February|March|April|May|June|July|August|"
@@ -30,7 +32,7 @@ def test_dataset_shape():
 
 def test_discovery_ignores_the_schema_file():
     courses = discover_courses(ROOT / "data" / "courses")
-    assert set(courses) == {"calc1", "ddp1", "dm1", "psd", "kombistek"}
+    assert set(courses) == {"calc1", "ddp1", "dm1", "psd", "kombistek", "manbis"}
 
 
 def test_scope_labels_do_not_restate_the_reviewed_date():
@@ -40,6 +42,7 @@ def test_scope_labels_do_not_restate_the_reviewed_date():
         CALC1_DATASET,
         PSD_DATASET,
         KOMBISTEK_DATASET,
+        MANBIS_DATASET,
     ):
         raw = json.loads(path.read_text(encoding="utf-8"))
         scope = raw["course"]["source_scope_label"]
@@ -129,6 +132,7 @@ def test_supporting_materials_match_their_keys_and_kinds():
         CALC1_DATASET,
         PSD_DATASET,
         KOMBISTEK_DATASET,
+        MANBIS_DATASET,
     ):
         raw = json.loads(path.read_text(encoding="utf-8"))
         for node in raw["nodes"]:
@@ -278,6 +282,44 @@ def test_kombistek_metadata_is_sanitized():
         for marker in ("scele", "research/", ".pdf", "http://"):
             assert marker not in lowered
         assert re.search(r"\b(?:uts|uas)\b", lowered) is None
+
+
+def test_manbis_builder_matches_the_committed_dataset():
+    builder = runpy.run_path(str(MANBIS_BUILDER))
+    assert builder["build"]() == json.loads(MANBIS_DATASET.read_text(encoding="utf-8"))
+
+
+def test_manbis_schema_shape_and_weekly_order():
+    raw = json.loads(MANBIS_DATASET.read_text(encoding="utf-8"))
+    assert set(raw) == {"schema_version", "course", "nodes", "edges"}
+    assert raw["schema_version"] == "1.0"
+    assert raw["course"]["id"] == "manbis"
+    assert raw["course"]["code"] == "CSIM601190"
+    assert raw["course"]["name"] == "Business Management"
+    assert len(raw["nodes"]) == 17
+    assert len(raw["edges"]) == 19
+    assert [node["week"] for node in raw["nodes"]] == [
+        1,
+        2,
+        3,
+        3,
+        4,
+        5,
+        6,
+        6,
+        7,
+        10,
+        11,
+        12,
+        13,
+        13,
+        14,
+        14,
+        15,
+    ]
+    assert {node["sub_cpmk"] for node in raw["nodes"]} == {
+        f"Sub-CPMK {number}" for number in range(1, 14)
+    }
 
 
 def test_dm1_schema_shape_and_weekly_order():
