@@ -17,14 +17,12 @@ COURSE = {
     "name": "Business Management",
     "term": "Odd Semester 2026/2027",
     "reviewed_on": "2026-12-03",
-    "source_scope_label": "BRP and lecture schedule 2026/2027, supplied lecture slides, "
-    "textbook excerpts and practice inventory; some decks carry "
-    "2025/2026 labels. Public Study pointers come from publisher "
-    "search results; cross-competency edges follow the BRP sequence "
-    "where the week order allows, with one week 3 exception, and "
-    "within-competency edges are editorial. No edge is an official "
-    "prerequisite. Public links are not copies of internal "
-    "materials.",
+    "source_scope_label": "BRP and 2026/2027 lecture schedule, supplied "
+    "slides, textbook excerpts, and practice inventory. Some decks "
+    "carry 2025/2026 labels. Public Study links come from publisher "
+    "pages. Cross-competency edges follow the BRP week order with "
+    "one week 3 exception. Within-competency edges are editorial. "
+    "No edge is an official prerequisite.",
     "audit_status": "Not Audited",
     "publication_status": "pending_confirmation",
     "data_tier": "development_unverified",
@@ -131,7 +129,7 @@ COURSE = {
             "title": "Organizational Behavior",
             "publisher": "OpenStax, Rice University",
             "publication_ready": True,
-            "url": "https://openstax.org/books/organizational-behavior/pages/2-1-individual-and-cultural-factors-in-employee-performance",
+            "url": "https://openstax.org/books/organizational-behavior/pages/1-introduction",
             "authors": ["J. Stewart Black", "David S. Bright"],
             "year": 2019,
         },
@@ -146,11 +144,29 @@ COURSE = {
             "year": 2023,
         },
         {
-            "id": "manbis-s",
+            "id": "manbis-strategyzer-business-model-canvas",
             "kind": "website",
             "title": "Business Model Canvas template",
             "publisher": "Strategyzer",
             "url": "https://www.strategyzer.com/library/the-business-model-canvas",
+            "publication_ready": True,
+            "authors": ["Strategyzer"],
+        },
+        {
+            "id": "manbis-strategyzer-value-proposition-canvas",
+            "kind": "website",
+            "title": "Value Proposition Canvas",
+            "publisher": "Strategyzer",
+            "url": "https://www.strategyzer.com/library/value-proposition-canvas-a-tool-to-understand-what-customers-really-want",
+            "publication_ready": True,
+            "authors": ["Strategyzer"],
+        },
+        {
+            "id": "manbis-strategyzer-experiment-design",
+            "kind": "website",
+            "title": "Design a validation experiment",
+            "publisher": "Strategyzer",
+            "url": "https://www.strategyzer.com/library/design-experiment-that-connects-to-your-value-proposition-canvas",
             "publication_ready": True,
             "authors": ["Strategyzer"],
         },
@@ -203,9 +219,9 @@ TOPICS = [
             "lab_topic": None,
             "location_label": "Business Management / Course Materials",
             "question_codes": [],
-            "provenance": "BRP Manbis 2026 pp. 3-6 and 2026/2027 lecture schedule; "
-            "local material inventory. Slide indices are PDF page "
-            "indices; whole-deck pointers unless a section is "
+            "provenance": "BRP Manbis 2026 pp. 3-6 and 2026/2027 lecture schedule. "
+            "Local material inventory. Slide indices are PDF page "
+            "indices. Whole-deck pointers unless a section is "
             "specified.",
             "publication_ready": False,
             "material_keys": ["slide:manbis-001", "practice:manbis-001"],
@@ -225,8 +241,8 @@ TOPICS = [
                     "bibliography_id": "nickels",
                     "locator": "Assigned chapter excerpt",
                     "publication_ready": False,
-                    "note": "Private course excerpt; chapter/edition should be "
-                    "checked against the assigned BRP edition before "
+                    "note": "Private course excerpt. Check the chapter and edition "
+                    "against the assigned BRP edition before "
                     "publication.",
                 },
                 {
@@ -342,9 +358,9 @@ TOPICS = [
             "lab_topic": None,
             "location_label": "Business Management / Course Materials",
             "question_codes": [],
-            "provenance": "BRP Manbis 2026 pp. 3-6 and 2026/2027 lecture schedule; "
-            "local material inventory. Slide indices are PDF page "
-            "indices; whole-deck pointers unless a section is "
+            "provenance": "BRP Manbis 2026 pp. 3-6 and 2026/2027 lecture schedule. "
+            "Local material inventory. Slide indices are PDF page "
+            "indices. Whole-deck pointers unless a section is "
             "specified.",
             "publication_ready": False,
             "material_keys": ["slide:manbis-002", "practice:manbis-002"],
@@ -443,7 +459,7 @@ TOPICS = [
             "audit_status": "Not Audited",
             "slide_file_titles": ["Business Ownership and Entrepreneurship"],
             "slide_numbers_by_key": {
-                "slide:manbis-003": [
+                "slide:manbis-003a": [
                     1,
                     2,
                     3,
@@ -480,12 +496,12 @@ TOPICS = [
             "lab_topic": None,
             "location_label": "Business Management / Course Materials",
             "question_codes": [],
-            "provenance": "BRP Manbis 2026 pp. 3-6 and 2026/2027 lecture schedule; "
-            "local material inventory. Slide indices are PDF page "
-            "indices; whole-deck pointers unless a section is "
+            "provenance": "BRP Manbis 2026 pp. 3-6 and 2026/2027 lecture schedule. "
+            "Local material inventory. Slide indices are PDF page "
+            "indices. Whole-deck pointers unless a section is "
             "specified.",
             "publication_ready": False,
-            "material_keys": ["slide:manbis-003"],
+            "material_keys": ["slide:manbis-003a"],
             "supporting_materials": [],
         },
         "study": {
@@ -496,8 +512,8 @@ TOPICS = [
                     "bibliography_id": "nickels",
                     "locator": "Chapter 5",
                     "publication_ready": False,
-                    "note": "Private course excerpt; chapter/edition should be "
-                    "checked against the assigned BRP edition before "
+                    "note": "Private course excerpt. Check the chapter and edition "
+                    "against the assigned BRP edition before "
                     "publication.",
                 },
                 {
@@ -506,8 +522,8 @@ TOPICS = [
                     "bibliography_id": "nickels",
                     "locator": "Chapter 6",
                     "publication_ready": False,
-                    "note": "Private course excerpt; chapter/edition should be "
-                    "checked against the assigned BRP edition before "
+                    "note": "Private course excerpt. Check the chapter and edition "
+                    "against the assigned BRP edition before "
                     "publication.",
                 },
                 {
@@ -515,7 +531,7 @@ TOPICS = [
                     "title": "Business ownership structures",
                     "bibliography_id": "manbis-openstax-entrepreneurship",
                     "url": "https://openstax.org/books/entrepreneurship/pages/13-1-business-structures-overview-of-legal-and-tax-considerations",
-                    "note": "Compare ownership, liability and control; legal "
+                    "note": "Compare ownership, liability and control. Legal "
                     "examples are US-specific.",
                     "publication_ready": True,
                     "locator": "13.1",
@@ -565,33 +581,33 @@ TOPICS = [
                     "publication_ready": True,
                 }
             ],
-            "materials": [{"key": "slide:manbis-003", "publication_ready": False}],
+            "materials": [{"key": "slide:manbis-003a", "publication_ready": False}],
         },
     },
     {
         "id": "manbis-w03-business-model",
         "week": 3,
         "sub_cpmk": "Sub-CPMK 3",
-        "title": "Business model design and testing",
+        "title": "Business Model Design and Testing",
         "prerequisites": ["manbis-w01-business-environment"],
         "reference": {
             "availability": "present",
             "audit_status": "Not Audited",
-            "slide_file_titles": ["Business model design and testing"],
-            "slide_numbers_by_key": {"slide:manbis-003": [32, 33, 34, 35, 36, 37, 38]},
+            "slide_file_titles": ["Business Model Design and Testing"],
+            "slide_numbers_by_key": {"slide:manbis-003b": [32, 33, 34, 35, 36, 37, 38]},
             "lab_topic": None,
             "location_label": "Business Management / Course Materials",
             "question_codes": [],
-            "provenance": "BRP Manbis 2026 pp. 3-6 and 2026/2027 lecture schedule; "
-            "local material inventory. Slide indices are PDF page "
-            "indices; whole-deck pointers unless a section is "
+            "provenance": "BRP Manbis 2026 pp. 3-6 and 2026/2027 lecture schedule. "
+            "Local material inventory. Slide indices are PDF page "
+            "indices. Whole-deck pointers unless a section is "
             "specified.",
             "publication_ready": False,
-            "material_keys": ["slide:manbis-003", "practice:manbis-003"],
+            "material_keys": ["slide:manbis-003b", "practice:manbis-003"],
             "supporting_materials": [
                 {
                     "key": "practice:manbis-003",
-                    "title": "Business model design and testing",
+                    "title": "Business Model Design and Testing",
                     "kind": "practice",
                 }
             ],
@@ -639,7 +655,7 @@ TOPICS = [
                 {
                     "id": "manbis-w03-business-model-ex-open-3",
                     "title": "Design a validation experiment",
-                    "bibliography_id": "manbis-s",
+                    "bibliography_id": "manbis-strategyzer-experiment-design",
                     "url": "https://www.strategyzer.com/library/design-experiment-that-connects-to-your-value-proposition-canvas",
                     "note": "Apply the article to define a hypothesis, test and "
                     "success criterion.",
@@ -652,23 +668,23 @@ TOPICS = [
                 {
                     "id": "manbis-w03-business-model-rec-open-1",
                     "title": "Official BMC template",
-                    "bibliography_id": "manbis-s",
+                    "bibliography_id": "manbis-strategyzer-business-model-canvas",
                     "url": "https://www.strategyzer.com/library/the-business-model-canvas",
-                    "note": "Use the canvas as an editable planning aid; "
+                    "note": "Use the canvas as an editable planning aid. "
                     "download conditions may apply.",
                     "publication_ready": True,
                 },
                 {
                     "id": "manbis-w03-business-model-rec-open-2",
                     "title": "Value Proposition Canvas explanation",
-                    "bibliography_id": "manbis-s",
+                    "bibliography_id": "manbis-strategyzer-value-proposition-canvas",
                     "url": "https://www.strategyzer.com/library/value-proposition-canvas-a-tool-to-understand-what-customers-really-want",
                     "note": "Map customer needs to proposed benefits.",
                     "publication_ready": True,
                 },
             ],
             "materials": [
-                {"key": "slide:manbis-003", "publication_ready": False},
+                {"key": "slide:manbis-003b", "publication_ready": False},
                 {"key": "practice:manbis-003", "publication_ready": False},
             ],
         },
@@ -744,9 +760,9 @@ TOPICS = [
             "lab_topic": None,
             "location_label": "Business Management / Course Materials",
             "question_codes": [],
-            "provenance": "BRP Manbis 2026 pp. 3-6 and 2026/2027 lecture schedule; "
-            "local material inventory. Slide indices are PDF page "
-            "indices; whole-deck pointers unless a section is "
+            "provenance": "BRP Manbis 2026 pp. 3-6 and 2026/2027 lecture schedule. "
+            "Local material inventory. Slide indices are PDF page "
+            "indices. Whole-deck pointers unless a section is "
             "specified.",
             "publication_ready": False,
             "material_keys": ["slide:manbis-004", "practice:manbis-004"],
@@ -766,8 +782,8 @@ TOPICS = [
                     "bibliography_id": "nickels",
                     "locator": "Chapter 13",
                     "publication_ready": False,
-                    "note": "Private course excerpt; chapter/edition should be "
-                    "checked against the assigned BRP edition before "
+                    "note": "Private course excerpt. Check the chapter and edition "
+                    "against the assigned BRP edition before "
                     "publication.",
                 },
                 {
@@ -776,8 +792,8 @@ TOPICS = [
                     "bibliography_id": "nickels",
                     "locator": "Chapter 14",
                     "publication_ready": False,
-                    "note": "Private course excerpt; chapter/edition should be "
-                    "checked against the assigned BRP edition before "
+                    "note": "Private course excerpt. Check the chapter and edition "
+                    "against the assigned BRP edition before "
                     "publication.",
                 },
                 {
@@ -912,9 +928,9 @@ TOPICS = [
             "lab_topic": None,
             "location_label": "Business Management / Course Materials",
             "question_codes": [],
-            "provenance": "BRP Manbis 2026 pp. 3-6 and 2026/2027 lecture schedule; "
-            "local material inventory. Slide indices are PDF page "
-            "indices; whole-deck pointers unless a section is "
+            "provenance": "BRP Manbis 2026 pp. 3-6 and 2026/2027 lecture schedule. "
+            "Local material inventory. Slide indices are PDF page "
+            "indices. Whole-deck pointers unless a section is "
             "specified.",
             "publication_ready": False,
             "material_keys": ["slide:manbis-005", "practice:manbis-005"],
@@ -934,8 +950,8 @@ TOPICS = [
                     "bibliography_id": "nickels",
                     "locator": "Chapter 15",
                     "publication_ready": False,
-                    "note": "Private course excerpt; chapter/edition should be "
-                    "checked against the assigned BRP edition before "
+                    "note": "Private course excerpt. Check the chapter and edition "
+                    "against the assigned BRP edition before "
                     "publication.",
                 },
                 {
@@ -944,8 +960,8 @@ TOPICS = [
                     "bibliography_id": "nickels",
                     "locator": "Chapter 16",
                     "publication_ready": False,
-                    "note": "Private course excerpt; chapter/edition should be "
-                    "checked against the assigned BRP edition before "
+                    "note": "Private course excerpt. Check the chapter and edition "
+                    "against the assigned BRP edition before "
                     "publication.",
                 },
                 {
@@ -1073,9 +1089,9 @@ TOPICS = [
             "lab_topic": None,
             "location_label": "Business Management / Course Materials",
             "question_codes": [],
-            "provenance": "BRP Manbis 2026 pp. 3-6 and 2026/2027 lecture schedule; "
-            "local material inventory. Slide indices are PDF page "
-            "indices; whole-deck pointers unless a section is "
+            "provenance": "BRP Manbis 2026 pp. 3-6 and 2026/2027 lecture schedule. "
+            "Local material inventory. Slide indices are PDF page "
+            "indices. Whole-deck pointers unless a section is "
             "specified.",
             "publication_ready": False,
             "material_keys": ["slide:manbis-006", "practice:manbis-006"],
@@ -1095,8 +1111,8 @@ TOPICS = [
                     "bibliography_id": "nickels",
                     "locator": "Chapter 17",
                     "publication_ready": False,
-                    "note": "Private course excerpt; chapter/edition should be "
-                    "checked against the assigned BRP edition before "
+                    "note": "Private course excerpt. Check the chapter and edition "
+                    "against the assigned BRP edition before "
                     "publication.",
                 },
                 {
@@ -1175,7 +1191,7 @@ TOPICS = [
             "audit_status": "Not Audited",
             "slide_file_titles": ["Financial Management"],
             "slide_numbers_by_key": {
-                "slide:manbis-007": [
+                "slide:manbis-007a": [
                     1,
                     2,
                     3,
@@ -1207,12 +1223,12 @@ TOPICS = [
             "lab_topic": None,
             "location_label": "Business Management / Course Materials",
             "question_codes": [],
-            "provenance": "BRP Manbis 2026 pp. 3-6 and 2026/2027 lecture schedule; "
-            "local material inventory. Slide indices are PDF page "
-            "indices; whole-deck pointers unless a section is "
+            "provenance": "BRP Manbis 2026 pp. 3-6 and 2026/2027 lecture schedule. "
+            "Local material inventory. Slide indices are PDF page "
+            "indices. Whole-deck pointers unless a section is "
             "specified.",
             "publication_ready": False,
-            "material_keys": ["slide:manbis-007"],
+            "material_keys": ["slide:manbis-007a"],
             "supporting_materials": [],
         },
         "study": {
@@ -1223,8 +1239,8 @@ TOPICS = [
                     "bibliography_id": "nickels",
                     "locator": "Chapter 18",
                     "publication_ready": False,
-                    "note": "Private course excerpt; chapter/edition should be "
-                    "checked against the assigned BRP edition before "
+                    "note": "Private course excerpt. Check the chapter and edition "
+                    "against the assigned BRP edition before "
                     "publication.",
                 },
                 {
@@ -1288,7 +1304,7 @@ TOPICS = [
                     "publication_ready": True,
                 }
             ],
-            "materials": [{"key": "slide:manbis-007", "publication_ready": False}],
+            "materials": [{"key": "slide:manbis-007a", "publication_ready": False}],
         },
     },
     {
@@ -1302,19 +1318,33 @@ TOPICS = [
             "audit_status": "Not Audited",
             "slide_file_titles": ["Personal Finance"],
             "slide_numbers_by_key": {
-                "slide:manbis-007": [27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39]
+                "slide:manbis-007b": [
+                    27,
+                    28,
+                    29,
+                    30,
+                    31,
+                    32,
+                    33,
+                    34,
+                    35,
+                    36,
+                    37,
+                    38,
+                    39,
+                ]
             },
             "lab_topic": None,
             "location_label": "Business Management / Course Materials",
             "question_codes": [],
-            "provenance": "BRP Manbis 2026 pp. 3-6 and 2026/2027 lecture schedule; "
-            "local material inventory. Slide indices are PDF page "
-            "indices; whole-deck pointers unless a section is "
+            "provenance": "BRP Manbis 2026 pp. 3-6 and 2026/2027 lecture schedule. "
+            "Local material inventory. Slide indices are PDF page "
+            "indices. Whole-deck pointers unless a section is "
             "specified. Personal finance is explicitly scheduled in "
-            "week 7; the financial management continuation shares "
+            "week 7. The financial management continuation shares "
             "the week 6 deck.",
             "publication_ready": False,
-            "material_keys": ["slide:manbis-007"],
+            "material_keys": ["slide:manbis-007b"],
             "supporting_materials": [],
         },
         "study": {
@@ -1371,7 +1401,7 @@ TOPICS = [
                     "publication_ready": True,
                 }
             ],
-            "materials": [{"key": "slide:manbis-007", "publication_ready": False}],
+            "materials": [{"key": "slide:manbis-007b", "publication_ready": False}],
         },
     },
     {
@@ -1431,9 +1461,9 @@ TOPICS = [
             "lab_topic": None,
             "location_label": "Business Management / Course Materials",
             "question_codes": [],
-            "provenance": "BRP Manbis 2026 pp. 3-6 and 2026/2027 lecture schedule; "
-            "local material inventory. Slide indices are PDF page "
-            "indices; whole-deck pointers unless a section is "
+            "provenance": "BRP Manbis 2026 pp. 3-6 and 2026/2027 lecture schedule. "
+            "Local material inventory. Slide indices are PDF page "
+            "indices. Whole-deck pointers unless a section is "
             "specified.",
             "publication_ready": False,
             "material_keys": ["slide:manbis-008", "practice:manbis-007"],
@@ -1453,8 +1483,8 @@ TOPICS = [
                     "bibliography_id": "robbins",
                     "locator": "Assigned chapter excerpt",
                     "publication_ready": False,
-                    "note": "Private course excerpt; chapter/edition should be "
-                    "checked against the assigned BRP edition before "
+                    "note": "Private course excerpt. Check the chapter and edition "
+                    "against the assigned BRP edition before "
                     "publication.",
                 },
                 {
@@ -1463,8 +1493,8 @@ TOPICS = [
                     "bibliography_id": "robbins",
                     "locator": "Assigned chapter excerpt",
                     "publication_ready": False,
-                    "note": "Private course excerpt; chapter/edition should be "
-                    "checked against the assigned BRP edition before "
+                    "note": "Private course excerpt. Check the chapter and edition "
+                    "against the assigned BRP edition before "
                     "publication.",
                 },
                 {
@@ -1597,9 +1627,9 @@ TOPICS = [
             "lab_topic": None,
             "location_label": "Business Management / Course Materials",
             "question_codes": [],
-            "provenance": "BRP Manbis 2026 pp. 3-6 and 2026/2027 lecture schedule; "
-            "local material inventory. Slide indices are PDF page "
-            "indices; whole-deck pointers unless a section is "
+            "provenance": "BRP Manbis 2026 pp. 3-6 and 2026/2027 lecture schedule. "
+            "Local material inventory. Slide indices are PDF page "
+            "indices. Whole-deck pointers unless a section is "
             "specified.",
             "publication_ready": False,
             "material_keys": ["slide:manbis-009", "practice:manbis-008"],
@@ -1619,8 +1649,8 @@ TOPICS = [
                     "bibliography_id": "robbins",
                     "locator": "Assigned chapter excerpt",
                     "publication_ready": False,
-                    "note": "Private course excerpt; chapter/edition should be "
-                    "checked against the assigned BRP edition before "
+                    "note": "Private course excerpt. Check the chapter and edition "
+                    "against the assigned BRP edition before "
                     "publication.",
                 },
                 {
@@ -1629,8 +1659,8 @@ TOPICS = [
                     "bibliography_id": "robbins",
                     "locator": "Assigned chapter excerpt",
                     "publication_ready": False,
-                    "note": "Private course excerpt; chapter/edition should be "
-                    "checked against the assigned BRP edition before "
+                    "note": "Private course excerpt. Check the chapter and edition "
+                    "against the assigned BRP edition before "
                     "publication.",
                 },
                 {
@@ -1768,9 +1798,9 @@ TOPICS = [
             "lab_topic": None,
             "location_label": "Business Management / Course Materials",
             "question_codes": [],
-            "provenance": "BRP Manbis 2026 pp. 3-6 and 2026/2027 lecture schedule; "
-            "local material inventory. Slide indices are PDF page "
-            "indices; whole-deck pointers unless a section is "
+            "provenance": "BRP Manbis 2026 pp. 3-6 and 2026/2027 lecture schedule. "
+            "Local material inventory. Slide indices are PDF page "
+            "indices. Whole-deck pointers unless a section is "
             "specified.",
             "publication_ready": False,
             "material_keys": ["slide:manbis-010"],
@@ -1784,8 +1814,8 @@ TOPICS = [
                     "bibliography_id": "robbins",
                     "locator": "Chapter 8",
                     "publication_ready": False,
-                    "note": "Private course excerpt; chapter/edition should be "
-                    "checked against the assigned BRP edition before "
+                    "note": "Private course excerpt. Check the chapter and edition "
+                    "against the assigned BRP edition before "
                     "publication.",
                 },
                 {
@@ -1794,8 +1824,8 @@ TOPICS = [
                     "bibliography_id": "robbins",
                     "locator": "Chapter 9",
                     "publication_ready": False,
-                    "note": "Private course excerpt; chapter/edition should be "
-                    "checked against the assigned BRP edition before "
+                    "note": "Private course excerpt. Check the chapter and edition "
+                    "against the assigned BRP edition before "
                     "publication.",
                 },
                 {
@@ -1875,8 +1905,8 @@ TOPICS = [
             "lab_topic": None,
             "location_label": "Business Management / Course Materials",
             "question_codes": [],
-            "provenance": "BRP Manbis 2026 pp. 3-6 and 2026/2027 lecture schedule; "
-            "local material inventory. No matching lecture slide "
+            "provenance": "BRP Manbis 2026 pp. 3-6 and 2026/2027 lecture schedule. "
+            "Local material inventory. No matching lecture slide "
             "deck in the supplied archive.",
             "publication_ready": False,
             "material_keys": ["practice:manbis-009", "practice:manbis-010"],
@@ -1991,15 +2021,15 @@ TOPICS = [
             "availability": "present",
             "audit_status": "Not Audited",
             "slide_file_titles": ["Business Model Canvas and Value Proposition Canvas"],
-            "slide_numbers_by_key": {"slide:manbis-003": [32, 33, 34, 35, 36, 37, 38]},
+            "slide_numbers_by_key": {"slide:manbis-003c": [32, 33, 34, 35, 36, 37, 38]},
             "lab_topic": None,
             "location_label": "Business Management / Course Materials",
             "question_codes": [],
-            "provenance": "BRP and schedule; week 13 is an editorial project "
+            "provenance": "BRP and schedule. Week 13 is an editorial project "
             "milestone tied to the 21 November business plan "
             "deadline.",
             "publication_ready": False,
-            "material_keys": ["slide:manbis-003"],
+            "material_keys": ["slide:manbis-003c"],
             "supporting_materials": [],
         },
         "study": {
@@ -2048,7 +2078,7 @@ TOPICS = [
                 {
                     "id": "manbis-w13-business-model-application-ex-open-2",
                     "title": "Complete a business model canvas",
-                    "bibliography_id": "manbis-s",
+                    "bibliography_id": "manbis-strategyzer-business-model-canvas",
                     "url": "https://www.strategyzer.com/library/the-business-model-canvas",
                     "note": "Fill nine blocks for a proposed venture and check "
                     "consistency.",
@@ -2068,7 +2098,7 @@ TOPICS = [
                     "publication_ready": True,
                 }
             ],
-            "materials": [{"key": "slide:manbis-003", "publication_ready": False}],
+            "materials": [{"key": "slide:manbis-003c", "publication_ready": False}],
         },
     },
     {
@@ -2085,7 +2115,7 @@ TOPICS = [
             "lab_topic": None,
             "location_label": "Business Management / Course Materials",
             "question_codes": [],
-            "provenance": "BRP and schedule; no matching slide deck is in the "
+            "provenance": "BRP and schedule. No matching slide deck is in the "
             "supplied archive. Local Robbins excerpts are in "
             "study.readings.",
             "publication_ready": False,
@@ -2120,8 +2150,8 @@ TOPICS = [
                     "bibliography_id": "robbins",
                     "locator": "Chapter 15",
                     "publication_ready": False,
-                    "note": "Private course excerpt; chapter/edition should be "
-                    "checked against the assigned BRP edition before "
+                    "note": "Private course excerpt. Check the chapter and edition "
+                    "against the assigned BRP edition before "
                     "publication.",
                 },
                 {
@@ -2130,8 +2160,8 @@ TOPICS = [
                     "bibliography_id": "robbins",
                     "locator": "Chapter 16",
                     "publication_ready": False,
-                    "note": "Private course excerpt; chapter/edition should be "
-                    "checked against the assigned BRP edition before "
+                    "note": "Private course excerpt. Check the chapter and edition "
+                    "against the assigned BRP edition before "
                     "publication.",
                 },
                 {
@@ -2140,15 +2170,15 @@ TOPICS = [
                     "bibliography_id": "robbins",
                     "locator": "Chapter 17",
                     "publication_ready": False,
-                    "note": "Private course excerpt; chapter/edition should be "
-                    "checked against the assigned BRP edition before "
+                    "note": "Private course excerpt. Check the chapter and edition "
+                    "against the assigned BRP edition before "
                     "publication.",
                 },
                 {
                     "id": "manbis-w14-leading-read-open-4",
                     "title": "Individual behavior",
                     "bibliography_id": "manbis-openstax-organizational-behavior",
-                    "url": "https://openstax.org/books/organizational-behavior/pages/2-1-individual-and-cultural-factors-in-employee-performance",
+                    "url": "https://openstax.org/books/organizational-behavior/pages/1-introduction",
                     "note": "Identify individual differences that influence "
                     "performance.",
                     "publication_ready": True,
@@ -2226,7 +2256,7 @@ TOPICS = [
             "lab_topic": None,
             "location_label": "Business Management / Course Materials",
             "question_codes": [],
-            "provenance": "BRP and schedule; no matching slide deck is in the "
+            "provenance": "BRP and schedule. No matching slide deck is in the "
             "supplied archive. Local Robbins excerpts are in "
             "study.readings.",
             "publication_ready": False,
@@ -2247,8 +2277,8 @@ TOPICS = [
                     "bibliography_id": "robbins",
                     "locator": "Chapter 18",
                     "publication_ready": False,
-                    "note": "Private course excerpt; chapter/edition should be "
-                    "checked against the assigned BRP edition before "
+                    "note": "Private course excerpt. Check the chapter and edition "
+                    "against the assigned BRP edition before "
                     "publication.",
                 },
                 {
@@ -2331,8 +2361,8 @@ TOPICS = [
             "lab_topic": None,
             "location_label": "Business Management / Course Materials",
             "question_codes": [],
-            "provenance": "BRP Manbis 2026 pp. 3-6 and 2026/2027 lecture schedule; "
-            "local material inventory. No matching lecture slide "
+            "provenance": "BRP Manbis 2026 pp. 3-6 and 2026/2027 lecture schedule. "
+            "Local material inventory. No matching lecture slide "
             "deck in the supplied archive.",
             "publication_ready": False,
             "material_keys": ["material:manbis-011"],
