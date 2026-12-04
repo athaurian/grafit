@@ -110,6 +110,12 @@ def test_learning_graphs_are_forward_connected_and_mirrored():
         assert validate(course, {}) == ()
 
 
+def test_material_keys_are_unique_across_courses():
+    for course in discover_courses(ROOT / "data" / "courses").values():
+        keys = [key for topic in course.topics for key in topic.reference.material_keys]
+        assert len(keys) == len(set(keys)), course.id
+
+
 def test_material_keys_match_reference_pointers():
     course = load_course(DATASET)
     for topic in course.topics:
@@ -286,7 +292,28 @@ def test_kombistek_metadata_is_sanitized():
 
 def test_manbis_builder_matches_the_committed_dataset():
     builder = runpy.run_path(str(MANBIS_BUILDER))
-    assert builder["build"]() == json.loads(MANBIS_DATASET.read_text(encoding="utf-8"))
+    rendered = json.dumps(builder["build"](), ensure_ascii=False, indent=2) + "\n"
+    assert rendered == MANBIS_DATASET.read_text(encoding="utf-8")
+
+
+def test_manbis_metadata_is_sanitized():
+    texts = (
+        MANBIS_DATASET.read_text(encoding="utf-8"),
+        MANBIS_BUILDER.read_text(encoding="utf-8"),
+    )
+    for text in texts:
+        assert text.isascii()
+        lowered = text.lower()
+        for marker in (
+            "scele",
+            "research/",
+            ".pdf",
+            "http://",
+            "source_url",
+            "source_id",
+        ):
+            assert marker not in lowered
+        assert re.search(r"\b(?:uts|uas)\b", lowered) is None
 
 
 def test_manbis_schema_shape_and_weekly_order():
