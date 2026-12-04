@@ -74,6 +74,10 @@ describe("AboutPage bullet lists", () => {
     const markup = renderAbout();
     expect(markup).toContain('<ul class="gf-bullet-list gf-about-meaning">');
     expect(markup).toContain('<ul class="gf-bullet-list">');
+    expect(markup).toContain("Grafit is an independent student project");
+    expect(markup).toContain(
+      "The API computes views from statuses without storing them.",
+    );
 
     const css = readFileSync(new URL("../src/index.css", import.meta.url), "utf8");
     const shared = css.match(/\.gf-bullet-list \{[\s\S]*?\}/)?.[0] ?? "";
@@ -125,9 +129,9 @@ describe("AboutPage contributors", () => {
     expect(markup).toContain("<h3>Hanif Ilham Athaurrahman</h3>");
     expect(markup).toContain("<p>Lead developer and maintainer</p>");
     expect(markup).toContain("<h3>Freinta Yemima Mokanne</h3>");
-    expect(markup).toContain("<p>Landing page and Kombistek course build</p>");
+    expect(markup).toContain("<p>Kombistek course build and data curation</p>");
     expect(markup).toContain("<h3>Aiko Taneisha Najla Adifa</h3>");
-    expect(markup).toContain("<p>Setup wizard and Manbis course build</p>");
+    expect(markup).toContain("<p>Manbis course build and data curation</p>");
     expect(markup).not.toContain("Project author");
 
     for (const github of ["athaurian", "raiynarey", "aikotaneishaa"]) {

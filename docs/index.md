@@ -7,6 +7,7 @@ Use the [README](../README.md) for the product overview. This page is the single
 | Document                              | Use it for                                                                                       |
 | :------------------------------------ | :----------------------------------------------------------------------------------------------- |
 | [Getting started](getting-started.md) | Install dependencies, build the frontend, start the API, and resolve setup failures              |
+| [Problem](problem.md)                 | Read the problem, audience, scope, and limits behind Grafit                                      |
 | [Architecture](architecture.md)       | Understand components, request flow, API endpoints, graph behavior, and stateless progress       |
 | [Course data](course-data.md)         | Work with the course schema, discovery rules, curation pipeline, dataset caveats, and provenance |
 | [Development](development.md)         | Find repository layout, local commands, test coverage, build conventions, and coding rules       |

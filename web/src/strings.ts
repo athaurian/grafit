@@ -290,7 +290,7 @@ export const ABOUT_NAME_PRONUNCIATION = "/ˈɡræf.ɪt/";
 export const ABOUT_FEATURES_TITLE = "Inside Grafit";
 export const ABOUT_MATRIX_TITLE = "Weekly matrix";
 export const ABOUT_MATRIX_TEXT =
-  "Browse topics by week, review coverage, and update progress in one compact study plan.";
+  "Browse topics by week, check each topic's status, and update progress in one compact study plan.";
 export const ABOUT_GRAPH_TITLE = "Prerequisite graph";
 export const ABOUT_GRAPH_TEXT =
   "Explore topic relationships and trace prerequisite chains back to the foundations you need.";
@@ -304,7 +304,9 @@ export const ABOUT_LIMITATIONS_RECOMMENDATIONS =
   "Recommendations reflect the available course data and are";
 export const ABOUT_LIMITATIONS_GUIDANCE = "not official academic guidance.";
 export const ABOUT_LIMITATIONS_PROGRESS =
-  "Progress is stored only in this browser unless you export it.";
+  "Progress is stored in this browser. The API computes views from statuses without storing them.";
+export const ABOUT_LIMITATIONS_AFFILIATION =
+  "Grafit is an independent student project and is not affiliated with Fasilkom UI or SCELE.";
 export const ABOUT_CONTRIBUTORS_TITLE = "Contributors";
 export const ABOUT_CONTRIBUTORS = [
   {
@@ -314,12 +316,12 @@ export const ABOUT_CONTRIBUTORS = [
   },
   {
     name: "Freinta Yemima Mokanne",
-    role: "Landing page and Kombistek course build",
+    role: "Kombistek course build and data curation",
     github: "raiynarey",
   },
   {
     name: "Aiko Taneisha Najla Adifa",
-    role: "Setup wizard and Manbis course build",
+    role: "Manbis course build and data curation",
     github: "aikotaneishaa",
   },
 ] as const;

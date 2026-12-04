@@ -13,6 +13,7 @@ import {
   ABOUT_GRAPH_TEXT,
   ABOUT_GRAPH_TITLE,
   ABOUT_INTRO,
+  ABOUT_LIMITATIONS_AFFILIATION,
   ABOUT_LIMITATIONS_GUIDANCE,
   ABOUT_LIMITATIONS_PREREQUISITES,
   ABOUT_LIMITATIONS_PROGRESS,
@@ -153,6 +154,7 @@ export function AboutPage({
                 <strong>{ABOUT_LIMITATIONS_GUIDANCE}</strong>
               </li>
               <li>{ABOUT_LIMITATIONS_PROGRESS}</li>
+              <li>{ABOUT_LIMITATIONS_AFFILIATION}</li>
             </ul>
           </section>
 
