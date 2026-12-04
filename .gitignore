@@ -146,6 +146,9 @@ research/
 # Local working notes (never commit)
 /notes/
 
+# Internal team documentation source and build output (never commit)
+/team-docs/
+
 # React toolchain output
 web/node_modules/
 web/dist/
