@@ -141,7 +141,7 @@ def test_course_metadata_remains_unverified():
     assert len(course["unassigned_materials"]) == 4
 
 
-def test_weekly_topics_are_ordered_without_curriculum_mappings():
+def test_weekly_topics_are_ordered_with_curriculum_mappings():
     assert [(node["week"], node["id"], node["title"]) for node in RAW["nodes"]] == [
         (
             1,
@@ -215,7 +215,13 @@ def test_weekly_topics_are_ordered_without_curriculum_mappings():
     for node in RAW["nodes"]:
         assert re.fullmatch(r"calc1-w\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*", node["id"])
         assert node["id"].startswith(f"calc1-w{node['week']:02d}-")
-        assert node["sub_cpmk"] == "Unmapped"
+        assert node["sub_cpmks"]
+        assert all(re.fullmatch(r"Sub-CPMK \d+", item) for item in node["sub_cpmks"])
+    assert {
+        int(item.removeprefix("Sub-CPMK "))
+        for node in RAW["nodes"]
+        for item in node["sub_cpmks"]
+    } == set(range(1, 19))
 
 
 def test_authored_progression_matches_the_approved_links():
@@ -577,7 +583,7 @@ def test_display_values_are_sanitized_english():
         values.extend(
             [
                 node["title"],
-                node["sub_cpmk"],
+                *node["sub_cpmks"],
                 reference["provenance"],
                 *reference["slide_file_titles"],
                 *(material["title"] for material in reference["supporting_materials"]),

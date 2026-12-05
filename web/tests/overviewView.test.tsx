@@ -3,28 +3,31 @@ import { act, type ComponentProps } from "react";
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { OverviewView } from "../src/components/OverviewView";
+import { ICONS } from "../src/icons";
 import type { CourseMeta, Status } from "../src/types";
 import { createRuntimeDom } from "./runtimeDom";
 
 const course: CourseMeta = {
   id: "test-course",
-  code: "TEST",
+  code: "CSGE601020",
   name: "Test course",
   term: "Test term",
   topic_count: 2,
   topic_ids: ["one", "two"],
   topic_labels: { one: "One", two: "Two" },
+  topic_source_titles: { one: "One", two: "Two" },
   audit_status: "Audited",
 };
 
 const secondCourse: CourseMeta = {
   id: "second-course",
-  code: "SECOND",
+  code: "CSGE601012",
   name: "Second course",
   term: "Second term",
   topic_count: 2,
   topic_ids: ["three", "four"],
   topic_labels: { three: "Three", four: "Four" },
+  topic_source_titles: { three: "Three", four: "Four" },
   audit_status: "Audited",
 };
 
@@ -57,6 +60,8 @@ describe("OverviewView portfolio", () => {
     expect(markup).toContain('id="progress-overall-title"');
     expect(markup).toContain("Overall coverage");
     expect(markup).toContain('class="gf-course-progress-grid"');
+    expect(markup).toContain(ICONS.code.body);
+    expect(markup).toContain(ICONS.calculate.body);
     expect(markup).toContain("3 of 4 topics covered");
     expect(markup).toContain(
       '<span class="gf-progress-number">75<span>%</span></span>',
@@ -207,10 +212,12 @@ describe("OverviewView portfolio", () => {
     expect(markup).not.toContain("gf-progress-manage-scope");
     expect(markup).not.toContain("All courses");
     expect(markup).toContain("Export, import, and reset apply to every course.");
-    expect(markup).toContain("Download JSON");
-    expect(markup).toContain("Load JSON");
+    expect(markup).toContain("Export JSON");
+    expect(markup).toContain("Import JSON");
     expect(markup).toContain("Reset all progress");
-    expect(markup).toContain("Progress is stored only in this browser.");
+    expect(markup).toContain(
+      "Progress is stored in this browser. The API computes views from statuses without storing them.",
+    );
     expect(markup).toContain('id="progress-confirm-dialog"');
   });
 
@@ -279,6 +286,18 @@ describe("OverviewView portfolio", () => {
       '<span class="gf-progress-number">99<span>%</span></span>',
     );
     expect(markup).toContain("199 of 200 topics covered");
+  });
+
+  test("uses singular topic wording for a one-topic course", () => {
+    const singleCourse = { ...course, topic_count: 1, topic_ids: ["one"] };
+    const markup = renderOverview({
+      courses: [singleCourse],
+      course: singleCourse,
+      statusesByCourse: { [singleCourse.id]: { one: "Covered" } },
+    });
+
+    expect(markup).toContain("1 of 1 topic covered");
+    expect(markup).not.toContain("1 of 1 topics covered");
   });
 
   test("shows 100 percent when every topic is covered", () => {
@@ -398,8 +417,8 @@ describe("OverviewView confirmations", () => {
       });
       const loadButton = Array.from(
         runtime.container.querySelectorAll<HTMLElement>("md-outlined-button"),
-      ).find((button) => button.textContent?.includes("Load JSON"));
-      if (!loadButton) throw new Error("Missing Load JSON button");
+      ).find((button) => button.textContent?.includes("Import JSON"));
+      if (!loadButton) throw new Error("Missing Import JSON button");
 
       await act(async () => {
         loadButton.click();
@@ -407,12 +426,12 @@ describe("OverviewView confirmations", () => {
       expect(pickerOpened).toBe(0);
       expect(opened).toBe(1);
       expect(runtime.query("#progress-confirm-title").textContent).toBe(
-        "Load progress JSON?",
+        "Import progress JSON?",
       );
       expect(runtime.query("#progress-confirm-body").textContent).toBe(
-        "Loading replaces progress for every course in the file.",
+        "Importing replaces progress for every course in the file.",
       );
-      expect(runtime.query(".gf-dialog-confirm").textContent).toBe("Load JSON");
+      expect(runtime.query(".gf-dialog-confirm").textContent).toBe("Import JSON");
 
       await act(async () => {
         runtime.query<HTMLElement>(".gf-dialog-cancel").click();

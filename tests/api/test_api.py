@@ -26,11 +26,17 @@ def test_list_courses():
         "topic_count",
         "topic_ids",
         "topic_labels",
+        "topic_source_titles",
         "audit_status",
     }
     assert entry["topic_count"] == len(COURSE.topics)
     assert entry["topic_ids"] == [topic.id for topic in COURSE.topics]
-    assert entry["topic_labels"] == {topic.id: topic.title for topic in COURSE.topics}
+    assert entry["topic_labels"] == {
+        topic.id: topic.display_title for topic in COURSE.topics
+    }
+    assert entry["topic_source_titles"] == {
+        topic.id: topic.title for topic in COURSE.topics
+    }
     for item in body["courses"]:
         assert isinstance(item["topic_labels"], dict)
         assert set(item["topic_labels"]) == set(item["topic_ids"])

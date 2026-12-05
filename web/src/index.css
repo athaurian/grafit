@@ -1637,6 +1637,9 @@ md-menu {
   outline: none;
   cursor: pointer;
 }
+.gf-dag-viewport.is-panning .gf-dag-node {
+  cursor: grabbing;
+}
 .gf-dag-node:focus,
 .gf-dag-node:focus-visible {
   outline: none;

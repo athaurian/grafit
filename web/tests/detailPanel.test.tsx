@@ -10,8 +10,9 @@ import { createRuntimeDom } from "./runtimeDom";
 const topic: Topic = {
   id: "foundations",
   week: 1,
-  sub_cpmk: "Test learning outcome",
+  sub_cpmks: ["Sub-CPMK 1"],
   title: "Foundations",
+  display_title: "Foundations",
   prerequisites: [],
   reference: {
     availability: "none",
@@ -73,16 +74,19 @@ function renderTransparency({
   publicationReady = false,
   auditStatus = "Not Audited",
   scopeLabel = "Test fixture",
+  provenance = "Test fixture",
 }: {
   publicationReady?: boolean;
   auditStatus?: string;
   scopeLabel?: string;
+  provenance?: string;
 } = {}) {
   const transparencyTopic: Topic = {
     ...topic,
     reference: {
       ...topic.reference,
       publication_ready: publicationReady,
+      provenance,
     },
   };
   const transparencyCourse: Course = {
@@ -115,7 +119,7 @@ describe("DetailPanel status control", () => {
     );
     expect(markup).toContain('aria-label="Status: Missing"');
     expect(markup).not.toContain("Topic mastery");
-    expect(markup).not.toContain("Download JSON");
+    expect(markup).not.toContain("Export JSON");
     expect(markup).not.toContain("Reset all progress");
     expect(markup).toContain("Foundational topic");
     expect(markup).not.toContain("None. This is a foundational topic.");
@@ -292,22 +296,25 @@ describe("DetailPanel link rows", () => {
   });
 });
 
-describe("DetailPanel polished labels", () => {
-  test("uses polished titles and standardized relationship headings", async () => {
+describe("DetailPanel display labels", () => {
+  test("uses display titles and standardized relationship headings", async () => {
     const current: Topic = {
       ...topic,
       id: "ddp1-w06-functions",
       title: "Functions, Parameters, and Type Hints",
+      display_title: "Functions, parameter passing, and type hints",
     };
     const prior: Topic = {
       ...topic,
       id: "ddp1-w05-text-files",
       title: "Text Files and Exception Handling",
+      display_title: "Text files and exception handling",
     };
     const next: Topic = {
       ...topic,
       id: "ddp1-w07-collections",
       title: "Lists, Tuples, and Mutability",
+      display_title: "Lists, tuples, and mutability",
     };
     const polishedView: ViewData = {
       ...view,
@@ -478,7 +485,8 @@ describe("DetailPanel transparency", () => {
 
     expect(markup).toContain('<div class="gf-transparency">');
     expect(markup.match(/class="gf-line"/g)).toHaveLength(3);
-    expect(labels).toEqual(["Scope", "Audit status", "Reviewed", "Archive readiness"]);
+    expect(labels).toEqual(["Scope", "Audit status", "Reviewed", "Public archive"]);
+    expect(markup).toContain("November 28, 2026");
   });
 
   test("shows Yes with the neutral publish icon when publication is ready", () => {
@@ -487,7 +495,7 @@ describe("DetailPanel transparency", () => {
 
     expect(markup).toContain(publishIcon);
     expect(markup).toContain(
-      '<span class="gf-line-label">Archive readiness</span><span class="gf-line-value">Yes</span>',
+      '<span class="gf-line-label">Public archive</span><span class="gf-line-value">Yes</span>',
     );
   });
 
@@ -497,7 +505,7 @@ describe("DetailPanel transparency", () => {
 
     expect(markup).toContain(publishIcon);
     expect(markup).toContain(
-      '<span class="gf-line-label">Archive readiness</span><span class="gf-line-value">No</span>',
+      '<span class="gf-line-label">Public archive</span><span class="gf-line-value">No</span>',
     );
   });
 
@@ -505,6 +513,13 @@ describe("DetailPanel transparency", () => {
     const markup = renderTransparency({ publicationReady: true });
 
     expect(markup).toContain('<p class="gf-footnote">Source: Test fixture.</p>');
+  });
+
+  test("does not duplicate terminal provenance punctuation", () => {
+    const markup = renderTransparency({ provenance: "Already punctuated." });
+
+    expect(markup).toContain("Source: Already punctuated.");
+    expect(markup).not.toContain("Already punctuated..");
   });
 
   test("renders the source scope label verbatim", () => {

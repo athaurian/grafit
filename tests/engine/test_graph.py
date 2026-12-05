@@ -7,11 +7,11 @@ from paths import ROOT
 DATASET = ROOT / "data" / "courses" / "ddp1.json"
 
 
-def test_labels_use_week_and_title():
+def test_labels_use_display_titles():
     course = load_course(DATASET)
     result = labels(course)
     first = course.topics[0]
-    assert result[first.id] == f"Week {first.week}, {first.title}"
+    assert result[first.id] == first.display_title
 
 
 def test_direct_prerequisites_follow_edges():

@@ -15,5 +15,5 @@ web/src/icons.ts
 web/states/
 
 # Curated data
-data/
+data/**/*.json
 

@@ -8,16 +8,16 @@ This guide covers the course data structure and curation workflow.
 
 ## Current datasets
 
-| Course                               | File             | Data state                                             |
+| Course                               | File             | Editorial state                                        |
 | :----------------------------------- | :--------------- | :----------------------------------------------------- |
+| Calculus 1                           | `calc1.json`     | Unverified archive with published public Study content |
 | DDP 1                                | `ddp1.json`      | Curated with published Study content                   |
 | Discrete Mathematics 1               | `dm1.json`       | Sanitized curated dataset with published Study content |
-| Calculus 1                           | `calc1.json`     | Unverified archive with published public Study content |
-| Introduction to Digital Systems      | `psd.json`       | Unverified archive with published public Study content |
 | Business and Technical Communication | `kombistek.json` | Unverified draft with published public Study content   |
 | Business Management                  | `manbis.json`    | Unverified draft with published public Study content   |
+| Introduction to Digital Systems      | `psd.json`       | Unverified archive with published public Study content |
 
-All archive references remain unaudited.
+All archive references remain unaudited. Every dataset uses `pending_confirmation` for publication workflow and `development_unverified` for data maturity. The table orders courses by course id, matching filename discovery.
 
 ## Schema shape
 
@@ -25,7 +25,9 @@ All archive references remain unaudited.
 | :----------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Top level          | `schema_version`, `course`, `nodes`, `edges`                                                                                                                                                    |
 | Course             | `id`, `code`, `name`, `term`, `reviewed_on`, `source_scope_label`, `audit_status`, optional publication metadata, and `bibliography`                                                            |
-| Node               | `id`, `week`, `sub_cpmk`, `title`, `prerequisites`, `reference`, and optional `study`                                                                                                           |
+| Node identity      | `id` and `week`                                                                                                                                                                                 |
+| Node curriculum    | `sub_cpmks`, `title`, and `display_title`                                                                                                                                                       |
+| Node relationships | `prerequisites`, `reference`, and optional `study`                                                                                                                                              |
 | Reference          | `availability`, `audit_status`, `slide_file_titles`, `slide_numbers_by_key`, `lab_topic`, `location_label`, `question_codes`, `provenance`, `publication_ready`, and optional material pointers |
 | Bibliography entry | `id`, `kind`, `title`, optional authors, edition, year, publisher, url, and `publication_ready`                                                                                                 |
 | Study item         | `id`, `title`, optional bibliography_id, source, locator, url, note, and `publication_ready`                                                                                                    |
@@ -33,7 +35,7 @@ All archive references remain unaudited.
 | Study material     | `key` and `publication_ready`                                                                                                                                                                   |
 | Edge               | `from`, `to`, `basis`, `audit_status`                                                                                                                                                           |
 
-`course.source_scope_label` describes the source inventory. Workflow state remains in `course.publication_status`.
+`course.source_scope_label` describes the source inventory. Workflow state remains in `course.publication_status`. Node `title` preserves source wording for provenance and search. Node `display_title` contains the curated sentence-case label used by the API and frontend.
 
 ### Shared enums
 
@@ -67,7 +69,7 @@ All archive references remain unaudited.
 - The loader reads every `*.json` file in `data/courses` except files ending in `.schema.json`, and `grafit_server.app` caches discovery in `COURSES` at import time
 - Adding, renaming, or editing a course file requires an API restart
 - Edge endpoints are topic identifiers, and progress arrives with each `/view` request and is never stored on the server
-- The loader does not read `publication_status`, `data_tier`, or per-reference `audit_status` for runtime behavior
+- The loader validates every course against the schema with format checking, but does not read `publication_status`, `data_tier`, or per-reference `audit_status` for runtime behavior
 
 ## Offline curation pipeline
 
@@ -122,7 +124,9 @@ The DDP 1, Calculus 1, and PSD builders read local inputs at build time. The Dis
 ## Provenance and licensing
 
 - `research/` is gitignored and holds local source material
-- SCELE course material and derived inventories must never be committed or redistributed
+- Raw SCELE files, downloaded archives, and file-level inventories must never be committed or redistributed
+- Curated English topic titles, normalized material titles, and opaque material keys are permitted for publication without SCELE URLs or copied course content
+- Public SCELE references are link-only and never include the research archive or ZIP attachments
 
 ## Add or edit a course
 

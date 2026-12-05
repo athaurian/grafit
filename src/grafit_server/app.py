@@ -95,7 +95,12 @@ def list_courses() -> dict[str, Any]:
                 "term": course.term,
                 "topic_count": len(course.topics),
                 "topic_ids": [topic.id for topic in course.topics],
-                "topic_labels": {topic.id: topic.title for topic in course.topics},
+                "topic_labels": {
+                    topic.id: topic.display_title for topic in course.topics
+                },
+                "topic_source_titles": {
+                    topic.id: topic.title for topic in course.topics
+                },
                 "audit_status": course.audit_status,
             }
             for course in COURSES.values()

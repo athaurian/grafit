@@ -65,11 +65,12 @@ describe("HelpPage content", () => {
     const lightSwitch = light.match(/<md-switch[^>]*>/)?.[0] ?? "";
 
     expect(dark).toContain('class="gf-help-theme-row"');
-    expect(dark).toContain('aria-label="Light mode"');
+    expect(dark).toContain('aria-label="Switch to light mode"');
     expect(dark).toContain("Switch between the dark and light themes.");
     expect(dark).not.toContain('class="gf-help-theme-label"');
     expect(darkSwitch).not.toContain("selected=");
     expect(lightSwitch).toContain("selected=");
+    expect(light).toContain('aria-label="Switch to dark mode"');
     expect(dark).toContain('data-icon="dark-mode"');
     expect(light).toContain('data-icon="light-mode"');
     expect(dark).not.toContain('data-icon="light-mode"');
@@ -92,7 +93,7 @@ describe("HelpPage content", () => {
     )?.[1];
 
     expect(shortcuts).toBeDefined();
-    expect(shortcuts).toContain("Open quick search across topics in all courses");
+    expect(shortcuts).toContain("Open search across topics in all courses");
     expect(shortcuts).toContain("Switch between matrix, graph, and study views");
     expect(shortcuts).toContain("Move through search results");
     expect(shortcuts).toContain("Open the selected topic");
@@ -172,7 +173,7 @@ describe("HelpPage content", () => {
     expect(progress).toBeDefined();
     expect(progress).toContain("Export, import, and reset apply to every course.");
     expect(progress).toContain(
-      "Progress is stored only in this browser. Use the progress JSON file to move it between browsers or devices.",
+      "Progress is stored in this browser. The API computes views from statuses without storing them. Use the progress JSON file to move progress between browsers or devices.",
     );
     expect(progress).not.toContain("gf-help-about");
     expect(markup).toContain('class="gf-help-lead"');

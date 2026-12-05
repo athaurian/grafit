@@ -13,17 +13,33 @@ def validate(course: Course, statuses: dict[str, str]) -> tuple[str, ...]:
         errors.append("duplicate topic id")
     known = set(ids)
 
+    weeks = {topic.id: topic.week for topic in course.topics}
+    seen_edges: set[tuple[str, str]] = set()
+    connections: dict[str, set[str]] = {topic_id: set() for topic_id in ids}
     for edge in course.edges:
+        pair = (edge.source, edge.target)
+        if pair in seen_edges:
+            errors.append(f"duplicate edge: {edge.source} -> {edge.target}")
+        seen_edges.add(pair)
         if edge.source not in known or edge.target not in known:
             errors.append(
                 f"edge references an unknown topic: {edge.source} -> {edge.target}"
             )
+            continue
+        if weeks[edge.source] >= weeks[edge.target]:
+            errors.append(
+                f"edge does not move to a later week: {edge.source} -> {edge.target}"
+            )
+        connections[edge.source].add(edge.target)
+        connections[edge.target].add(edge.source)
 
     incoming: dict[str, list[str]] = {topic.id: [] for topic in course.topics}
     for edge in course.edges:
         if edge.target in incoming:
             incoming[edge.target].append(edge.source)
-    for topic in course.topics:
+    for index, topic in enumerate(course.topics):
+        if index > 0 and not incoming[topic.id]:
+            errors.append(f"{topic.id} has no incoming edge")
         if list(topic.prerequisites) != incoming[topic.id]:
             errors.append(f"{topic.id} prerequisites do not match incoming edges")
 
@@ -48,6 +64,18 @@ def validate(course: Course, statuses: dict[str, str]) -> tuple[str, ...]:
 
     for node in adjacency:
         visit(node)
+
+    if ids:
+        reachable = {ids[0]}
+        queue = [ids[0]]
+        while queue:
+            current = queue.pop()
+            for neighbor in connections[current]:
+                if neighbor not in reachable:
+                    reachable.add(neighbor)
+                    queue.append(neighbor)
+        if reachable != known:
+            errors.append("not every topic is connected to the root topic")
 
     bibliography_by_id = {entry.id: entry for entry in course.bibliography}
     if len(course.bibliography) != len(bibliography_by_id):

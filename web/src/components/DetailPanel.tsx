@@ -15,12 +15,13 @@ import {
   DETAIL_UNLOCKS,
   DETAIL_YES,
   auditStatusLabel,
+  formatDate,
   sourceFootnote,
   STATUS_LABEL,
   weekDetail,
 } from "../strings";
 import { type Course, type Status, type Topic, type ViewData } from "../types";
-import { polishedTopicLabel } from "../graph/dagLabels";
+import { displayTitle } from "../graph/topicLabels";
 import { Collapse } from "./Collapse";
 import { useDismissLayer } from "./DismissalProvider";
 import { Icon } from "./Icon";
@@ -112,7 +113,7 @@ export function TransparencyDetails({
       <Line
         icon={<Icon name="calendar-month" size={16} />}
         label={DETAIL_REVIEWED}
-        value={course.reviewed_on}
+        value={formatDate(course.reviewed_on)}
       />
       <Line
         icon={<Icon name="publish" size={16} />}
@@ -138,7 +139,9 @@ export function DetailPanel({
   const statusMenuAnchor = useRef<HTMLElement | null>(null);
   const restoreStatusMenuFocus = useRef(false);
   const [statusMenuOpen, setStatusMenuOpen] = useState(false);
-  const topicTitles = new Map(course.topics.map((item) => [item.id, item.title]));
+  const topicTitles = new Map(
+    course.topics.map((item) => [item.id, displayTitle(item)]),
+  );
 
   useEffect(() => {
     const menu = statusMenuRef.current;
@@ -197,7 +200,7 @@ export function DetailPanel({
     <aside id="detail-panel" className="gf-detail" aria-label={DETAIL_ARIA}>
       <div className="gf-detail-top">
         <div className="gf-detail-title">
-          <span>{polishedTopicLabel(topic.id, topic.title)}</span>
+          <span>{displayTitle(topic)}</span>
         </div>
         <md-icon-button
           className="gf-panel-close"
@@ -243,7 +246,7 @@ export function DetailPanel({
             >
               <Icon name="arrow-back" size={16} />
               <span className="gf-link-row">
-                {polishedTopicLabel(id, topicTitles.get(id) ?? view.labels[id] ?? id)}
+                {topicTitles.get(id) ?? view.labels[id] ?? id}
               </span>
             </button>
           ))
@@ -263,7 +266,7 @@ export function DetailPanel({
             >
               <Icon name="arrow-forward" size={16} />
               <span className="gf-link-row">
-                {polishedTopicLabel(id, topicTitles.get(id) ?? view.labels[id] ?? id)}
+                {topicTitles.get(id) ?? view.labels[id] ?? id}
               </span>
             </button>
           ))

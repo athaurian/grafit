@@ -10,9 +10,10 @@ import { Icon } from "./Icon";
 
 interface Props {
   variant: "not-found" | "error";
+  description?: string;
 }
 
-export function AppStatusPage({ variant }: Props) {
+export function AppStatusPage({ variant, description }: Props) {
   const notFound = variant === "not-found";
   const homeHref = import.meta.env.BASE_URL ?? "/";
 
@@ -30,7 +31,7 @@ export function AppStatusPage({ variant }: Props) {
           {notFound ? NOT_FOUND_TITLE : APP_LOAD_ERROR}
         </h1>
         <p className="gf-status-description">
-          {notFound ? NOT_FOUND_DESCRIPTION : APP_ERROR_DESCRIPTION}
+          {notFound ? NOT_FOUND_DESCRIPTION : (description ?? APP_ERROR_DESCRIPTION)}
         </p>
         {notFound ? (
           <a className="gf-text-link gf-status-action" href={homeHref}>

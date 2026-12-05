@@ -1,0 +1,14 @@
+[Unit]
+Description=Grafit API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/grafit
+ExecStart=/opt/grafit/.venv/bin/uvicorn grafit_server.app:app --host 127.0.0.1 --port 8000
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

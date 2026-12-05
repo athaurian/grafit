@@ -14,7 +14,6 @@ import {
   STATUS_CLOSE_KEY,
 } from "../strings";
 import type { CourseMeta, Status } from "../types";
-import { polishedTopicLabel } from "../graph/dagLabels";
 import { useDismissLayer } from "./DismissalProvider";
 import { Icon } from "./Icon";
 import { Scrim, useDialogScrim } from "./Scrim";
@@ -33,6 +32,7 @@ interface Entry {
   id: string;
   courseId: string;
   label: string;
+  sourceTitle: string;
   courseCode: string;
   status: Status;
   courseIndex: number;
@@ -205,7 +205,8 @@ export function QuickSwitcher({
         course.topic_ids.map((id, topicIndex) => ({
           id,
           courseId: course.id,
-          label: polishedTopicLabel(id, course.topic_labels?.[id] ?? id),
+          label: course.topic_labels[id] ?? id,
+          sourceTitle: course.topic_source_titles[id] ?? id,
           courseCode: course.code,
           status: statusesByCourse[course.id]?.[id] ?? "Missing",
           courseIndex,
@@ -219,7 +220,7 @@ export function QuickSwitcher({
   const fuse = useMemo(
     () =>
       new Fuse(entries, {
-        keys: ["label"],
+        keys: ["label", "sourceTitle"],
         includeMatches: true,
         includeScore: true,
         threshold: 0.4,
@@ -348,6 +349,7 @@ export function QuickSwitcher({
               onClick={() => onSelect(result.id)}
             >
               <StatusIcon status={result.status} size={16} />
+              <span className="gf-sr-only">{result.status}</span>
               <span className="gf-switch-label">
                 {highlightLabel(result.label, result.indices)}
               </span>

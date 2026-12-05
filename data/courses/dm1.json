@@ -72,8 +72,11 @@
     {
       "id": "dm1-w01-propositional-logic",
       "week": 1,
-      "sub_cpmk": "Sub-CPMK 1",
+      "sub_cpmks": [
+        "Sub-CPMK 1"
+      ],
       "title": "Propositions, Logical Operators, and Truth Tables",
+      "display_title": "Propositions, logical operators, and truth tables",
       "prerequisites": [],
       "reference": {
         "availability": "present",
@@ -224,8 +227,11 @@
     {
       "id": "dm1-w02-propositional-logic-applications",
       "week": 2,
-      "sub_cpmk": "Sub-CPMK 2",
+      "sub_cpmks": [
+        "Sub-CPMK 2"
+      ],
       "title": "Applications of Propositional Logic",
+      "display_title": "Applications of propositional logic",
       "prerequisites": [
         "dm1-w01-propositional-logic"
       ],
@@ -321,8 +327,11 @@
     {
       "id": "dm1-w02-satisfiability-and-equivalence",
       "week": 2,
-      "sub_cpmk": "Sub-CPMK 3",
+      "sub_cpmks": [
+        "Sub-CPMK 3"
+      ],
       "title": "Satisfiability and Logical Equivalence",
+      "display_title": "Satisfiability and logical equivalence",
       "prerequisites": [
         "dm1-w01-propositional-logic"
       ],
@@ -436,8 +445,11 @@
     {
       "id": "dm1-w03-predicates-and-quantifiers",
       "week": 3,
-      "sub_cpmk": "Sub-CPMK 4",
+      "sub_cpmks": [
+        "Sub-CPMK 4"
+      ],
       "title": "Predicates and Quantifiers",
+      "display_title": "Predicates and quantifiers",
       "prerequisites": [
         "dm1-w02-satisfiability-and-equivalence"
       ],
@@ -577,8 +589,11 @@
     {
       "id": "dm1-w03-predicate-equivalence-and-translation",
       "week": 3,
-      "sub_cpmk": "Sub-CPMK 5",
+      "sub_cpmks": [
+        "Sub-CPMK 5"
+      ],
       "title": "Predicate Equivalence, Negation, and Translation",
+      "display_title": "Predicate equivalence, negation, and translation",
       "prerequisites": [
         "dm1-w02-satisfiability-and-equivalence"
       ],
@@ -694,8 +709,11 @@
     {
       "id": "dm1-w04-nested-quantifiers",
       "week": 4,
-      "sub_cpmk": "Sub-CPMK 6",
+      "sub_cpmks": [
+        "Sub-CPMK 6"
+      ],
       "title": "Nested Quantifiers and Translation",
+      "display_title": "Nested quantifiers and translation",
       "prerequisites": [
         "dm1-w03-predicates-and-quantifiers",
         "dm1-w03-predicate-equivalence-and-translation"
@@ -837,8 +855,11 @@
     {
       "id": "dm1-w05-rules-of-inference",
       "week": 5,
-      "sub_cpmk": "Sub-CPMK 7",
+      "sub_cpmks": [
+        "Sub-CPMK 7"
+      ],
       "title": "Rules of Inference",
+      "display_title": "Rules of inference",
       "prerequisites": [
         "dm1-w04-nested-quantifiers"
       ],
@@ -969,8 +990,11 @@
     {
       "id": "dm1-w06-direct-and-indirect-proofs",
       "week": 6,
-      "sub_cpmk": "Sub-CPMK 8",
+      "sub_cpmks": [
+        "Sub-CPMK 8"
+      ],
       "title": "Direct and Indirect Proof Methods",
+      "display_title": "Direct and indirect proof methods",
       "prerequisites": [
         "dm1-w02-satisfiability-and-equivalence",
         "dm1-w05-rules-of-inference"
@@ -1109,8 +1133,11 @@
     {
       "id": "dm1-w07-proof-strategies",
       "week": 7,
-      "sub_cpmk": "Sub-CPMK 8",
+      "sub_cpmks": [
+        "Sub-CPMK 8"
+      ],
       "title": "Biconditional Proofs, Proof by Cases, and Counterexamples",
+      "display_title": "Biconditional proofs, proof by cases, and counterexamples",
       "prerequisites": [
         "dm1-w04-nested-quantifiers",
         "dm1-w06-direct-and-indirect-proofs"
@@ -1263,8 +1290,11 @@
     {
       "id": "dm1-w09-sets",
       "week": 9,
-      "sub_cpmk": "Sub-CPMK 9",
+      "sub_cpmks": [
+        "Sub-CPMK 9"
+      ],
       "title": "Sets and Set Operations",
+      "display_title": "Sets and set operations",
       "prerequisites": [
         "dm1-w03-predicate-equivalence-and-translation",
         "dm1-w07-proof-strategies"
@@ -1391,8 +1421,11 @@
     {
       "id": "dm1-w10-sets-continued",
       "week": 10,
-      "sub_cpmk": "Sub-CPMK 9",
+      "sub_cpmks": [
+        "Sub-CPMK 9"
+      ],
       "title": "Sets: Continued",
+      "display_title": "Sets: continued",
       "prerequisites": [
         "dm1-w07-proof-strategies",
         "dm1-w09-sets"
@@ -1482,8 +1515,11 @@
     {
       "id": "dm1-w10-relations-and-functions",
       "week": 10,
-      "sub_cpmk": "Sub-CPMK 10",
+      "sub_cpmks": [
+        "Sub-CPMK 10"
+      ],
       "title": "Relations and Functions",
+      "display_title": "Relations and functions",
       "prerequisites": [
         "dm1-w04-nested-quantifiers",
         "dm1-w09-sets"
@@ -1604,8 +1640,11 @@
     {
       "id": "dm1-w10-sequences-and-summations",
       "week": 10,
-      "sub_cpmk": "Sub-CPMK 11",
+      "sub_cpmks": [
+        "Sub-CPMK 11"
+      ],
       "title": "Sequences, Recurrences, and Summations",
+      "display_title": "Sequences, recurrences, and summations",
       "prerequisites": [
         "dm1-w09-sets"
       ],
@@ -1713,8 +1752,11 @@
     {
       "id": "dm1-w11-countability",
       "week": 11,
-      "sub_cpmk": "Sub-CPMK 11",
+      "sub_cpmks": [
+        "Sub-CPMK 11"
+      ],
       "title": "Countability of Infinite Sets",
+      "display_title": "Countability of infinite sets",
       "prerequisites": [
         "dm1-w09-sets",
         "dm1-w10-relations-and-functions"
@@ -1813,8 +1855,11 @@
     {
       "id": "dm1-w11-mathematical-induction",
       "week": 11,
-      "sub_cpmk": "Sub-CPMK 12",
+      "sub_cpmks": [
+        "Sub-CPMK 12"
+      ],
       "title": "Mathematical Induction",
+      "display_title": "Mathematical induction",
       "prerequisites": [
         "dm1-w07-proof-strategies",
         "dm1-w10-sequences-and-summations"
@@ -1926,8 +1971,11 @@
     {
       "id": "dm1-w12-induction-continuation-and-strong-induction",
       "week": 12,
-      "sub_cpmk": "Sub-CPMK 12",
+      "sub_cpmks": [
+        "Sub-CPMK 12"
+      ],
       "title": "Mathematical Induction Continuation and Strong Induction",
+      "display_title": "Mathematical induction continued and strong induction",
       "prerequisites": [
         "dm1-w10-sequences-and-summations",
         "dm1-w11-mathematical-induction"
@@ -2086,8 +2134,11 @@
     {
       "id": "dm1-w13-basic-counting-rules",
       "week": 13,
-      "sub_cpmk": "Sub-CPMK 13",
+      "sub_cpmks": [
+        "Sub-CPMK 13"
+      ],
       "title": "Basic Counting Rules",
+      "display_title": "Basic counting rules",
       "prerequisites": [
         "dm1-w09-sets",
         "dm1-w10-relations-and-functions",
@@ -2193,8 +2244,11 @@
     {
       "id": "dm1-w13-pigeonhole-principle",
       "week": 13,
-      "sub_cpmk": "Sub-CPMK 13",
+      "sub_cpmks": [
+        "Sub-CPMK 13"
+      ],
       "title": "Pigeonhole Principle",
+      "display_title": "Pigeonhole principle",
       "prerequisites": [
         "dm1-w11-countability"
       ],
@@ -2295,8 +2349,11 @@
     {
       "id": "dm1-w14-permutations-and-combinations",
       "week": 14,
-      "sub_cpmk": "Sub-CPMK 13",
+      "sub_cpmks": [
+        "Sub-CPMK 13"
+      ],
       "title": "Permutations and Combinations",
+      "display_title": "Permutations and combinations",
       "prerequisites": [
         "dm1-w10-sequences-and-summations",
         "dm1-w13-basic-counting-rules"
@@ -2412,8 +2469,11 @@
     {
       "id": "dm1-w15-combinatorial-variants-and-binomial-coefficients",
       "week": 15,
-      "sub_cpmk": "Sub-CPMK 13",
+      "sub_cpmks": [
+        "Sub-CPMK 13"
+      ],
       "title": "Permutation and Combination Variants and Binomial Coefficients",
+      "display_title": "Permutation and combination variants and binomial coefficients",
       "prerequisites": [
         "dm1-w11-mathematical-induction",
         "dm1-w13-basic-counting-rules",

@@ -19,6 +19,7 @@ from _study_items import (
     recommended as _recommended,
     write_course,
 )
+from _topic_labels import normalize_course
 
 ROOT = Path(__file__).resolve().parents[1]
 RESEARCH = ROOT / "research"
@@ -41,6 +42,7 @@ WEEK_META: tuple[tuple[int, str, str, int], ...] = (
     (11, "recursion", "Sub-CPMK 8", 0),
     (12, "oop-classes", "Sub-CPMK 9", 0),
     (13, "oop-design", "Sub-CPMK 10", 0),
+    (13, "gui", "Sub-CPMK 11", 1),
     (14, "inheritance", "Sub-CPMK 10", 0),
     (15, "advanced", "Sub-CPMK 12", 0),
     (15, "functional", "Sub-CPMK 13", 1),
@@ -58,8 +60,16 @@ SLIDE_KEYS_BY_WEEK: dict[int, tuple[str, ...]] = {
     10: ("slide:225558",),
     11: ("slide:225778",),
     12: ("slide:226273", "slide:226327"),
-    13: ("slide:226795", "slide:226796", "slide:226797"),
     14: ("slide:226790", "slide:226793"),
+}
+
+SLIDE_KEYS_BY_TOPIC = {
+    "ddp1-w13-oop-design": ("slide:226795",),
+    "ddp1-w13-gui": ("slide:226796", "slide:226797"),
+}
+
+TOPIC_TITLE_OVERRIDES = {
+    "ddp1-w13-gui": "Graphical User Interface (GUI)",
 }
 
 LAB_KEYS_BY_WEEK: dict[int, str] = {
@@ -72,7 +82,10 @@ LAB_KEYS_BY_WEEK: dict[int, str] = {
     10: "lab:225661",
     11: "lab:226542",
     12: "lab:227314",
-    13: "lab:227596",
+}
+
+LAB_KEYS_BY_TOPIC = {
+    "ddp1-w13-oop-design": "lab:227596",
 }
 
 SLIDE_TITLE_TRANSLATIONS = {
@@ -83,6 +96,16 @@ SLIDE_TITLE_TRANSLATIONS = {
     "Tambahan Inheritance -AFW": "Additional Inheritance -AFW",
     "Tambahan Operator Overloading -AFW": "Additional Operator Overloading -AFW",
 }
+
+
+def slide_title(source_title: str) -> str:
+    """Translate and remove deck numbering and author initials for display."""
+    title = SLIDE_TITLE_TRANSLATIONS.get(source_title, source_title)
+    title = re.sub(r"^\d+(?:\.\d+)*\s*-\s*", "", title)
+    title = re.sub(r"\s*[-_ ]?AFW$", "", title, flags=re.IGNORECASE)
+    title = re.sub(r"\bPart\s*(\d+)\b", r"Part \1", title)
+    return " ".join(title.replace("_", " ").split())
+
 
 VERIFIED_DECK_TITLE_ALIASES = {
     "02.2 - Sistem Bilangan": "Number Systems",
@@ -104,6 +127,7 @@ ILLUSTRATIVE_EDGES = (
     ("ddp1-w06-functions", "ddp1-w07-collections"),
     ("ddp1-w10-sets-dictionaries", "ddp1-w12-oop-classes"),
     ("ddp1-w12-oop-classes", "ddp1-w13-oop-design"),
+    ("ddp1-w12-oop-classes", "ddp1-w13-gui"),
     ("ddp1-w13-oop-design", "ddp1-w14-inheritance"),
     ("ddp1-w05-text-files", "ddp1-w15-advanced"),
     ("ddp1-w06-functions", "ddp1-w15-functional"),
@@ -844,6 +868,49 @@ STUDY_BY_TOPIC: dict[str, dict] = {
             ),
         ],
     },
+    "ddp1-w13-gui": {
+        "readings": [
+            reading(
+                "ddp1-w13-gui-read-tkinter",
+                "Tkinter GUI programming",
+                "python-standard-library",
+                "tkinter",
+                "https://docs.python.org/3/library/tkinter.html",
+            ),
+            reading(
+                "ddp1-w13-gui-read-ttk",
+                "Tk themed widgets",
+                "python-standard-library",
+                "tkinter.ttk",
+                "https://docs.python.org/3/library/tkinter.ttk.html",
+            ),
+        ],
+        "exercises": [
+            exercise(
+                "ddp1-w13-gui-ex-tkinter",
+                "Build a simple Tkinter window",
+                "python-standard-library",
+                "tkinter",
+                "https://docs.python.org/3/library/tkinter.html",
+            ),
+            exercise(
+                "ddp1-w13-gui-ex-events",
+                "Connect a button to a callback",
+                "python-standard-library",
+                "tkinter",
+                "https://docs.python.org/3/library/tkinter.html",
+            ),
+        ],
+        "recommended": [
+            recommended(
+                "ddp1-w13-gui-rec-geometry",
+                "Compare Tkinter geometry managers",
+                "python-standard-library",
+                "https://docs.python.org/3/library/tkinter.html",
+                note="Review pack, grid, and place before arranging controls.",
+            ),
+        ],
+    },
     "ddp1-w14-inheritance": {
         "readings": [
             reading(
@@ -1132,15 +1199,15 @@ def read_lab_materials() -> dict[str, str]:
 
 
 def validate_material_keys(
-    assignments: dict[int, tuple[str, ...]],
+    assignments: dict[int | str, tuple[str, ...]],
     materials: dict[str, str],
     label: str,
 ) -> None:
     seen: set[str] = set()
-    for week, keys in assignments.items():
+    for topic_key, keys in assignments.items():
         for key in keys:
             if key not in materials:
-                raise ValueError(f"{label} key {key} for week {week} is missing")
+                raise ValueError(f"{label} key {key} for {topic_key} is missing")
             if key in seen:
                 raise ValueError(f"{label} key {key} is assigned more than once")
             seen.add(key)
@@ -1172,20 +1239,28 @@ def verified_slide_numbers_by_key(
     return numbers
 
 
+@normalize_course
 def build() -> dict:
     deck = json.loads(DECK_METADATA.read_text(encoding="utf-8"))
     week_titles = read_week_titles()
     slide_materials = read_slide_materials()
     lab_materials = read_lab_materials()
-    lab_assignments = {week: (key,) for week, key in LAB_KEYS_BY_WEEK.items()}
-    validate_material_keys(SLIDE_KEYS_BY_WEEK, slide_materials, "slide")
+    lab_assignments = {
+        **{week: (key,) for week, key in LAB_KEYS_BY_WEEK.items()},
+        **{topic_id: (key,) for topic_id, key in LAB_KEYS_BY_TOPIC.items()},
+    }
+    slide_assignments: dict[int | str, tuple[str, ...]] = {
+        **SLIDE_KEYS_BY_WEEK,
+        **SLIDE_KEYS_BY_TOPIC,
+    }
+    validate_material_keys(slide_assignments, slide_materials, "slide")
     validate_material_keys(lab_assignments, lab_materials, "lab")
-    assigned_slides = {key for keys in SLIDE_KEYS_BY_WEEK.values() for key in keys}
-    assigned_labs = set(LAB_KEYS_BY_WEEK.values())
+    assigned_slides = {key for keys in slide_assignments.values() for key in keys}
+    assigned_labs = set(LAB_KEYS_BY_WEEK.values()) | set(LAB_KEYS_BY_TOPIC.values())
     unassigned_materials = [
         {
             "key": key,
-            "title": SLIDE_TITLE_TRANSLATIONS.get(title, title),
+            "title": slide_title(title),
             "kind": "slide",
         }
         for key, title in slide_materials.items()
@@ -1209,8 +1284,9 @@ def build() -> dict:
             if title_index < len(scheduled_titles)
             else slug.replace("-", " ")
         )
-        slide_keys = SLIDE_KEYS_BY_WEEK.get(week, ())
-        lab_key = LAB_KEYS_BY_WEEK.get(week)
+        topic_title = TOPIC_TITLE_OVERRIDES.get(topic_id, topic_title)
+        slide_keys = SLIDE_KEYS_BY_TOPIC.get(topic_id, SLIDE_KEYS_BY_WEEK.get(week, ()))
+        lab_key = LAB_KEYS_BY_TOPIC.get(topic_id, LAB_KEYS_BY_WEEK.get(week))
         material_keys = [*slide_keys, *([lab_key] if lab_key else [])]
         matched = [slide_materials[key] for key in slide_keys]
         if slide_keys and lab_key:
@@ -1224,9 +1300,7 @@ def build() -> dict:
         reference = {
             "availability": "present" if material_keys else "none",
             "audit_status": "Not Audited",
-            "slide_file_titles": [
-                SLIDE_TITLE_TRANSLATIONS.get(title, title) for title in matched
-            ],
+            "slide_file_titles": [slide_title(title) for title in matched],
             "slide_numbers_by_key": verified_slide_numbers_by_key(
                 deck,
                 {key: slide_materials[key] for key in slide_keys},

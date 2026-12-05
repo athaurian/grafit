@@ -20,8 +20,9 @@ def topic(topic_id: str, week: int, prerequisites=()) -> Topic:
     return Topic(
         id=topic_id,
         week=week,
-        sub_cpmk="Sub-CPMK",
+        sub_cpmks=("Sub-CPMK 1",),
         title=topic_id,
+        display_title=topic_id,
         prerequisites=tuple(prerequisites),
         reference=reference(),
     )

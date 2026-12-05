@@ -1,5 +1,5 @@
 import { useEffect, type ReactNode } from "react";
-import { APP_LOADING, STATUS_NOT_SAVED } from "../strings";
+import { APP_LOADING, PROGRESS_EXPORT, STATUS_NOT_SAVED } from "../strings";
 import type { Status, ViewData } from "../types";
 import { AppStatusPage } from "../components/AppStatusPage";
 import { CourseViewLoading } from "../components/CourseViewLoading";
@@ -184,7 +184,7 @@ function OverviewDataErrorPreview() {
     const interval = window.setInterval(() => {
       const button = Array.from(
         document.querySelectorAll<HTMLElement>("md-outlined-button"),
-      ).find((element) => element.textContent?.includes("Download JSON"));
+      ).find((element) => element.textContent?.includes(PROGRESS_EXPORT));
       if (!button) return;
       window.clearInterval(interval);
       button.click();

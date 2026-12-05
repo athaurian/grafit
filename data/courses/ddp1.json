@@ -13,7 +13,7 @@
     "unassigned_materials": [
       {
         "key": "slide:226794",
-        "title": "Additional Operator Overloading -AFW",
+        "title": "Additional Operator Overloading",
         "kind": "slide"
       }
     ],
@@ -157,14 +157,17 @@
     {
       "id": "ddp1-w01-introduction",
       "week": 1,
-      "sub_cpmk": "Sub-CPMK 1",
+      "sub_cpmks": [
+        "Sub-CPMK 1"
+      ],
       "title": "Intro. to Programming & Computer Systems",
+      "display_title": "Introduction to programming and computer systems",
       "prerequisites": [],
       "reference": {
         "availability": "present",
         "audit_status": "Not Audited",
         "slide_file_titles": [
-          "01 - Introduction to Programming and Computer System"
+          "Introduction to Programming and Computer System"
         ],
         "slide_numbers_by_key": {},
         "lab_topic": "Lab 00",
@@ -248,8 +251,11 @@
     {
       "id": "ddp1-w02-variables",
       "week": 2,
-      "sub_cpmk": "Sub-CPMK 2",
+      "sub_cpmks": [
+        "Sub-CPMK 2"
+      ],
       "title": "Variables; Data types; Number systems",
+      "display_title": "Variables, data types, and number systems",
       "prerequisites": [
         "ddp1-w01-introduction"
       ],
@@ -257,8 +263,8 @@
         "availability": "present",
         "audit_status": "Not Audited",
         "slide_file_titles": [
-          "02.1 - Variables and Data Types",
-          "02.2 - Number Systems"
+          "Variables and Data Types",
+          "Number Systems"
         ],
         "slide_numbers_by_key": {
           "slide:223062": [
@@ -344,8 +350,11 @@
     {
       "id": "ddp1-w03-control",
       "week": 3,
-      "sub_cpmk": "Sub-CPMK 3",
+      "sub_cpmks": [
+        "Sub-CPMK 3"
+      ],
       "title": "Control Mechanisms: Selection & Repetitions",
+      "display_title": "Control mechanisms: selection and repetition",
       "prerequisites": [
         "ddp1-w02-variables"
       ],
@@ -353,8 +362,8 @@
         "availability": "present",
         "audit_status": "Not Audited",
         "slide_file_titles": [
-          "03.1 - Conditionals and Selection",
-          "03.2 - Repetition"
+          "Conditionals and Selection",
+          "Repetition"
         ],
         "slide_numbers_by_key": {},
         "lab_topic": "Lab 02",
@@ -453,8 +462,11 @@
     {
       "id": "ddp1-w04-strings",
       "week": 4,
-      "sub_cpmk": "Sub-CPMK 4",
+      "sub_cpmks": [
+        "Sub-CPMK 4"
+      ],
       "title": "Strings",
+      "display_title": "Strings",
       "prerequisites": [
         "ddp1-w03-control"
       ],
@@ -462,8 +474,8 @@
         "availability": "present",
         "audit_status": "Not Audited",
         "slide_file_titles": [
-          "04.1 - String (Part1)",
-          "04.2 - String (Part 2)"
+          "String (Part 1)",
+          "String (Part 2)"
         ],
         "slide_numbers_by_key": {},
         "lab_topic": "Lab 03",
@@ -545,8 +557,11 @@
     {
       "id": "ddp1-w05-text-files",
       "week": 5,
-      "sub_cpmk": "Sub-CPMK 5",
+      "sub_cpmks": [
+        "Sub-CPMK 5"
+      ],
       "title": "Text files & Exceptions",
+      "display_title": "Text files and exceptions",
       "prerequisites": [
         "ddp1-w04-strings"
       ],
@@ -652,8 +667,11 @@
     {
       "id": "ddp1-w06-functions",
       "week": 6,
-      "sub_cpmk": "Sub-CPMK 6",
+      "sub_cpmks": [
+        "Sub-CPMK 6"
+      ],
       "title": "Functions & Parameter Passings & Type Hints",
+      "display_title": "Functions, parameter passing, and type hints",
       "prerequisites": [
         "ddp1-w02-variables",
         "ddp1-w03-control"
@@ -759,8 +777,11 @@
     {
       "id": "ddp1-w07-collections",
       "week": 7,
-      "sub_cpmk": "Sub-CPMK 7",
+      "sub_cpmks": [
+        "Sub-CPMK 7"
+      ],
       "title": "Lists, Tuples, Mutability",
+      "display_title": "Lists, tuples, and mutability",
       "prerequisites": [
         "ddp1-w06-functions"
       ],
@@ -854,8 +875,11 @@
     {
       "id": "ddp1-w10-sets-dictionaries",
       "week": 10,
-      "sub_cpmk": "Sub-CPMK 7",
+      "sub_cpmks": [
+        "Sub-CPMK 7"
+      ],
       "title": "Sets, Dictionaries, Randomness",
+      "display_title": "Sets, dictionaries, and randomness",
       "prerequisites": [
         "ddp1-w07-collections"
       ],
@@ -957,8 +981,11 @@
     {
       "id": "ddp1-w11-recursion",
       "week": 11,
-      "sub_cpmk": "Sub-CPMK 8",
+      "sub_cpmks": [
+        "Sub-CPMK 8"
+      ],
       "title": "Recursions",
+      "display_title": "Recursion",
       "prerequisites": [
         "ddp1-w06-functions"
       ],
@@ -966,7 +993,7 @@
         "availability": "present",
         "audit_status": "Not Audited",
         "slide_file_titles": [
-          "Recursion_AFW"
+          "Recursion"
         ],
         "slide_numbers_by_key": {
           "slide:225778": [
@@ -1047,8 +1074,11 @@
     {
       "id": "ddp1-w12-oop-classes",
       "week": 12,
-      "sub_cpmk": "Sub-CPMK 9",
+      "sub_cpmks": [
+        "Sub-CPMK 9"
+      ],
       "title": "Intro to OO; classes; namespaces",
+      "display_title": "Introduction to object-oriented programming, classes, and namespaces",
       "prerequisites": [
         "ddp1-w10-sets-dictionaries"
       ],
@@ -1057,7 +1087,7 @@
         "audit_status": "Not Audited",
         "slide_file_titles": [
           "Intro to OOP (Classes & Objects)",
-          "Additional Classes & Objects -AFW"
+          "Additional Classes & Objects"
         ],
         "slide_numbers_by_key": {},
         "lab_topic": "Lab 08",
@@ -1153,8 +1183,11 @@
     {
       "id": "ddp1-w13-oop-design",
       "week": 13,
-      "sub_cpmk": "Sub-CPMK 10",
+      "sub_cpmks": [
+        "Sub-CPMK 10"
+      ],
       "title": "Design of Classes; Modules; GUI*",
+      "display_title": "Design of classes and modules",
       "prerequisites": [
         "ddp1-w12-oop-classes"
       ],
@@ -1162,9 +1195,7 @@
         "availability": "present",
         "audit_status": "Not Audited",
         "slide_file_titles": [
-          "Additional OOP",
-          "GUI",
-          "Additional GUI -AFW"
+          "Additional OOP"
         ],
         "slide_numbers_by_key": {},
         "lab_topic": "Lab 09",
@@ -1174,8 +1205,6 @@
         "publication_ready": false,
         "material_keys": [
           "slide:226795",
-          "slide:226796",
-          "slide:226797",
           "lab:227596"
         ]
       },
@@ -1242,15 +1271,97 @@
             "publication_ready": true
           },
           {
+            "key": "lab:227596",
+            "publication_ready": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ddp1-w13-gui",
+      "week": 13,
+      "sub_cpmks": [
+        "Sub-CPMK 11"
+      ],
+      "title": "Graphical User Interface (GUI)",
+      "display_title": "Graphical user interface (GUI)",
+      "prerequisites": [
+        "ddp1-w12-oop-classes"
+      ],
+      "reference": {
+        "availability": "present",
+        "audit_status": "Not Audited",
+        "slide_file_titles": [
+          "GUI",
+          "Additional GUI"
+        ],
+        "slide_numbers_by_key": {},
+        "lab_topic": null,
+        "location_label": "SCELE DDP 1 / Slides",
+        "question_codes": [],
+        "provenance": "explicit inventory keys plus deck title index",
+        "publication_ready": false,
+        "material_keys": [
+          "slide:226796",
+          "slide:226797"
+        ]
+      },
+      "study": {
+        "readings": [
+          {
+            "id": "ddp1-w13-gui-read-tkinter",
+            "title": "Tkinter GUI programming",
+            "bibliography_id": "python-standard-library",
+            "locator": "tkinter",
+            "publication_ready": true,
+            "url": "https://docs.python.org/3/library/tkinter.html"
+          },
+          {
+            "id": "ddp1-w13-gui-read-ttk",
+            "title": "Tk themed widgets",
+            "bibliography_id": "python-standard-library",
+            "locator": "tkinter.ttk",
+            "publication_ready": true,
+            "url": "https://docs.python.org/3/library/tkinter.ttk.html"
+          }
+        ],
+        "exercises": [
+          {
+            "id": "ddp1-w13-gui-ex-tkinter",
+            "title": "Build a simple Tkinter window",
+            "kind": "practice_set",
+            "bibliography_id": "python-standard-library",
+            "locator": "tkinter",
+            "publication_ready": true,
+            "url": "https://docs.python.org/3/library/tkinter.html"
+          },
+          {
+            "id": "ddp1-w13-gui-ex-events",
+            "title": "Connect a button to a callback",
+            "kind": "practice_set",
+            "bibliography_id": "python-standard-library",
+            "locator": "tkinter",
+            "publication_ready": true,
+            "url": "https://docs.python.org/3/library/tkinter.html"
+          }
+        ],
+        "recommended": [
+          {
+            "id": "ddp1-w13-gui-rec-geometry",
+            "title": "Compare Tkinter geometry managers",
+            "publication_ready": true,
+            "bibliography_id": "python-standard-library",
+            "url": "https://docs.python.org/3/library/tkinter.html",
+            "note": "Review pack, grid, and place before arranging controls."
+          }
+        ],
+        "materials": [
+          {
             "key": "slide:226796",
             "publication_ready": true
           },
           {
             "key": "slide:226797",
-            "publication_ready": true
-          },
-          {
-            "key": "lab:227596",
             "publication_ready": true
           }
         ]
@@ -1259,8 +1370,11 @@
     {
       "id": "ddp1-w14-inheritance",
       "week": 14,
-      "sub_cpmk": "Sub-CPMK 10",
+      "sub_cpmks": [
+        "Sub-CPMK 10"
+      ],
       "title": "Inheritance, Duck Typing, Polymorphisms",
+      "display_title": "Inheritance, duck typing, and polymorphism",
       "prerequisites": [
         "ddp1-w13-oop-design"
       ],
@@ -1268,7 +1382,7 @@
         "availability": "present",
         "audit_status": "Not Audited",
         "slide_file_titles": [
-          "Additional Inheritance -AFW",
+          "Additional Inheritance",
           "OOP (Inheritance & Polymorphism)"
         ],
         "slide_numbers_by_key": {},
@@ -1354,8 +1468,11 @@
     {
       "id": "ddp1-w15-advanced",
       "week": 15,
-      "sub_cpmk": "Sub-CPMK 12",
+      "sub_cpmks": [
+        "Sub-CPMK 12"
+      ],
       "title": "Binary Files; More on exceptions",
+      "display_title": "Binary files and further exception handling",
       "prerequisites": [
         "ddp1-w05-text-files"
       ],
@@ -1434,8 +1551,11 @@
     {
       "id": "ddp1-w15-functional",
       "week": 15,
-      "sub_cpmk": "Sub-CPMK 13",
+      "sub_cpmks": [
+        "Sub-CPMK 13"
+      ],
       "title": "Lambda; iterator; generator; decorator",
+      "display_title": "Lambdas, iterators, generators, and decorators",
       "prerequisites": [
         "ddp1-w06-functions",
         "ddp1-w07-collections"
@@ -1522,8 +1642,11 @@
     {
       "id": "ddp1-w16-advanced-topics",
       "week": 16,
-      "sub_cpmk": "Sub-CPMK 13",
+      "sub_cpmks": [
+        "Sub-CPMK 13"
+      ],
       "title": "Advanced Topics",
+      "display_title": "Advanced topics",
       "prerequisites": [
         "ddp1-w15-advanced",
         "ddp1-w15-functional"
@@ -1665,6 +1788,12 @@
     {
       "from": "ddp1-w12-oop-classes",
       "to": "ddp1-w13-oop-design",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "ddp1-w12-oop-classes",
+      "to": "ddp1-w13-gui",
       "basis": "team_proposal_illustrative",
       "audit_status": "Not Audited"
     },

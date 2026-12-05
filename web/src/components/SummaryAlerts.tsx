@@ -6,7 +6,6 @@ import {
   SUMMARY_REVIEW,
 } from "../strings";
 import type { ViewData, Warning } from "../types";
-import { polishedTopicLabel } from "../graph/dagLabels";
 import { Collapse } from "./Collapse";
 import { Icon } from "./Icon";
 
@@ -20,14 +19,9 @@ export function SummaryAlerts({ view, onInspect }: Props) {
   const warningsId = useId();
   const recommendation = view.recommendation;
   const renderWarning = (warning: Warning, index: number, bullet: boolean) => {
-    const topicLabel = polishedTopicLabel(
-      warning.topic_id,
-      view.labels[warning.topic_id] ?? warning.topic_id,
-    );
-    const prerequisite = polishedTopicLabel(
-      warning.prerequisite_id,
-      view.labels[warning.prerequisite_id] ?? warning.prerequisite_id,
-    );
+    const topicLabel = view.labels[warning.topic_id] ?? warning.topic_id;
+    const prerequisite =
+      view.labels[warning.prerequisite_id] ?? warning.prerequisite_id;
     const content = (
       <>
         {bullet ? (

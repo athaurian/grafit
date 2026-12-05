@@ -18,14 +18,14 @@ Run these commands from the repository root:
 # Sync Python dependencies
 uv sync
 
-# Install frontend dependencies and build the single-file UI
+# Install frontend dependencies and build the self-contained UI entries
 cd web
 bun install
 bun run build
 cd ..
 ```
 
-The build writes one self-contained HTML file at `web/dist/index.html`.
+The build writes self-contained HTML entries at `web/dist/index.html`, `web/dist/404.html`, and `web/dist/error.html`.
 
 ## Start the API
 
@@ -35,7 +35,7 @@ Run the API from the repository root:
 uv run uvicorn grafit_server.app:app --reload --host 127.0.0.1 --port 8000
 ```
 
-Open <http://127.0.0.1:8000/>. FastAPI serves the built frontend at `/` and for unmatched non-API paths. Unknown `api/` paths return 404. If `web/dist/index.html` is absent, the server returns a diagnostic page that asks for a frontend build.
+Open <http://127.0.0.1:8000/>. FastAPI serves `web/dist/index.html` at `/` and `web/dist/404.html` with HTTP 404 for unmatched non-API paths. Unknown `api/` paths return 404. If `web/dist/index.html` is absent, the server returns a diagnostic page that asks for a frontend build.
 
 ## Local development loop
 

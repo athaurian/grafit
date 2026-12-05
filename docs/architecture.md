@@ -27,16 +27,16 @@ The response contains derived data only. The API does not write progress to disk
 
 ## API endpoints
 
-| Method and path               | Purpose                                                                                             |
-| :---------------------------- | :-------------------------------------------------------------------------------------------------- |
-| `GET /api/courses`            | List course identifiers, names, terms, topic counts, topic ids, topic labels, and audit status      |
-| `GET /api/courses/{id}`       | Return full course detail with published Study content and without per-topic progress status        |
-| `POST /api/courses/{id}/view` | Accept statuses and an optional selected topic, then return derived graph data and a recommendation |
-| `POST /api/progress/export`   | Build a `2.0` progress document for every discovered course from submitted statuses                 |
-| `POST /api/progress/import`   | Validate a `2.0` progress document and return normalized per-course status maps                     |
-| `GET /`                       | Serve the built frontend                                                                            |
-| `GET /error.html`             | Serve the boot error page preview                                                                   |
-| `GET /{full_path:path}`       | Serve the custom 404 page for unmatched paths and reject unknown `api/` paths with a 404            |
+| Method and path               | Purpose                                                                                                         |
+| :---------------------------- | :-------------------------------------------------------------------------------------------------------------- |
+| `GET /api/courses`            | List course identifiers, names, terms, topic counts, topic ids, display labels, source titles, and audit status |
+| `GET /api/courses/{id}`       | Return full course detail with published Study content and without per-topic progress status                    |
+| `POST /api/courses/{id}/view` | Accept statuses and an optional selected topic, then return derived graph data and a recommendation             |
+| `POST /api/progress/export`   | Build a `2.0` progress document for every discovered course from submitted statuses                             |
+| `POST /api/progress/import`   | Validate a `2.0` progress document and return normalized per-course status maps                                 |
+| `GET /`                       | Serve the built frontend                                                                                        |
+| `GET /error.html`             | Serve the boot error page preview                                                                               |
+| `GET /{full_path:path}`       | Serve the custom 404 page for unmatched paths and reject unknown `api/` paths with a 404                        |
 
 Pydantic models in `grafit_server/schema.py` define request and response contracts. Invalid statuses produce a 422 response. Course detail routes return a 404 for unknown course identifiers.
 
@@ -59,7 +59,7 @@ Pydantic models in `grafit_server/schema.py` define request and response contrac
 
 ### Routes
 
-- The client uses hash routes so GitHub Pages and FastAPI serve the same single-file build without a fallback rewrite
+- The client uses hash routes so GitHub Pages and FastAPI serve the same static build without a fallback rewrite
 - `#/overview` and `#/help` are rail destinations, and `#/about` opens from Help
 - `#/courses/{id}/{matrix|graph|study}` selects a course view, and an optional topic segment selects a topic
 - A course route without a topic replaces the address with the first topic, and an unknown course shows the shared not-found page
@@ -168,8 +168,8 @@ The shell uses the Material 3 breakpoint scale.
 
 - `layoutNetwork` assigns each topic a column by breadth-first distance from a foundation, then orders topics inside each column with barycenter sweeps to reduce crossings. `depth` records the column, while teaching weeks remain metadata
 - Every canvas node represents a topic, including the first BFS root. The graph has no course caption or progress banner
-- Curated topic IDs use polished sentence-case labels in Matrix, Graph, Study, Details, search, and summary banners. Other IDs retain original titles, and graph labels use measured Adwaita Sans widths
-- Wrapping uses a 140px limit and three lines. Ellipses appear only after the final line overflows, and original graph titles remain in accessibility metadata
+- Every topic uses its schema `display_title` in Matrix, Graph, Study, Details, search, and summary banners. Source `title` values remain available for provenance and search aliases, and graph labels use measured Adwaita Sans widths
+- Wrapping uses a 140px limit and three lines. Ellipses appear only after the final line overflows, and accessibility metadata uses the same display labels
 - All labels sit left of their dots except leaves in the final column, which sit right into the canvas margin
 - Column gutters use the widest left-facing label at each depth. The canvas crops to the measured node, label, and edge bounds
 
@@ -194,10 +194,9 @@ The shell uses the Material 3 breakpoint scale.
 - Fast pan releases continue with decaying inertia unless reduced motion is requested
 - Programmatic pans, Fit, and zoom controls animate their graph transform, while drag, wheel, pinch, and inertia update directly
 - Outside earlier-topics mode, the selected topic keeps its neighborhood emphasized at rest, hover or keyboard focus previews another topic without clearing it, earlier-topics mode keeps the full ancestor closure visible, and clicked selection remains marked
-- Panning preserves the current focus and selection, while a click on empty graph background clears the focus without changing the selected topic
+- Press-and-drag pans from the background, nodes, and labels, while an unmoved node click selects the topic. Panning preserves the current focus and selection, and clicking empty graph background clears focus without changing the selected topic
 - Keyboard focus takes precedence over a stationary pointer, and the zoom percentage is announced as a polite status
-- A compact relationship overlay labels incoming and outgoing edge styles with dashed and solid line samples. Earlier-topics mode labels direct and context links instead
-- The overlay shell matches the Earlier topics indicator. Edge color is explained in Help
+- A compact relationship overlay labels incoming and outgoing edge styles with dashed and solid line samples, switching to direct and context links in earlier-topics mode. The overlay shell matches its indicator, and Help explains edge color
 
 ### Framing
 
@@ -224,7 +223,7 @@ The Study tab uses the `menu-book` icon. It centers the selected topic and shows
 - Prerequisites follow on their own icon-led line
 - Sections use plain text headings and rows with no card containers
 - Rows share one grid for the text and the trailing link state
-- The page uses a centered 560px reading measure
+- The page uses the shared 880px reading column, which increases to 960px above a 1600px viewport
 - The course bibliography heading has no top rule. The section gap and chevron separate it
 
 ### Study content
@@ -253,8 +252,9 @@ Overview is a rail destination that presents browser-local progress across every
 
 ### Course cards
 
-- Each card uses a two-column grid with identity and counts on the left, the path icon and percentage on the right, and the meter across the bottom
-- The path icon uses primary color for the current course, which also keeps a primary border and exposes `aria-current`
+- Each card uses a two-column grid with identity and counts on the left, the subject icon and percentage on the right, and the meter across the bottom
+- `web/src/courseCategories.ts` maps course codes to subject categories and Material icons for course cards and the courses drawer, with `menu-book` as the fallback
+- The subject icon uses primary color for the current course, which also keeps a primary border and exposes `aria-current`
 - Card counts keep icons and values while hiding repeated status labels, and each count retains an accessible name and tooltip
 - Below 360px, cards use 12px padding and an 8px column gap
 - Course cards omit the course code and Current pill
@@ -263,9 +263,9 @@ Overview is a rail destination that presents browser-local progress across every
 ### Overview data controls
 
 - The always-expanded `Manage data` section uses a standard section heading and states that its actions apply to every course
-- Download JSON, Load JSON, and Reset all progress are in the section
-- Load JSON and Reset all progress require confirmation, and each confirmation body describes app-wide progress
-- Download and Load share the first action row, and Reset spans the second row
+- Export JSON, Import JSON, and Reset all progress are in the section
+- Import JSON and Reset all progress require confirmation, and each confirmation body describes app-wide progress
+- Export and Import share the first action row, and Reset spans the second row
 - The action group spans the page measure at every width
 - Entering Overview collapses Details and hides the earlier-topics toggle
 - Selecting a search result while Overview is active returns to Matrix, opens Details, and switches course when the topic belongs elsewhere
@@ -287,7 +287,7 @@ Overview is a rail destination that presents browser-local progress across every
 - The Open in Study action is below the status row, switches the main pane to Study, and closes Details
 - Progress controls are in the always-expanded Overview data section
 - Material pointers and unassigned materials are not shown in Details. Published materials are shown in Study
-- Transparency rows share one label column sized for the widest label, and archive readiness uses a neutral publish icon with a `Yes` or `No` value
+- Transparency rows share one label column sized for the widest label, and Public archive uses a neutral publish icon with a `Yes` or `No` value
 - Source provenance remains a separate footnote
 - The UI displays the schema value `Not Audited` as `Not audited` without changing course data
 
@@ -296,6 +296,7 @@ Overview is a rail destination that presents browser-local progress across every
 - The client sends the complete status map on each view request, and the server normalizes missing topic identifiers to `Missing`
 - The server stores no accounts, sessions, or progress records
 - The browser persists progress in local storage under a separate key for each course, and course summaries include authoritative topic ids so Overview ignores stale local status entries
+- Each local storage value uses the `2.0` document shape with a `courses` map, and the reader also accepts legacy local values
 - Export and import use a `2.0` document with a `courses` map and a status map for each course
 - Export writes every discovered course and topic, defaulting absent statuses to `Missing`
 - Import replaces the courses present in the file, leaves other courses unchanged, and persists each imported or reset course to its own local storage key

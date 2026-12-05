@@ -257,5 +257,5 @@ def test_study_serializer_publishes_ready_items_only() -> None:
     assert [item["key"] for item in first_out["study"]["materials"]] == ["slide:221212"]
     assert first_out["study"]["materials"][0]["kind"] == "slide"
     assert first_out["study"]["materials"][0]["title"] == (
-        "01 - Introduction to Programming and Computer System"
+        "Introduction to Programming and Computer System"
     )

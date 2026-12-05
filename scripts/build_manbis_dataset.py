@@ -3,9 +3,16 @@
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 
 import jsonschema
+
+SCRIPTS_DIR = str(Path(__file__).resolve().parent)
+if SCRIPTS_DIR not in sys.path:
+    sys.path.insert(0, SCRIPTS_DIR)
+
+from _topic_labels import normalize_course
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = ROOT / "data" / "courses" / "course.schema.json"
@@ -2176,9 +2183,9 @@ TOPICS = [
                 },
                 {
                     "id": "manbis-w14-leading-read-open-4",
-                    "title": "Individual behavior",
+                    "title": "Individual and cultural factors in employee performance",
                     "bibliography_id": "manbis-openstax-organizational-behavior",
-                    "url": "https://openstax.org/books/organizational-behavior/pages/1-introduction",
+                    "url": "https://openstax.org/books/organizational-behavior/pages/2-1-individual-and-cultural-factors-in-employee-performance",
                     "note": "Identify individual differences that influence "
                     "performance.",
                     "publication_ready": True,
@@ -2561,6 +2568,7 @@ EDGES = [
 ]
 
 
+@normalize_course
 def build() -> dict:
     return {
         "schema_version": "1.0",

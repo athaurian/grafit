@@ -20,6 +20,7 @@ from _study_items import (
     recommended as _recommended,
     write_course,
 )
+from _topic_labels import normalize_course
 
 ROOT = Path(__file__).resolve().parents[1]
 RESEARCH = ROOT / "research"
@@ -30,7 +31,23 @@ SYLLABUS = ARCHIVE / "admin" / "218726-silabus-kalkulus-1-gasal-2026-2027-revisi
 OUTPUT = ROOT / "data" / "courses" / "calc1.json"
 
 REVIEWED_ON = "2026-11-28"
-SUB_CPMK = "Unmapped"
+SUB_CPMKS_BY_TOPIC = {
+    "calc1-w01-real-number-system-and-functions": (1, 2, 17),
+    "calc1-w02-function-algebra-and-inverses": (2, 17),
+    "calc1-w02-limit-definitions-and-theorems": (3, 4),
+    "calc1-w03-continuity-and-transcendental-limits": (3, 4, 5, 17),
+    "calc1-w04-infinite-limits-and-asymptotes": (3, 4),
+    "calc1-w05-derivative-fundamentals": (6, 7, 17),
+    "calc1-w06-advanced-derivative-techniques": (7, 17),
+    "calc1-w07-applications-of-derivatives": (8, 9, 10),
+    "calc1-w09-indefinite-integrals": (11, 17),
+    "calc1-w10-integration-techniques-basic": (11, 17, 18),
+    "calc1-w11-integration-techniques-advanced": (11, 17, 18),
+    "calc1-w12-definite-integrals": (12, 13),
+    "calc1-w13-integral-average-value-and-improper-integrals": (12, 13, 18),
+    "calc1-w13-integral-applications-area-and-volume": (14, 15),
+    "calc1-w14-curve-length-and-surface-area": (16,),
+}
 PROVENANCE = "Syllabus weekly matrix with local file and folder metadata"
 NO_MATERIAL_PROVENANCE = (
     "Syllabus weekly matrix with no topic-specific local material mapping"
@@ -1485,6 +1502,7 @@ def location_label(
     return f"Calculus 1 / {joined}"
 
 
+@normalize_course
 def build() -> dict:
     """Return the complete course dataset with verified public Study content."""
     validate_syllabus()
@@ -1505,7 +1523,9 @@ def build() -> dict:
             {
                 "id": topic_id,
                 "week": week,
-                "sub_cpmk": SUB_CPMK,
+                "sub_cpmks": [
+                    f"Sub-CPMK {number}" for number in SUB_CPMKS_BY_TOPIC[topic_id]
+                ],
                 "title": title,
                 "prerequisites": prerequisites.get(topic_id, []),
                 "reference": {

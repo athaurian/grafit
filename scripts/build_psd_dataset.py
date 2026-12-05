@@ -22,6 +22,7 @@ from _study_items import (
     recommended as _recommended,
     write_course,
 )
+from _topic_labels import normalize_course
 
 ROOT = Path(__file__).resolve().parents[1]
 RESEARCH = ROOT / "research"
@@ -1477,6 +1478,7 @@ def validate_study_content() -> None:
             raise ValueError(f"Study coverage is missing the term: {term}")
 
 
+@normalize_course
 def build() -> dict:
     """Return the complete draft dataset."""
     rows = read_inventory()

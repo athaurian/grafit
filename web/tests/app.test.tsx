@@ -20,8 +20,9 @@ function topic(
   return {
     id,
     week,
-    sub_cpmk: `Sub-CPMK ${week}`,
+    sub_cpmks: [`Sub-CPMK ${week}`],
     title,
+    display_title: title,
     prerequisites,
     reference: {
       availability: "none",
@@ -78,6 +79,7 @@ const courseMeta: CourseMeta = {
   topic_count: topics.length,
   topic_ids: topics.map((topic) => topic.id),
   topic_labels: { one: "First topic", two: "Second topic" },
+  topic_source_titles: { one: "First topic", two: "Second topic" },
   audit_status: course.audit_status,
 };
 
@@ -89,6 +91,7 @@ const secondCourseMeta: CourseMeta = {
   topic_count: 2,
   topic_ids: ["three", "four"],
   topic_labels: { three: "Third topic", four: "Fourth topic" },
+  topic_source_titles: { three: "Third topic", four: "Fourth topic" },
   audit_status: "Audited",
 };
 
@@ -453,8 +456,8 @@ describe("App overview portfolio", () => {
       runtime.mockProperty(fileInput, "click", () => {});
       const loadButton = Array.from(
         runtime.container.querySelectorAll<HTMLElement>("md-outlined-button"),
-      ).find((button) => button.textContent?.includes("Load JSON"));
-      if (!loadButton) throw new Error("Missing Load JSON button");
+      ).find((button) => button.textContent?.includes("Import JSON"));
+      if (!loadButton) throw new Error("Missing Import JSON button");
       await click(runtime, loadButton);
       await click(runtime, runtime.query(".gf-dialog-confirm"));
 
@@ -484,7 +487,7 @@ describe("App overview portfolio", () => {
 
       expect(runtime.query(".gf-progress-number").textContent).toBe("75%");
       expect(runtime.query(".gf-msg").textContent).toBe(
-        "Progress loaded. 4 statuses changed across 2 courses.",
+        "Progress imported. 4 statuses changed across 2 courses.",
       );
       expect(
         runtime.window.localStorage.getItem("grafit:progress:test-course"),
@@ -492,6 +495,29 @@ describe("App overview portfolio", () => {
       expect(
         runtime.window.localStorage.getItem("grafit:progress:second-course"),
       ).toContain('"four":"Partial"');
+      expect(
+        runtime.window.localStorage.getItem("grafit:progress:test-course"),
+      ).toContain('"schema_version":"2.0"');
+      expect(
+        runtime.window.localStorage.getItem("grafit:progress:test-course"),
+      ).toContain('"courses":{"test-course":{"statuses"');
+    } finally {
+      await runtime.cleanup();
+    }
+  });
+});
+
+describe("App empty course state", () => {
+  test("shows the empty-course error instead of the generic load error", async () => {
+    const runtime = await renderApp(390, { courses: [], hash: "" });
+
+    try {
+      expect(runtime.query(".gf-status-description").textContent).toBe(
+        "No course files found.",
+      );
+      expect(runtime.query(".gf-status-description").textContent).not.toContain(
+        "Something went wrong",
+      );
     } finally {
       await runtime.cleanup();
     }

@@ -3,8 +3,11 @@
 from __future__ import annotations
 
 import json
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
+
+import jsonschema
 
 from grafit_engine.course.model import (
     BibliographyEntry,
@@ -20,6 +23,26 @@ from grafit_engine.course.model import (
 )
 
 DATA_DIR = Path(__file__).resolve().parents[3] / "data" / "courses"
+SCHEMA_PATH = DATA_DIR / "course.schema.json"
+
+
+@lru_cache(maxsize=1)
+def _schema_validator() -> jsonschema.Draft202012Validator:
+    schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
+    return jsonschema.Draft202012Validator(
+        schema, format_checker=jsonschema.FormatChecker()
+    )
+
+
+def _validate_schema(raw: dict[str, Any], source: Path) -> None:
+    errors = sorted(
+        _schema_validator().iter_errors(raw),
+        key=lambda error: tuple(str(part) for part in error.absolute_path),
+    )
+    if errors:
+        error = errors[0]
+        location = ".".join(str(part) for part in error.absolute_path)
+        raise CourseError(f"{source}: {location}: {error.message}")
 
 
 def _field(mapping: dict[str, Any], key: str, kind: type, where: str) -> Any:
@@ -272,8 +295,9 @@ def _parse_topic(raw: dict[str, Any], where: str) -> Topic:
     return Topic(
         id=_field(raw, "id", str, where),
         week=week,
-        sub_cpmk=_field(raw, "sub_cpmk", str, where),
+        sub_cpmks=_string_items(raw, "sub_cpmks", where),
         title=_field(raw, "title", str, where),
+        display_title=_field(raw, "display_title", str, where),
         prerequisites=prerequisites,
         reference=_parse_reference(_field(raw, "reference", dict, where), where),
         study=_parse_study(study_raw, where) if study_raw is not None else None,
@@ -312,7 +336,7 @@ def load_course(path: str | Path) -> Course:
     bibliography_ids = [entry.id for entry in bibliography]
     if len(bibliography_ids) != len(set(bibliography_ids)):
         raise CourseError("course: field bibliography contains duplicate ids")
-    return Course(
+    course = Course(
         id=_field(meta, "id", str, "course"),
         code=_field(meta, "code", str, "course"),
         name=_field(meta, "name", str, "course"),
@@ -334,6 +358,8 @@ def load_course(path: str | Path) -> Course:
         ),
         bibliography=bibliography,
     )
+    _validate_schema(raw, source)
+    return course
 
 
 def discover_courses(directory: Path = DATA_DIR) -> dict[str, Course]:

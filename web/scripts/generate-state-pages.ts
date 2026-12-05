@@ -1,9 +1,12 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { REACT_PREVIEWS, STATIC_PREVIEWS } from "../src/statePreviews/manifest.ts";
 
 const statesDir = fileURLToPath(new URL("../states", import.meta.url));
 mkdirSync(statesDir, { recursive: true });
+for (const entry of readdirSync(statesDir)) {
+  if (entry.endsWith(".html")) rmSync(`${statesDir}/${entry}`);
+}
 
 const themeScript = `<script>
       (function () {

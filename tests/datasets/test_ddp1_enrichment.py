@@ -35,6 +35,7 @@ EXPECTED_EDGES = (
     ("ddp1-w06-functions", "ddp1-w07-collections"),
     ("ddp1-w10-sets-dictionaries", "ddp1-w12-oop-classes"),
     ("ddp1-w12-oop-classes", "ddp1-w13-oop-design"),
+    ("ddp1-w12-oop-classes", "ddp1-w13-gui"),
     ("ddp1-w13-oop-design", "ddp1-w14-inheritance"),
     ("ddp1-w05-text-files", "ddp1-w15-advanced"),
     ("ddp1-w06-functions", "ddp1-w15-functional"),
@@ -68,7 +69,7 @@ def test_course_shape_and_slide_coverage_are_preserved():
         if key.startswith("slide:")
     ]
 
-    assert len(raw["nodes"]) == 15
+    assert len(raw["nodes"]) == 16
     assert len(raw["edges"]) == len(EXPECTED_EDGES)
     assert len(assigned_slides) == len(set(assigned_slides)) == 21
     assert len(raw["course"]["unassigned_materials"]) == 1
@@ -131,7 +132,7 @@ def test_ambiguous_and_unassigned_slides_remain_unbound():
     assert raw["course"]["unassigned_materials"] == [
         {
             "key": "slide:226794",
-            "title": "Additional Operator Overloading -AFW",
+            "title": "Additional Operator Overloading",
             "kind": "slide",
         }
     ]

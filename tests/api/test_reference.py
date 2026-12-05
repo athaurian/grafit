@@ -72,8 +72,9 @@ def test_reference_shape_matches_api_contract():
     assert set(body["topics"][0]) == {
         "id",
         "week",
-        "sub_cpmk",
+        "sub_cpmks",
         "title",
+        "display_title",
         "prerequisites",
         "reference",
         "study",

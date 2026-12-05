@@ -1,9 +1,10 @@
-import { polishedTopicLabel } from "./dagLabels";
+import { displayTitle } from "./topicLabels";
 
 export interface NetworkTopic {
   id: string;
   week: number;
   title: string;
+  display_title: string;
 }
 
 export interface NetworkEdge {
@@ -298,11 +299,7 @@ function prepareTopics(
   }
 
   return topics.map((topic, index) => {
-    const label = wrapLabel(
-      polishedTopicLabel(topic.id, topic.title),
-      rules,
-      measureText,
-    );
+    const label = wrapLabel(displayTitle(topic), rules, measureText);
     const incomingIds = [...(incoming.get(topic.id) ?? [])].sort(
       (first, second) => (orderById.get(first) ?? 0) - (orderById.get(second) ?? 0),
     );

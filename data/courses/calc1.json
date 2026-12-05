@@ -102,8 +102,13 @@
     {
       "id": "calc1-w01-real-number-system-and-functions",
       "week": 1,
-      "sub_cpmk": "Unmapped",
+      "sub_cpmks": [
+        "Sub-CPMK 1",
+        "Sub-CPMK 2",
+        "Sub-CPMK 17"
+      ],
       "title": "Real Number System and Functions",
+      "display_title": "Real number system and functions",
       "prerequisites": [],
       "reference": {
         "availability": "present",
@@ -197,8 +202,12 @@
     {
       "id": "calc1-w02-function-algebra-and-inverses",
       "week": 2,
-      "sub_cpmk": "Unmapped",
+      "sub_cpmks": [
+        "Sub-CPMK 2",
+        "Sub-CPMK 17"
+      ],
       "title": "Function Algebra and Inverse Functions",
+      "display_title": "Function algebra and inverse functions",
       "prerequisites": [
         "calc1-w01-real-number-system-and-functions"
       ],
@@ -283,8 +292,12 @@
     {
       "id": "calc1-w02-limit-definitions-and-theorems",
       "week": 2,
-      "sub_cpmk": "Unmapped",
+      "sub_cpmks": [
+        "Sub-CPMK 3",
+        "Sub-CPMK 4"
+      ],
       "title": "Limit Definitions and Theorems",
+      "display_title": "Limit definitions and theorems",
       "prerequisites": [
         "calc1-w01-real-number-system-and-functions"
       ],
@@ -390,8 +403,14 @@
     {
       "id": "calc1-w03-continuity-and-transcendental-limits",
       "week": 3,
-      "sub_cpmk": "Unmapped",
+      "sub_cpmks": [
+        "Sub-CPMK 3",
+        "Sub-CPMK 4",
+        "Sub-CPMK 5",
+        "Sub-CPMK 17"
+      ],
       "title": "Continuity and Limits of Transcendental Functions",
+      "display_title": "Continuity and limits of transcendental functions",
       "prerequisites": [
         "calc1-w02-function-algebra-and-inverses",
         "calc1-w02-limit-definitions-and-theorems"
@@ -488,8 +507,12 @@
     {
       "id": "calc1-w04-infinite-limits-and-asymptotes",
       "week": 4,
-      "sub_cpmk": "Unmapped",
+      "sub_cpmks": [
+        "Sub-CPMK 3",
+        "Sub-CPMK 4"
+      ],
       "title": "Infinite Limits and Asymptotes",
+      "display_title": "Infinite limits and asymptotes",
       "prerequisites": [
         "calc1-w03-continuity-and-transcendental-limits"
       ],
@@ -578,8 +601,13 @@
     {
       "id": "calc1-w05-derivative-fundamentals",
       "week": 5,
-      "sub_cpmk": "Unmapped",
+      "sub_cpmks": [
+        "Sub-CPMK 6",
+        "Sub-CPMK 7",
+        "Sub-CPMK 17"
+      ],
       "title": "Derivative Fundamentals and Differentiation Rules",
+      "display_title": "Derivative fundamentals and differentiation rules",
       "prerequisites": [
         "calc1-w02-limit-definitions-and-theorems",
         "calc1-w03-continuity-and-transcendental-limits"
@@ -686,8 +714,12 @@
     {
       "id": "calc1-w06-advanced-derivative-techniques",
       "week": 6,
-      "sub_cpmk": "Unmapped",
+      "sub_cpmks": [
+        "Sub-CPMK 7",
+        "Sub-CPMK 17"
+      ],
       "title": "Advanced Derivative Techniques",
+      "display_title": "Advanced derivative techniques",
       "prerequisites": [
         "calc1-w05-derivative-fundamentals"
       ],
@@ -861,8 +893,13 @@
     {
       "id": "calc1-w07-applications-of-derivatives",
       "week": 7,
-      "sub_cpmk": "Unmapped",
+      "sub_cpmks": [
+        "Sub-CPMK 8",
+        "Sub-CPMK 9",
+        "Sub-CPMK 10"
+      ],
       "title": "Applications of Derivatives",
+      "display_title": "Applications of derivatives",
       "prerequisites": [
         "calc1-w06-advanced-derivative-techniques"
       ],
@@ -1001,8 +1038,12 @@
     {
       "id": "calc1-w09-indefinite-integrals",
       "week": 9,
-      "sub_cpmk": "Unmapped",
+      "sub_cpmks": [
+        "Sub-CPMK 11",
+        "Sub-CPMK 17"
+      ],
       "title": "Indefinite Integrals",
+      "display_title": "Indefinite integrals",
       "prerequisites": [
         "calc1-w05-derivative-fundamentals"
       ],
@@ -1087,8 +1128,13 @@
     {
       "id": "calc1-w10-integration-techniques-basic",
       "week": 10,
-      "sub_cpmk": "Unmapped",
+      "sub_cpmks": [
+        "Sub-CPMK 11",
+        "Sub-CPMK 17",
+        "Sub-CPMK 18"
+      ],
       "title": "Integration Techniques: Substitution, Parts, and Trigonometric Integrals",
+      "display_title": "Integration techniques: substitution, integration by parts, and trigonometric integrals",
       "prerequisites": [
         "calc1-w09-indefinite-integrals"
       ],
@@ -1213,8 +1259,13 @@
     {
       "id": "calc1-w11-integration-techniques-advanced",
       "week": 11,
-      "sub_cpmk": "Unmapped",
+      "sub_cpmks": [
+        "Sub-CPMK 11",
+        "Sub-CPMK 17",
+        "Sub-CPMK 18"
+      ],
       "title": "Integration Techniques: Trigonometric Substitution and Partial Fractions",
+      "display_title": "Integration techniques: trigonometric substitution and partial fractions",
       "prerequisites": [
         "calc1-w10-integration-techniques-basic"
       ],
@@ -1310,8 +1361,12 @@
     {
       "id": "calc1-w12-definite-integrals",
       "week": 12,
-      "sub_cpmk": "Unmapped",
+      "sub_cpmks": [
+        "Sub-CPMK 12",
+        "Sub-CPMK 13"
+      ],
       "title": "Definite Integrals and the Fundamental Theorem of Calculus",
+      "display_title": "Definite integrals and the fundamental theorem of calculus",
       "prerequisites": [
         "calc1-w09-indefinite-integrals",
         "calc1-w10-integration-techniques-basic",
@@ -1434,8 +1489,13 @@
     {
       "id": "calc1-w13-integral-average-value-and-improper-integrals",
       "week": 13,
-      "sub_cpmk": "Unmapped",
+      "sub_cpmks": [
+        "Sub-CPMK 12",
+        "Sub-CPMK 13",
+        "Sub-CPMK 18"
+      ],
       "title": "Average Value and Improper Integrals",
+      "display_title": "Average value and improper integrals",
       "prerequisites": [
         "calc1-w12-definite-integrals"
       ],
@@ -1528,8 +1588,12 @@
     {
       "id": "calc1-w13-integral-applications-area-and-volume",
       "week": 13,
-      "sub_cpmk": "Unmapped",
+      "sub_cpmks": [
+        "Sub-CPMK 14",
+        "Sub-CPMK 15"
+      ],
       "title": "Integral Applications: Area and Volume",
+      "display_title": "Integral applications: area and volume",
       "prerequisites": [
         "calc1-w12-definite-integrals",
         "calc1-w07-applications-of-derivatives"
@@ -1665,8 +1729,11 @@
     {
       "id": "calc1-w14-curve-length-and-surface-area",
       "week": 14,
-      "sub_cpmk": "Unmapped",
+      "sub_cpmks": [
+        "Sub-CPMK 16"
+      ],
       "title": "Curve Length and Surface Area of Revolution",
+      "display_title": "Curve length and surface area of revolution",
       "prerequisites": [
         "calc1-w12-definite-integrals",
         "calc1-w13-integral-applications-area-and-volume"

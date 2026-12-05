@@ -38,8 +38,9 @@ function topic(
   return {
     id,
     week,
-    sub_cpmk: "Apply the topic in a guided exercise",
+    sub_cpmks: ["Sub-CPMK 1"],
     title,
+    display_title: title,
     prerequisites,
     reference: {
       availability: "none",
@@ -137,6 +138,12 @@ export const previewCourseMeta: CourseMeta = {
   topic_count: 4,
   topic_ids: ["topic-alpha", "topic-beta", "topic-gamma", "topic-delta"],
   topic_labels: {
+    "topic-alpha": "Alpha topic",
+    "topic-beta": "Beta topic",
+    "topic-gamma": "Gamma topic",
+    "topic-delta": "Delta topic",
+  },
+  topic_source_titles: {
     "topic-alpha": "Alpha topic",
     "topic-beta": "Beta topic",
     "topic-gamma": "Gamma topic",

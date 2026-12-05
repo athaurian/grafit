@@ -17,6 +17,7 @@ from _study_items import (
     recommended as _recommended,
     write_course,
 )
+from _topic_labels import normalize_course
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "data" / "courses" / "dm1.json"
@@ -1581,6 +1582,7 @@ def validate_learning_links() -> None:
         raise ValueError("every non-root topic must have an incoming learning link")
 
 
+@normalize_course
 def build() -> dict:
     """Return the complete draft dataset."""
     titles = material_titles()

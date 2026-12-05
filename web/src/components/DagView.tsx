@@ -36,6 +36,7 @@ import {
   type NetworkEdgeSegment,
   type NetworkNode,
 } from "../graph/dagLayout";
+import { displayTitle } from "../graph/topicLabels";
 import { prefersReducedMotion } from "../theme/motion";
 import { Icon } from "./Icon";
 
@@ -922,12 +923,8 @@ export function DagView({
       startPinch();
       return;
     }
-    if (fromNode) {
-      lastTapRef.current = null;
-      return;
-    }
-
-    svg.setPointerCapture(event.pointerId);
+    if (fromNode) lastTapRef.current = null;
+    if (!fromNode) svg.setPointerCapture(event.pointerId);
     const current = viewRef.current;
     panRef.current = {
       pointerId: event.pointerId,
@@ -951,6 +948,12 @@ export function DagView({
     ) {
       pointer.moved = true;
       lastTapRef.current = null;
+    }
+    if (pointer.moved && pointer.fromNode) {
+      const svg = svgRef.current;
+      if (svg && !svg.hasPointerCapture(event.pointerId)) {
+        svg.setPointerCapture(event.pointerId);
+      }
     }
 
     const pinch = pinchRef.current;
@@ -985,6 +988,7 @@ export function DagView({
 
     const pan = panRef.current;
     if (!pan || pan.pointerId !== event.pointerId) return;
+    if (pointer.fromNode && !pointer.moved) return;
     if (pointer.moved) {
       suppressClickUntilRef.current = performance.now() + 500;
       const samples = panSamplesRef.current;
@@ -1046,6 +1050,7 @@ export function DagView({
     }
 
     if (!wasPanning) return;
+    if (pointer.moved) suppressClickUntilRef.current = now + 500;
     panRef.current = null;
     if (pointersRef.current.size === 0) {
       setPanning(false);
@@ -1241,7 +1246,7 @@ export function DagView({
                         : DAG_NO_DEPENDENTS,
                     ];
               const description = [
-                topic.title,
+                displayTitle(topic),
                 weekStatus(topic.week, status),
                 ...relationshipDescriptions,
               ].join(". ");

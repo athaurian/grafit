@@ -30,8 +30,9 @@ function makeTopic(
   return {
     id,
     week,
-    sub_cpmk: `Sub-CPMK ${week}`,
+    sub_cpmks: [`Sub-CPMK ${week}`],
     title,
+    display_title: title,
     prerequisites,
     reference: {
       availability: "none",
@@ -206,21 +207,27 @@ describe("bibliographyCitation", () => {
 });
 
 describe("StudyView topic header", () => {
-  test("uses polished topic labels in the shared reading page heading", () => {
-    const polishedPrior = makeTopic(
-      "ddp1-w06-functions",
-      4,
-      "Functions, Parameters, and Type Hints",
-      [],
-      EMPTY_STUDY,
-    );
-    const polishedTopic = makeTopic(
-      "ddp1-w05-text-files",
-      5,
-      "Text Files and Exception Handling",
-      [polishedPrior.id],
-      EMPTY_STUDY,
-    );
+  test("uses display titles in the shared reading page heading", () => {
+    const polishedPrior = {
+      ...makeTopic(
+        "ddp1-w06-functions",
+        4,
+        "Functions, Parameters, and Type Hints",
+        [],
+        EMPTY_STUDY,
+      ),
+      display_title: "Functions, parameter passing, and type hints",
+    };
+    const polishedTopic = {
+      ...makeTopic(
+        "ddp1-w05-text-files",
+        5,
+        "Text Files and Exception Handling",
+        [polishedPrior.id],
+        EMPTY_STUDY,
+      ),
+      display_title: "Text files and exception handling",
+    };
     const markup = renderToStaticMarkup(
       <StudyView
         course={{ ...course, topics: [polishedPrior, polishedTopic] }}

@@ -3,7 +3,6 @@ import calc1 from "../../data/courses/calc1.json";
 import ddp1 from "../../data/courses/ddp1.json";
 import dm1 from "../../data/courses/dm1.json";
 import psd from "../../data/courses/psd.json";
-import { polishedTopicLabel } from "../src/graph/dagLabels";
 import {
   layoutNetwork,
   networkNodeLabelRect,
@@ -16,7 +15,12 @@ import {
 
 interface RawCourse {
   course: { name: string };
-  nodes: Array<{ id: string; week: number; title: string }>;
+  nodes: Array<{
+    id: string;
+    week: number;
+    title: string;
+    display_title: string;
+  }>;
   edges: Array<{ from: string; to: string }>;
 }
 
@@ -27,8 +31,8 @@ const courses: Record<string, RawCourse> = {
   psd,
 };
 
-function topic(id: string, week = 1, title = id): NetworkTopic {
-  return { id, week, title };
+function topic(id: string, week = 1, title = id, display_title = title): NetworkTopic {
+  return { id, week, title, display_title };
 }
 
 function toInput(course: RawCourse): {
@@ -40,6 +44,7 @@ function toInput(course: RawCourse): {
       id: node.id,
       week: node.week,
       title: node.title,
+      display_title: node.display_title,
     })),
     edges: course.edges.map((edge) => ({
       source: edge.from,
@@ -216,14 +221,15 @@ describe("label placement", () => {
     expect(nodeDisplayBounds(applications).left).toBe(label.left);
   });
 
-  test("polishes labels without changing the original title", () => {
+  test("uses display labels without changing the source title", () => {
     const id = "ddp1-w02-variables";
     const title = "Variables; Data types; Number systems";
-    const layout = layoutNetwork([topic(id, 2, title)], []);
+    const display = "Variables, data types, and number systems";
+    const layout = layoutNetwork([topic(id, 2, title, display)], []);
     const node = layout.nodes[0];
 
     expect(node.topic.title).toBe(title);
-    expect(node.labelText).toBe(polishedTopicLabel(id, title));
+    expect(node.labelText).toBe(display);
     expect(node.labelText).not.toBe(title);
   });
 
@@ -387,7 +393,7 @@ describe("edges", () => {
 describe("committed courses", () => {
   const expected = {
     calc1: { nodes: 15, edges: 20, layers: 6 },
-    ddp1: { nodes: 15, edges: 17, layers: 8 },
+    ddp1: { nodes: 16, edges: 18, layers: 8 },
     dm1: { nodes: 20, edges: 33, layers: 6 },
     psd: { nodes: 14, edges: 26, layers: 6 },
   } as const;

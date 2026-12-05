@@ -36,8 +36,12 @@ jobs:
       - name: Run checks
         run: make check
 
-      - name: Check generated files
-        run: git diff --exit-code -- web/src/icons.ts web/states
+      - name: Check production base build
+        working-directory: web
+        env:
+          VITE_API_BASE_URL: https://optiplex.tail1e8f95.ts.net
+          VITE_BASE_PATH: /grafit/
+        run: bun run build
 
   build:
     needs: check

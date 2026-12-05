@@ -5,13 +5,13 @@ description = "Curated study navigator for first-year Fasilkom UI courses"
 requires-python = ">=3.11"
 dependencies = [
   "fastapi>=0.110",
+  "jsonschema[format]>=4.0",
   "uvicorn>=0.29",
 ]
 
 [dependency-groups]
 dev = [
   "httpx2>=2.16",
-  "jsonschema>=4.0",
   "pytest>=8.0",
   "ruff>=0.17.6",
 ]

@@ -90,8 +90,12 @@
     {
       "id": "psd-w01-digital-systems-and-information",
       "week": 1,
-      "sub_cpmk": "Sub-CPMK 1 and 2",
+      "sub_cpmks": [
+        "Sub-CPMK 1",
+        "Sub-CPMK 2"
+      ],
       "title": "Digital Systems, Information, and Number Systems",
+      "display_title": "Digital systems, information, and number systems",
       "prerequisites": [],
       "reference": {
         "availability": "present",
@@ -201,8 +205,11 @@
     {
       "id": "psd-w02-floating-point-numbers",
       "week": 2,
-      "sub_cpmk": "Sub-CPMK 2",
+      "sub_cpmks": [
+        "Sub-CPMK 2"
+      ],
       "title": "Floating-Point Numbers",
+      "display_title": "Floating-point numbers",
       "prerequisites": [
         "psd-w01-digital-systems-and-information"
       ],
@@ -312,8 +319,16 @@
     {
       "id": "psd-w03-binary-logic-and-optimization",
       "week": 3,
-      "sub_cpmk": "Sub-CPMK 3, 6, 7, 8, 9, and 10",
+      "sub_cpmks": [
+        "Sub-CPMK 3",
+        "Sub-CPMK 6",
+        "Sub-CPMK 7",
+        "Sub-CPMK 8",
+        "Sub-CPMK 9",
+        "Sub-CPMK 10"
+      ],
       "title": "Binary Logic, Boolean Algebra, and Circuit Optimization",
+      "display_title": "Binary logic, Boolean algebra, and circuit optimization",
       "prerequisites": [
         "psd-w01-digital-systems-and-information",
         "psd-w02-floating-point-numbers"
@@ -416,8 +431,16 @@
     {
       "id": "psd-w04-karnaugh-maps-and-additional-gates",
       "week": 4,
-      "sub_cpmk": "Sub-CPMK 3, 6, 7, 8, 9, and 10",
+      "sub_cpmks": [
+        "Sub-CPMK 3",
+        "Sub-CPMK 6",
+        "Sub-CPMK 7",
+        "Sub-CPMK 8",
+        "Sub-CPMK 9",
+        "Sub-CPMK 10"
+      ],
       "title": "Karnaugh Maps and Additional Logic Gates",
+      "display_title": "Karnaugh maps and additional logic gates",
       "prerequisites": [
         "psd-w03-binary-logic-and-optimization"
       ],
@@ -513,8 +536,16 @@
     {
       "id": "psd-w05-combinational-design-and-decoders",
       "week": 5,
-      "sub_cpmk": "Sub-CPMK 3, 6, 7, 8, 9, and 10",
+      "sub_cpmks": [
+        "Sub-CPMK 3",
+        "Sub-CPMK 6",
+        "Sub-CPMK 7",
+        "Sub-CPMK 8",
+        "Sub-CPMK 9",
+        "Sub-CPMK 10"
+      ],
       "title": "Combinational Circuit Design and Decoders",
+      "display_title": "Combinational circuit design and decoders",
       "prerequisites": [
         "psd-w03-binary-logic-and-optimization",
         "psd-w04-karnaugh-maps-and-additional-gates"
@@ -626,8 +657,16 @@
     {
       "id": "psd-w06-encoding-selection-and-arithmetic",
       "week": 6,
-      "sub_cpmk": "Sub-CPMK 3, 6, 7, 8, 9, and 10",
+      "sub_cpmks": [
+        "Sub-CPMK 3",
+        "Sub-CPMK 6",
+        "Sub-CPMK 7",
+        "Sub-CPMK 8",
+        "Sub-CPMK 9",
+        "Sub-CPMK 10"
+      ],
       "title": "Encoding, Multiplexers, and Binary Arithmetic",
+      "display_title": "Encoding, multiplexers, and binary arithmetic",
       "prerequisites": [
         "psd-w01-digital-systems-and-information",
         "psd-w03-binary-logic-and-optimization",
@@ -753,8 +792,16 @@
     {
       "id": "psd-w07-arithmetic-functions-and-review",
       "week": 7,
-      "sub_cpmk": "Sub-CPMK 3, 6, 7, 8, 9, and 10",
+      "sub_cpmks": [
+        "Sub-CPMK 3",
+        "Sub-CPMK 6",
+        "Sub-CPMK 7",
+        "Sub-CPMK 8",
+        "Sub-CPMK 9",
+        "Sub-CPMK 10"
+      ],
       "title": "Binary Adders, Subtractors, and Arithmetic Functions",
+      "display_title": "Binary adders, subtractors, and arithmetic functions",
       "prerequisites": [
         "psd-w03-binary-logic-and-optimization",
         "psd-w05-combinational-design-and-decoders",
@@ -866,8 +913,18 @@
     {
       "id": "psd-w09-sequential-circuits-and-analysis",
       "week": 9,
-      "sub_cpmk": "Sub-CPMK 3, 4, 5, 6, 7, 8, 9, and 10",
+      "sub_cpmks": [
+        "Sub-CPMK 3",
+        "Sub-CPMK 4",
+        "Sub-CPMK 5",
+        "Sub-CPMK 6",
+        "Sub-CPMK 7",
+        "Sub-CPMK 8",
+        "Sub-CPMK 9",
+        "Sub-CPMK 10"
+      ],
       "title": "Sequential Circuits, Latches, Flip-Flops, and Analysis",
+      "display_title": "Sequential circuits, latches, flip-flops, and analysis",
       "prerequisites": [
         "psd-w04-karnaugh-maps-and-additional-gates",
         "psd-w07-arithmetic-functions-and-review"
@@ -962,8 +1019,16 @@
     {
       "id": "psd-w10-sequential-analysis-and-design",
       "week": 10,
-      "sub_cpmk": "Sub-CPMK 3, 6, 7, 8, 9, and 10",
+      "sub_cpmks": [
+        "Sub-CPMK 3",
+        "Sub-CPMK 6",
+        "Sub-CPMK 7",
+        "Sub-CPMK 8",
+        "Sub-CPMK 9",
+        "Sub-CPMK 10"
+      ],
       "title": "Sequential Circuit Analysis and Design",
+      "display_title": "Sequential circuit analysis and design",
       "prerequisites": [
         "psd-w09-sequential-circuits-and-analysis"
       ],
@@ -1039,8 +1104,16 @@
     {
       "id": "psd-w11-sequential-design-project",
       "week": 11,
-      "sub_cpmk": "Sub-CPMK 3, 6, 7, 8, 9, and 10",
+      "sub_cpmks": [
+        "Sub-CPMK 3",
+        "Sub-CPMK 6",
+        "Sub-CPMK 7",
+        "Sub-CPMK 8",
+        "Sub-CPMK 9",
+        "Sub-CPMK 10"
+      ],
       "title": "Sequential Circuit Design and Project",
+      "display_title": "Sequential circuit design project",
       "prerequisites": [
         "psd-w09-sequential-circuits-and-analysis",
         "psd-w10-sequential-analysis-and-design"
@@ -1124,8 +1197,16 @@
     {
       "id": "psd-w12-registers-and-register-transfers",
       "week": 12,
-      "sub_cpmk": "Sub-CPMK 3, 6, 7, 8, 9, and 10",
+      "sub_cpmks": [
+        "Sub-CPMK 3",
+        "Sub-CPMK 6",
+        "Sub-CPMK 7",
+        "Sub-CPMK 8",
+        "Sub-CPMK 9",
+        "Sub-CPMK 10"
+      ],
       "title": "Registers and Register Transfers",
+      "display_title": "Registers and register transfers",
       "prerequisites": [
         "psd-w09-sequential-circuits-and-analysis",
         "psd-w10-sequential-analysis-and-design",
@@ -1226,8 +1307,16 @@
     {
       "id": "psd-w13-microoperations-shift-registers-and-counters",
       "week": 13,
-      "sub_cpmk": "Sub-CPMK 3, 6, 7, 8, 9, and 10",
+      "sub_cpmks": [
+        "Sub-CPMK 3",
+        "Sub-CPMK 6",
+        "Sub-CPMK 7",
+        "Sub-CPMK 8",
+        "Sub-CPMK 9",
+        "Sub-CPMK 10"
+      ],
       "title": "Microoperations, Shift Registers, and Counters",
+      "display_title": "Microoperations, shift registers, and counters",
       "prerequisites": [
         "psd-w12-registers-and-register-transfers"
       ],
@@ -1331,8 +1420,16 @@
     {
       "id": "psd-w14-counters-register-cells-and-buses",
       "week": 14,
-      "sub_cpmk": "Sub-CPMK 3, 6, 7, 8, 9, and 10",
+      "sub_cpmks": [
+        "Sub-CPMK 3",
+        "Sub-CPMK 6",
+        "Sub-CPMK 7",
+        "Sub-CPMK 8",
+        "Sub-CPMK 9",
+        "Sub-CPMK 10"
+      ],
       "title": "Counters, Register Cells, and Bus-Based Transfers",
+      "display_title": "Counters, register cells, and bus-based transfers",
       "prerequisites": [
         "psd-w12-registers-and-register-transfers",
         "psd-w13-microoperations-shift-registers-and-counters"
@@ -1418,8 +1515,16 @@
     {
       "id": "psd-w15-memory-basics",
       "week": 15,
-      "sub_cpmk": "Sub-CPMK 3, 6, 7, 8, 9, and 10",
+      "sub_cpmks": [
+        "Sub-CPMK 3",
+        "Sub-CPMK 6",
+        "Sub-CPMK 7",
+        "Sub-CPMK 8",
+        "Sub-CPMK 9",
+        "Sub-CPMK 10"
+      ],
       "title": "Memory Basics",
+      "display_title": "Memory basics",
       "prerequisites": [
         "psd-w05-combinational-design-and-decoders",
         "psd-w12-registers-and-register-transfers",

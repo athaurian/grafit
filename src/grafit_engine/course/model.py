@@ -80,8 +80,9 @@ class TopicStudy:
 class Topic:
     id: str
     week: int
-    sub_cpmk: str
+    sub_cpmks: tuple[str, ...]
     title: str
+    display_title: str
     prerequisites: tuple[str, ...]
     reference: Reference
     study: TopicStudy | None = None

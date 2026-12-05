@@ -83,8 +83,9 @@ class TopicStudyOut(BaseModel):
 class TopicOut(BaseModel):
     id: str
     week: int
-    sub_cpmk: str
+    sub_cpmks: list[str]
     title: str
+    display_title: str
     prerequisites: list[str]
     reference: ReferenceOut
     study: TopicStudyOut
@@ -105,6 +106,7 @@ class CourseSummary(BaseModel):
     topic_count: int
     topic_ids: list[str]
     topic_labels: dict[str, str]
+    topic_source_titles: dict[str, str]
     audit_status: str
 
 

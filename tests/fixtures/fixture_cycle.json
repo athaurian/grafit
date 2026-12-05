@@ -8,16 +8,16 @@
     "reviewed_on": "2026-11-24",
     "source_scope_label": "Synthetic negative fixture",
     "audit_status": "Not Audited",
-    "publication_status": "fixture",
-    "data_tier": "test"
+    "publication_status": "draft",
+    "data_tier": "development_unverified"
   },
   "nodes": [
     {
       "id": "a",
       "week": 1,
-      "sub_cpmk": "Sub-CPMK 1",
+      "sub_cpmks": ["Sub-CPMK 1"],
       "title": "A",
-      "status": "Missing",
+      "display_title": "A",
       "prerequisites": ["b"],
       "reference": {
         "availability": "none",
@@ -34,9 +34,9 @@
     {
       "id": "b",
       "week": 2,
-      "sub_cpmk": "Sub-CPMK 2",
+      "sub_cpmks": ["Sub-CPMK 2"],
       "title": "B",
-      "status": "Missing",
+      "display_title": "B",
       "prerequisites": ["a"],
       "reference": {
         "availability": "none",
@@ -52,7 +52,17 @@
     }
   ],
   "edges": [
-    { "from": "a", "to": "b", "basis": "fixture", "audit_status": "Not Audited" },
-    { "from": "b", "to": "a", "basis": "fixture", "audit_status": "Not Audited" }
+    {
+      "from": "a",
+      "to": "b",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    },
+    {
+      "from": "b",
+      "to": "a",
+      "basis": "team_proposal_illustrative",
+      "audit_status": "Not Audited"
+    }
   ]
 }

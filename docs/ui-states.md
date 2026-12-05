@@ -93,48 +93,47 @@ Compact banner pages use a preview-only style override to stay visible at deskto
 
 These states are silent, accessible-only, or not rendered as HTML, so they have no preview page.
 
-| State                     | Behavior                                                                                              | Location                                        |
-| :------------------------ | :---------------------------------------------------------------------------------------------------- | :---------------------------------------------- |
-| Missing status fallback   | A topic without a status entry renders as `Missing` with the missing status icon                      | Matrix, Graph, Study, Details, and quick search |
-| Curated label fallback    | A topic without a curated label uses its original title, then the supplied label map, then the raw id | `web/src/graph/dagLabels.ts`                    |
-| Source pill fallback      | An unknown Study source kind uses the default description icon and material tone                      | `StudyView.tsx`                                 |
-| No public link fallback   | A Study row without a URL renders as a non-link div. The `No public link` text is screen-reader only  | `StudyView.tsx`                                 |
-| Topic selection fallback  | An empty or missing selected topic resolves to the first course topic without a notice                | `App.tsx`                                       |
-| API message fallback      | A non-OK response without a string detail renders `Request failed (N)`                                | `web/src/lib/api.ts`                            |
-| Progress read fallback    | Corrupt or unreadable stored progress becomes all Missing without a notice                            | `App.tsx`                                       |
-| Theme storage fallback    | Unreadable or unwritable theme storage falls back to the system theme or session-only theme           | `web/src/theme/theme.ts`                        |
-| Dialog fallback           | Missing native `showModal` or `close` falls back to the `open` attribute                              | `ModalDrawer.tsx`                               |
-| Focus fallback            | A drawer restores focus to its opener, then the configured fallback selector, then `.gf-main`         | `ModalDrawer.tsx`                               |
-| Graph relationship labels | Empty graph relationships use accessible-only copy such as `No learning progression links`            | `DagView.tsx`                                   |
-| Clearing SummaryAlerts    | No errors and no warnings renders no notices block                                                    | `SummaryAlerts.tsx`                             |
+| State                     | Behavior                                                                                             | Location                                        |
+| :------------------------ | :--------------------------------------------------------------------------------------------------- | :---------------------------------------------- |
+| Missing status fallback   | A topic without a status entry renders as `Missing` with the missing status icon                     | Matrix, Graph, Study, Details, and quick search |
+| Display label fallback    | The frontend uses the source title when a topic has no usable display title                          | `web/src/graph/topicLabels.ts`                  |
+| Source pill fallback      | An unknown Study source kind uses the default description icon and material tone                     | `StudyView.tsx`                                 |
+| No public link fallback   | A Study row without a URL renders as a non-link div. The `No public link` text is screen-reader only | `StudyView.tsx`                                 |
+| Topic selection fallback  | An empty or missing selected topic resolves to the first course topic without a notice               | `App.tsx`                                       |
+| API message fallback      | A non-OK response without a string detail renders `Request failed (N)`                               | `web/src/lib/api.ts`                            |
+| Progress read fallback    | Corrupt or unreadable stored progress becomes all Missing without a notice                           | `App.tsx`                                       |
+| Theme storage fallback    | Unreadable or unwritable theme storage falls back to the system theme or session-only theme          | `web/src/theme/theme.ts`                        |
+| Dialog fallback           | Missing native `showModal` or `close` falls back to the `open` attribute                             | `ModalDrawer.tsx`                               |
+| Focus fallback            | A drawer restores focus to its opener, then the configured fallback selector, then `.gf-main`        | `ModalDrawer.tsx`                               |
+| Graph relationship labels | Empty graph relationships use accessible-only copy such as `No learning progression links`           | `DagView.tsx`                                   |
+| Clearing SummaryAlerts    | No errors and no warnings renders no notices block                                                   | `SummaryAlerts.tsx`                             |
 
 ## Server and API responses without HTML surfaces
 
 These responses are JSON or plain text. A client request surfaces them through one of the preview states above.
 
-| Response                     | Status        | Copy                                    | Client surface                                 |
-| :--------------------------- | :------------ | :-------------------------------------- | :--------------------------------------------- |
-| Unknown API route            | 404 JSON      | `Unknown API route`                     | Not currently called                           |
-| Unknown course               | 404 JSON      | `Unknown course: <id>`                  | `content-error` or `content-error-stale`       |
-| View validation              | 422 JSON      | Pydantic detail array                   | `Request failed (422)`                         |
-| Export and import validation | 422 JSON      | String detail from the engine or schema | `overview-data-error`                          |
-| Method not allowed           | 405 JSON      | `Method Not Allowed`                    | Not currently called                           |
-| Unhandled server error       | 500 text      | `Internal Server Error`                 | Raw text or network error, depending on origin |
-| CORS rejection               | Network error | No readable body                        | Boot, content, or Overview error               |
+| Response                     | Status        | Copy                                     | Client surface                                 |
+| :--------------------------- | :------------ | :--------------------------------------- | :--------------------------------------------- |
+| Unknown API route            | 404 JSON      | `Unknown API route`                      | Not currently called                           |
+| Unknown course               | 404 JSON      | `Unknown course: <id>`                   | `content-error` or `content-error-stale`       |
+| View validation              | 422 JSON      | Pydantic detail array                    | `Request failed (422)`                         |
+| Export and import validation | 422 JSON      | String detail or a Pydantic detail array | `overview-data-error`                          |
+| Method not allowed           | 405 JSON      | `Method Not Allowed`                     | Not currently called                           |
+| Unhandled server error       | 500 text      | `Internal Server Error`                  | Raw text or network error, depending on origin |
+| CORS rejection               | Network error | No readable body                         | Boot, content, or Overview error               |
 
 ## Known gaps and unreachable states
 
-| Finding                                                                      | Consequence                                                                                  | Location                          |
-| :--------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------- | :-------------------------------- |
-| `APP_NO_COURSES` is stored but not rendered                                  | An empty course list shows the generic connection error instead of `No course files found.`  | `App.tsx` and `AppStatusPage.tsx` |
-| Zero-topic courses cannot start a view request                               | The shell can remain on the loading skeleton indefinitely                                    | `App.tsx`                         |
-| Matrix and graph have no zero-topic empty state                              | A zero-topic course shows an empty table or canvas with no message                           | `Matrix.tsx` and `DagView.tsx`    |
-| No React error boundary exists                                               | An uncaught render error has no in-app fallback page                                         | React root                        |
-| No request timeout or cancel action exists                                   | Boot, course, view, graph measurement, import, and export requests can remain pending        | `App.tsx` and `OverviewView.tsx`  |
-| Overview import and export have no busy indicator                            | Action buttons remain enabled while requests run                                             | `OverviewView.tsx`                |
-| Graph measurement error does not reach the shell                             | The status bar and mobile banner do not show the graph error                                 | `DagView.tsx`                     |
-| Storage error has no retry and is masked by content error on compact layouts | The banner shows the content error first                                                     | `App.tsx`                         |
-| Warnings are only visible in Matrix                                          | Status changes made in Graph, Study, or Details can create warnings that are not shown there | `Matrix.tsx`                      |
-| Overview empty state is unreachable in the app                               | Overview requires a selected course before it renders                                        | `App.tsx` and `OverviewView.tsx`  |
-| The singular warning summary branch is unreachable                           | The summary is used only when warning count is greater than one                              | `SummaryAlerts.tsx`               |
-| About attribution images have no error fallback                              | A failed remote image shows the browser broken-image state                                   | `AboutPage.tsx`                   |
+| Finding                                                                      | Consequence                                                                                  | Location                         |
+| :--------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------- | :------------------------------- |
+| Zero-topic courses cannot start a view request                               | The shell can remain on the loading skeleton indefinitely                                    | `App.tsx`                        |
+| Matrix and graph have no zero-topic empty state                              | A zero-topic course shows an empty table or canvas with no message                           | `Matrix.tsx` and `DagView.tsx`   |
+| No React error boundary exists                                               | An uncaught render error has no in-app fallback page                                         | React root                       |
+| No request timeout or cancel action exists                                   | Boot, course, view, graph measurement, import, and export requests can remain pending        | `App.tsx` and `OverviewView.tsx` |
+| Overview import and export have no busy indicator                            | Action buttons remain enabled while requests run                                             | `OverviewView.tsx`               |
+| Graph measurement error does not reach the shell                             | The status bar and mobile banner do not show the graph error                                 | `DagView.tsx`                    |
+| Storage error has no retry and is masked by content error on compact layouts | The banner shows the content error first                                                     | `App.tsx`                        |
+| Warnings are only visible in Matrix                                          | Status changes made in Graph, Study, or Details can create warnings that are not shown there | `Matrix.tsx`                     |
+| Overview empty state is unreachable in the app                               | Overview requires a selected course before it renders                                        | `App.tsx` and `OverviewView.tsx` |
+| The singular warning summary branch is unreachable                           | The summary is used only when warning count is greater than one                              | `SummaryAlerts.tsx`              |
+| About attribution images have no error fallback                              | A failed remote image shows the browser broken-image state                                   | `AboutPage.tsx`                  |

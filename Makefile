@@ -1,10 +1,10 @@
-.PHONY: install check test python-test web-test lint lint-python lint-web format-check format build states
+.PHONY: install check test python-test web-test lint lint-python lint-web format-check format build states generated-snapshot generated-check
 
 install:
 	uv sync
 	cd web && bun install
 
-check: lint test build states
+check: lint test generated-snapshot build states generated-check
 
 test: python-test web-test
 
@@ -37,3 +37,22 @@ build:
 
 states:
 	cd web && bun run states:build
+
+GENERATED_SNAPSHOT := $(shell git rev-parse --git-dir)/grafit-generated-checksums
+
+generated-snapshot:
+	@{ \
+		sha256sum web/src/icons.ts; \
+		find web/states -type f -print0 | sort -z | xargs -0 -r sha256sum; \
+	} > "$(GENERATED_SNAPSHOT)"
+
+generated-check:
+	@{ \
+		sha256sum web/src/icons.ts; \
+		find web/states -type f -print0 | sort -z | xargs -0 -r sha256sum; \
+	} > "$(GENERATED_SNAPSHOT).after"
+	@if ! diff -u "$(GENERATED_SNAPSHOT)" "$(GENERATED_SNAPSHOT).after"; then \
+		echo "Generation changed the output. Review the files, then rerun make check."; \
+		exit 1; \
+	fi
+	@rm -f "$(GENERATED_SNAPSHOT)" "$(GENERATED_SNAPSHOT).after"

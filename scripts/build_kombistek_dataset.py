@@ -3,10 +3,17 @@
 from __future__ import annotations
 
 import json
+import sys
 from collections import defaultdict
 from pathlib import Path
 
 import jsonschema
+
+SCRIPTS_DIR = str(Path(__file__).resolve().parent)
+if SCRIPTS_DIR not in sys.path:
+    sys.path.insert(0, SCRIPTS_DIR)
+
+from _topic_labels import normalize_course
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = ROOT / "data" / "courses" / "course.schema.json"
@@ -303,24 +310,18 @@ TOPICS = (
     {
         "id": "kombistek-w14-proposal-presentation",
         "week": 14,
-        "sub_cpmk": "Sub-CPMK 5",
+        "sub_cpmk": "Sub-CPMK 6",
         "title": "Business proposal presentation",
         "material": "Business proposal presentation",
-        "provenance": (
-            "BRP and schedule; BRP table says Sub-CPMK 6, "
-            "Sub-CPMK 5 retained for the final presentation."
-        ),
+        "provenance": "BRP and schedule, weeks 14-15, final presentation.",
     },
     {
         "id": "kombistek-w15-presentation-review",
         "week": 15,
-        "sub_cpmk": "Sub-CPMK 5",
+        "sub_cpmk": "Sub-CPMK 6",
         "title": "Presentation feedback and reflection",
         "material": "Presentation feedback and reflection",
-        "provenance": (
-            "BRP and schedule; BRP table says Sub-CPMK 6, "
-            "Sub-CPMK 5 retained for the final presentation."
-        ),
+        "provenance": "BRP and schedule, weeks 14-15, final presentation.",
     },
 )
 
@@ -1023,6 +1024,7 @@ STUDY = {
 }
 
 
+@normalize_course
 def build() -> dict:
     prerequisites: dict[str, list[str]] = defaultdict(list)
     for source, target in EDGES:

@@ -56,7 +56,7 @@ def ancestors(course: Course, topic_id: str) -> dict[str, int]:
 
 def labels(course: Course) -> dict[str, str]:
     """Return a display label for every topic."""
-    return {topic.id: f"Week {topic.week}, {topic.title}" for topic in course.topics}
+    return {topic.id: topic.display_title for topic in course.topics}
 
 
 def recommend(course: Course, statuses: dict[str, str]) -> Recommendation:

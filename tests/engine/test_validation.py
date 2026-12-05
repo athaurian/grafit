@@ -8,6 +8,7 @@ import jsonschema
 import pytest
 
 from grafit_engine import CourseError, Edge, load_course, validate
+from helpers import course, edge, topic
 from paths import ROOT, TESTS
 
 DATASET = ROOT / "data" / "courses" / "ddp1.json"
@@ -24,6 +25,33 @@ def test_schema_rejects_a_course_without_edges():
     raw["edges"] = []
     with pytest.raises(jsonschema.ValidationError):
         jsonschema.validate(raw, json.loads(SCHEMA.read_text(encoding="utf-8")))
+
+
+@pytest.mark.parametrize(
+    ("path", "value", "message"),
+    [
+        (("course", "audit_status"), "Unknown", "audit_status"),
+        (("course", "reviewed_on"), "not-a-date", "reviewed_on"),
+        (("edges", 0, "basis"), "unknown", "basis"),
+        (
+            ("course", "bibliography", 0, "url"),
+            "https://exa mple.com/bad url",
+            "url",
+        ),
+    ],
+)
+def test_schema_enums_and_dates_are_enforced_at_load(
+    tmp_path: Path, path: tuple[str | int, ...], value: str, message: str
+):
+    raw = json.loads(DATASET.read_text(encoding="utf-8"))
+    target = raw
+    for key in path[:-1]:
+        target = target[key]
+    target[path[-1]] = value
+    source = tmp_path / "invalid-schema-value.json"
+    source.write_text(json.dumps(raw), encoding="utf-8")
+    with pytest.raises(CourseError, match=message):
+        load_course(source)
 
 
 def test_missing_schema_version_is_rejected(tmp_path: Path):
@@ -206,3 +234,41 @@ def test_unlisted_incoming_edge_is_rejected():
         "prerequisites do not match incoming edges" in error
         for error in validate(altered, {})
     )
+
+
+def test_duplicate_edge_is_rejected():
+    original = load_course(DATASET)
+    altered = replace(original, edges=(*original.edges, original.edges[0]))
+    assert any("duplicate edge" in error for error in validate(altered, {}))
+
+
+def test_backward_edge_is_rejected():
+    original = load_course(DATASET)
+    edge = original.edges[0]
+    backward = replace(edge, source=edge.target, target=edge.source)
+    altered = replace(original, edges=(backward, *original.edges[1:]))
+    assert any("later week" in error for error in validate(altered, {}))
+
+
+def test_disconnected_topic_is_rejected():
+    original = load_course(DATASET)
+    isolated = original.topics[-1]
+    edges = tuple(
+        edge for edge in original.edges if isolated.id not in {edge.source, edge.target}
+    )
+    altered = replace(original, edges=edges)
+    assert any("root topic" in error for error in validate(altered, {}))
+
+
+def test_non_root_topic_without_an_incoming_edge_is_rejected():
+    sample = course(
+        [
+            topic("root", 1),
+            topic("bridge", 2),
+            topic("leaf", 3, ("bridge", "root")),
+        ],
+        [edge("bridge", "leaf"), edge("root", "leaf")],
+    )
+    errors = validate(sample, {})
+    assert "bridge has no incoming edge" in errors
+    assert "not every topic is connected to the root topic" not in errors

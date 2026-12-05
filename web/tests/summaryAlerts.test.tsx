@@ -116,10 +116,10 @@ describe("SummaryAlerts prerequisite warnings", () => {
     expect(markup).not.toContain("gf-warning-bullet");
   });
 
-  test("uses polished topic labels in warning copy and inspect names", () => {
+  test("uses display labels without week prefixes in warning copy", () => {
     const view = viewWithWarnings(1);
-    view.labels["ddp1-w06-functions"] = "Week 6, Functions, Parameters, and Type Hints";
-    view.labels["ddp1-w05-text-files"] = "Week 5, Text Files and Exception Handling";
+    view.labels["ddp1-w06-functions"] = "Functions, parameter passing, and type hints";
+    view.labels["ddp1-w05-text-files"] = "Text files and exceptions";
     view.recommendation.warnings = [
       {
         topic_id: "ddp1-w06-functions",
@@ -131,11 +131,11 @@ describe("SummaryAlerts prerequisite warnings", () => {
     );
 
     expect(markup).toContain(
-      "Functions, parameter passing, and type hints is marked Covered, but Text files and exception handling is not Covered.",
+      "Functions, parameter passing, and type hints is marked Covered, but Text files and exceptions is not Covered.",
     );
-    expect(markup).toContain('aria-label="Inspect Text files and exception handling"');
-    expect(markup).not.toContain("Functions, Parameters, and Type Hints");
-    expect(markup).not.toContain("Text Files and Exception Handling");
+    expect(markup).toContain('aria-label="Inspect Text files and exceptions"');
+    expect(markup).not.toContain("Week 6,");
+    expect(markup).not.toContain("Week 5,");
   });
 });
 

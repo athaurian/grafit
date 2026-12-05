@@ -30,8 +30,9 @@ function topic(
   return {
     id,
     week,
-    sub_cpmk: "Test learning outcome",
+    sub_cpmks: ["Sub-CPMK 1"],
     title,
+    display_title: title,
     prerequisites,
     reference: {
       availability: "none",
@@ -697,12 +698,16 @@ describe("DagView SSR", () => {
     expect(attribute(dotTag, "r")).toBe("0.8");
   });
 
-  test("uses the polished topic label for the root node", () => {
+  test("uses the display title for the root node and description", () => {
     const originalTitle = "Original introduction wording";
+    const display = "Introduction to programming and computer systems";
     const markup = renderDag(
       course(
         [
-          topic("ddp1-w01-introduction", 1, originalTitle),
+          {
+            ...topic("ddp1-w01-introduction", 1, originalTitle),
+            display_title: display,
+          },
           topic("leaf", 2, "Leaf", ["ddp1-w01-introduction"]),
         ],
         [edge("ddp1-w01-introduction", "leaf")],
@@ -711,10 +716,11 @@ describe("DagView SSR", () => {
     const root = renderedNodeTag(markup, "ddp1-w01-introduction");
     const label = labelDetails(markup, "ddp1-w01-introduction");
 
-    expect(label.visibleText).toBe("Introduction to programming");
-    expect(attribute(root, "aria-label")).toBe("Introduction to programming");
+    expect(label.visibleText).toBe(display);
+    expect(attribute(root, "aria-label")).toBe(display);
     expect(attribute(root, "data-role")).toBe("root");
-    expect(renderedNodeMarkup(markup, "ddp1-w01-introduction")).toContain(
+    expect(renderedNodeMarkup(markup, "ddp1-w01-introduction")).toContain(display);
+    expect(renderedNodeMarkup(markup, "ddp1-w01-introduction")).not.toContain(
       originalTitle,
     );
   });
@@ -2457,6 +2463,147 @@ describe("DagView runtime", () => {
       });
 
       expect(selected).toEqual(["missing"]);
+    } finally {
+      await runtime.cleanup();
+    }
+
+    expect(viewportResize.disconnected).toBe(true);
+  });
+
+  test("pans from node hit areas and labels without selecting the node", async () => {
+    const value = chainCourse();
+    const layout = layoutNetwork(value.topics, value.edges);
+    const runtime = await createRuntimeDom();
+    const viewportResize = mockViewportResize(runtime);
+    const selected: string[] = [];
+    const realNow = performance.now.bind(performance);
+    let timeOffset = 0;
+
+    runtime.mockProperty(globalThis.performance, "now", () => realNow() + timeOffset);
+    runtime.mockProperty(runtime.window, "matchMedia", (query: string) => ({
+      matches: true,
+      media: query,
+      onchange: null,
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      addListener: () => {},
+      removeListener: () => {},
+      dispatchEvent: () => false,
+    }));
+
+    try {
+      await runtime.render(
+        <DagView
+          course={value}
+          view={viewFor(value, {})}
+          statuses={{}}
+          selectedTopic="root"
+          chainOnly={false}
+          onSelectTopic={(id) => selected.push(id)}
+        />,
+      );
+      await viewportResize.resize(360, 300);
+      const svg = runtime.query<SVGSVGElement>(".gf-dag");
+      const node = runtime.query<SVGGElement>('[data-topic-id="missing"]');
+      const selectors = [
+        '[data-topic-id="missing"] .gf-dag-node-hit',
+        '[data-topic-id="missing"] .gf-dag-node-label',
+      ];
+
+      for (const [index, selector] of selectors.entries()) {
+        const target = runtime.query<SVGElement>(selector);
+        const before = runtimeGraphFrame(runtime.container);
+        const jitterPointerId = 12 + index * 2;
+
+        await act(async () => {
+          target.dispatchEvent(
+            new runtime.window.PointerEvent("pointerdown", {
+              bubbles: true,
+              button: 0,
+              pointerId: jitterPointerId,
+              clientX: 180,
+              clientY: 150,
+            }),
+          );
+          svg.dispatchEvent(
+            new runtime.window.PointerEvent("pointermove", {
+              bubbles: true,
+              pointerId: jitterPointerId,
+              clientX: 177,
+              clientY: 150,
+            }),
+          );
+        });
+        const jittered = runtimeGraphFrame(runtime.container);
+        expect(svg.hasPointerCapture(jitterPointerId)).toBe(false);
+        expect(jittered.offset.x).toBeCloseTo(before.offset.x);
+        expect(jittered.offset.y).toBeCloseTo(before.offset.y);
+
+        await act(async () => {
+          svg.dispatchEvent(
+            new runtime.window.PointerEvent("pointerup", {
+              bubbles: true,
+              button: 0,
+              pointerId: jitterPointerId,
+              clientX: 177,
+              clientY: 150,
+            }),
+          );
+          node.dispatchEvent(new runtime.window.MouseEvent("click", { bubbles: true }));
+        });
+        expect(selected).toEqual(["missing"]);
+        selected.length = 0;
+
+        const dragPointerId = jitterPointerId + 1;
+        await act(async () => {
+          target.dispatchEvent(
+            new runtime.window.PointerEvent("pointerdown", {
+              bubbles: true,
+              button: 0,
+              pointerId: dragPointerId,
+              clientX: 180,
+              clientY: 150,
+            }),
+          );
+          svg.dispatchEvent(
+            new runtime.window.PointerEvent("pointermove", {
+              bubbles: true,
+              pointerId: dragPointerId,
+              clientX: 140,
+              clientY: 150,
+            }),
+          );
+        });
+        expect(svg.hasPointerCapture(dragPointerId)).toBe(true);
+        const expected = clampGraphOffset({
+          x: before.offset.x - 40,
+          y: before.offset.y,
+          width: layout.width,
+          height: layout.height,
+          scale: before.scale,
+          viewportWidth: 360,
+          viewportHeight: 300,
+        });
+        const panned = runtimeGraphFrame(runtime.container);
+        expect(panned.offset.x).toBeCloseTo(expected.x);
+        expect(panned.offset.x).not.toBeCloseTo(before.offset.x);
+
+        await act(async () => {
+          timeOffset = 1_000;
+          svg.dispatchEvent(
+            new runtime.window.PointerEvent("pointerup", {
+              bubbles: true,
+              button: 0,
+              pointerId: dragPointerId,
+              clientX: 140,
+              clientY: 150,
+            }),
+          );
+          node.dispatchEvent(new runtime.window.MouseEvent("click", { bubbles: true }));
+        });
+        expect(svg.hasPointerCapture(dragPointerId)).toBe(false);
+        expect(selected).toEqual([]);
+      }
     } finally {
       await runtime.cleanup();
     }

@@ -151,8 +151,9 @@ def _course_detail(course: Any) -> dict[str, Any]:
             {
                 "id": topic.id,
                 "week": topic.week,
-                "sub_cpmk": topic.sub_cpmk,
+                "sub_cpmks": list(topic.sub_cpmks),
                 "title": topic.title,
+                "display_title": topic.display_title,
                 "prerequisites": list(topic.prerequisites),
                 "reference": _reference_out(topic.reference),
                 "study": _study_out(topic, bibliography_by_id),

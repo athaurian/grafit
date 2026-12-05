@@ -26,13 +26,21 @@ def test_dataset_shape():
     course = load_course(DATASET)
     assert course.id == "ddp1"
     assert course.code == "CSGE601020"
-    assert len(course.topics) == 15
-    assert len(course.edges) == 17
+    assert len(course.topics) == 16
+    assert len(course.edges) == 18
 
 
 def test_discovery_ignores_the_schema_file():
     courses = discover_courses(ROOT / "data" / "courses")
     assert set(courses) == {"calc1", "ddp1", "dm1", "psd", "kombistek", "manbis"}
+
+
+def test_every_topic_has_a_unique_display_title():
+    for course in discover_courses(ROOT / "data" / "courses").values():
+        labels = [topic.display_title.strip() for topic in course.topics]
+        assert all(labels), course.id
+        assert len(labels) == len(set(labels)), course.id
+        assert all(topic.title.strip() for topic in course.topics), course.id
 
 
 def test_scope_labels_do_not_restate_the_reviewed_date():
@@ -172,7 +180,7 @@ def test_material_keys_are_unique_and_unassigned_material_is_explicit():
     ] == [
         (
             "slide:226794",
-            "Additional Operator Overloading -AFW",
+            "Additional Operator Overloading",
             "slide",
         )
     ]
@@ -199,26 +207,33 @@ def test_week15_functional_topic_is_present():
     course = load_course(DATASET)
     topic = next(item for item in course.topics if item.id == "ddp1-w15-functional")
     assert topic.week == 15
-    assert topic.sub_cpmk == "Sub-CPMK 13"
+    assert topic.sub_cpmks == ("Sub-CPMK 13",)
     assert topic.title == "Lambda; iterator; generator; decorator"
     assert topic.reference.availability == "none"
 
 
 def test_oop_materials_are_assigned_to_the_later_topics():
     course = load_course(DATASET)
-    references = {topic.week: topic.reference for topic in course.topics}
-    assert "OOP (Inheritance & Polymorphism)" not in references[12].slide_file_titles
-    assert "OOP (Inheritance & Polymorphism)" in references[14].slide_file_titles
-    assert "Additional OOP" not in references[12].slide_file_titles
-    assert "Additional OOP" in references[13].slide_file_titles
+    references = {topic.id: topic.reference for topic in course.topics}
+    inheritance = references["ddp1-w14-inheritance"]
+    classes = references["ddp1-w12-oop-classes"]
+    design = references["ddp1-w13-oop-design"]
+    gui = references["ddp1-w13-gui"]
+    assert "OOP (Inheritance & Polymorphism)" not in classes.slide_file_titles
+    assert "OOP (Inheritance & Polymorphism)" in inheritance.slide_file_titles
+    assert "Additional OOP" not in classes.slide_file_titles
+    assert design.slide_file_titles == ("Additional OOP",)
+    assert gui.slide_file_titles == ("GUI", "Additional GUI")
+    assert gui.lab_topic is None
 
 
 def test_lab_references_are_normalized():
     course = load_course(DATASET)
-    labs = {topic.week: topic.reference.lab_topic for topic in course.topics}
-    assert labs[12] == "Lab 08"
-    assert labs[13] == "Lab 09"
-    assert labs[14] is None
+    labs = {topic.id: topic.reference.lab_topic for topic in course.topics}
+    assert labs["ddp1-w12-oop-classes"] == "Lab 08"
+    assert labs["ddp1-w13-oop-design"] == "Lab 09"
+    assert labs["ddp1-w13-gui"] is None
+    assert labs["ddp1-w14-inheritance"] is None
     assert all(
         value is None or re.fullmatch(r"Lab \d{2}", value) for value in labs.values()
     )
@@ -261,7 +276,7 @@ def test_kombistek_schema_shape_and_weekly_order():
         14,
         15,
     ]
-    assert {node["sub_cpmk"] for node in raw["nodes"]} == {
+    assert {item for node in raw["nodes"] for item in node["sub_cpmks"]} == {
         "Sub-CPMK 1",
         "Sub-CPMK 2",
         "Sub-CPMK 3",
@@ -269,6 +284,11 @@ def test_kombistek_schema_shape_and_weekly_order():
         "Sub-CPMK 5",
         "Sub-CPMK 6",
     }
+    assert all(
+        node["sub_cpmks"] == ["Sub-CPMK 6"]
+        for node in raw["nodes"]
+        if node["week"] in {14, 15}
+    )
     titles = {node["id"]: node["title"] for node in raw["nodes"]}
     assert titles["kombistek-w01-foundations"] == (
         "Foundations of business communication and AI"
@@ -344,7 +364,7 @@ def test_manbis_schema_shape_and_weekly_order():
         14,
         15,
     ]
-    assert {node["sub_cpmk"] for node in raw["nodes"]} == {
+    assert {item for node in raw["nodes"] for item in node["sub_cpmks"]} == {
         f"Sub-CPMK {number}" for number in range(1, 14)
     }
 
@@ -391,15 +411,16 @@ def test_dm1_schema_shape_and_weekly_order():
         14,
         15,
     ]
-    assert {node["sub_cpmk"] for node in raw["nodes"]} == {
+    assert {item for node in raw["nodes"] for item in node["sub_cpmks"]} == {
         f"Sub-CPMK {number}" for number in range(1, 14)
     }
     for node in raw["nodes"]:
         assert set(node) == {
             "id",
             "week",
-            "sub_cpmk",
+            "sub_cpmks",
             "title",
+            "display_title",
             "prerequisites",
             "reference",
             "study",
@@ -500,7 +521,7 @@ def test_dm1_metadata_is_sanitized():
         display_values.extend(
             [
                 node["title"],
-                node["sub_cpmk"],
+                *node["sub_cpmks"],
                 reference["provenance"],
                 *reference["slide_file_titles"],
                 *(

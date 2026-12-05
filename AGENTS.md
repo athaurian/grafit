@@ -26,9 +26,9 @@ Use `uv run` for every Python command so the locked environment is used. Use `bu
 - `grafit_server` is the HTTP layer and translates domain results into Pydantic response models
 - Keep validation and graph logic in the engine, not in route handlers
 - The project has no Vite dev proxy
-- The production build is one self-contained file at `web/dist/index.html`, produced by `vite-plugin-singlefile`
-- The FastAPI process serves that file at `/` and for unmatched non-API paths
-- A build that emits extra asset files does not match the serving model
+- `vite-plugin-singlefile` inlines the application into `web/dist/index.html`, `web/dist/404.html`, and `web/dist/error.html`
+- FastAPI serves `index.html` at `/`, `error.html` at `/error.html`, and `404.html` with HTTP 404 for unmatched non-API paths
+- Extra JavaScript or CSS asset files do not match the serving model
 
 ## English only
 
@@ -66,8 +66,11 @@ Use `uv run` for every Python command so the locked environment is used. Use `bu
 | File     | Top level keys                               |
 | :------- | :------------------------------------------- |
 | Course   | `schema_version`, `course`, `nodes`, `edges` |
-| Progress | `schema_version`, `course_id`, `statuses`    |
+| Progress | `schema_version`, `courses`                  |
 
+- Node `title` preserves source wording, while `display_title` is the curated sentence-case label used by the API and frontend
+- Node `sub_cpmks` is a nonempty array of curriculum outcome labels
+- Progress documents use version 2.0 with per-course `statuses` maps, and version 1.0 per-course imports are rejected
 - Edge endpoints are topic ids
 - Authored learning edges are illustrative and unaudited unless `audit_status` says otherwise
 - Progress is client side and the server is stateless

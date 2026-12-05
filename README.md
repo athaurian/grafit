@@ -49,6 +49,7 @@ Requirements:
 - Python 3.11 or newer
 - [`uv`](https://docs.astral.sh/uv/)
 - [`bun`](https://bun.sh/)
+- GNU Make
 
 Run these commands from the repository root:
 
@@ -66,18 +67,18 @@ Open <http://127.0.0.1:8000/>. FastAPI serves the app from `web/dist/index.html`
 
 ## Static deployment
 
-The workflow in `.github/workflows/deploy-site.yml` builds the self-contained HTML entries in `web/dist` and publishes them to <https://athaurian.github.io/grafit/> with GitHub Pages. The build sets `VITE_API_BASE_URL` to the Tailscale Funnel address that serves the FastAPI app and `VITE_BASE_PATH` to `/grafit/`. The API validates the Origin header against the Pages origin and rejects other origins.
+The workflow in `.github/workflows/deploy-site.yml` builds the self-contained HTML entries in `web/dist` and publishes them to <https://athaurian.github.io/grafit/> with GitHub Pages. The build sets `VITE_API_BASE_URL` to the Tailscale Funnel address that serves the FastAPI app and `VITE_BASE_PATH` to `/grafit/`. The API returns cross-origin response headers only for the Pages origin.
 
 ## Current scope
 
 | Course                               | Data state                |
 | :----------------------------------- | :------------------------ |
+| Calculus 1                           | Unverified archive        |
 | DDP 1                                | Curated                   |
 | Discrete Mathematics 1               | Sanitized curated dataset |
-| Calculus 1                           | Unverified draft          |
-| Introduction to Digital Systems      | Unverified draft          |
 | Business and Technical Communication | Unverified draft          |
 | Business Management                  | Unverified draft          |
+| Introduction to Digital Systems      | Unverified archive        |
 
 All archive references remain unaudited. Every course publishes Study content with public readings, exercises, and recommendations. DDP 1 also publishes sanitized slide and lab titles. Prerequisite links are illustrative team proposals, and recommendations are not official academic guidance.
 
@@ -99,4 +100,4 @@ Start from the [Documentation index](docs/index.md). It is the single hub for cu
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT for the source code. See [LICENSE](LICENSE). Bundled Adwaita fonts use SIL OFL 1.1, and course data has separate provenance described in [Course data](docs/course-data.md).

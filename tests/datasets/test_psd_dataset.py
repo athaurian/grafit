@@ -50,12 +50,13 @@ EXPECTED_LEARNING_LINKS = (
     (13, 14),
     (14, 15),
 )
-EXPECTED_SUB_CPMK = [
-    "Sub-CPMK 1 and 2",
-    "Sub-CPMK 2",
-    *(["Sub-CPMK 3, 6, 7, 8, 9, and 10"] * 5),
-    "Sub-CPMK 3, 4, 5, 6, 7, 8, 9, and 10",
-    *(["Sub-CPMK 3, 6, 7, 8, 9, and 10"] * 6),
+SEQUENTIAL_OUTCOMES = [f"Sub-CPMK {number}" for number in (3, 6, 7, 8, 9, 10)]
+EXPECTED_SUB_CPMKS = [
+    ["Sub-CPMK 1", "Sub-CPMK 2"],
+    ["Sub-CPMK 2"],
+    *([SEQUENTIAL_OUTCOMES] * 5),
+    [f"Sub-CPMK {number}" for number in range(3, 11)],
+    *([SEQUENTIAL_OUTCOMES] * 6),
 ]
 EXPECTED_SLIDE_KEYS = {
     f"slide:{source_id}"
@@ -154,13 +155,14 @@ def test_psd_course_metadata_and_weekly_order():
     assert course["reviewed_on"] == "2026-11-27"
     assert len(raw["nodes"]) == 14
     assert [node["week"] for node in raw["nodes"]] == EXPECTED_WEEKS
-    assert [node["sub_cpmk"] for node in raw["nodes"]] == EXPECTED_SUB_CPMK
+    assert [node["sub_cpmks"] for node in raw["nodes"]] == EXPECTED_SUB_CPMKS
     for node in raw["nodes"]:
         assert set(node) == {
             "id",
             "week",
-            "sub_cpmk",
+            "sub_cpmks",
             "title",
+            "display_title",
             "prerequisites",
             "reference",
             "study",
@@ -426,7 +428,7 @@ def test_psd_display_metadata_is_sanitized_english():
         display_values.extend(
             [
                 node["title"],
-                node["sub_cpmk"],
+                *node["sub_cpmks"],
                 reference["provenance"],
                 *reference["slide_file_titles"],
                 *(material["title"] for material in reference["supporting_materials"]),

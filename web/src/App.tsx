@@ -69,10 +69,14 @@ function loadProgress(
   try {
     const raw = localStorage.getItem(progressKey(courseId));
     if (!raw) return {};
-    const parsed = JSON.parse(raw) as { statuses?: Record<string, unknown> };
+    const parsed = JSON.parse(raw) as {
+      statuses?: Record<string, unknown>;
+      courses?: Record<string, { statuses?: Record<string, unknown> }>;
+    };
+    const stored = parsed.courses?.[courseId]?.statuses ?? parsed.statuses;
     const result: Record<string, Status> = {};
     const validTopicIds = new Set(topicIds);
-    for (const [id, value] of Object.entries(parsed.statuses ?? {})) {
+    for (const [id, value] of Object.entries(stored ?? {})) {
       if (
         validTopicIds.has(id) &&
         (value === "Covered" || value === "Partial" || value === "Missing")
@@ -91,9 +95,8 @@ function saveProgress(courseId: string, statuses: Record<string, Status>): boole
     localStorage.setItem(
       progressKey(courseId),
       JSON.stringify({
-        schema_version: "1.0",
-        course_id: courseId,
-        statuses,
+        schema_version: "2.0",
+        courses: { [courseId]: { statuses } },
       }),
     );
     return true;
@@ -827,7 +830,12 @@ export default function App() {
 
   if (!courseId) {
     if (bootError) {
-      return <AppStatusPage variant="error" />;
+      return (
+        <AppStatusPage
+          variant="error"
+          description={bootError === APP_NO_COURSES ? APP_NO_COURSES : undefined}
+        />
+      );
     }
 
     return (

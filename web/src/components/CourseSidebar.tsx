@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { courseIcon } from "../courseCategories";
 import { SIDEBAR_ARIA, SIDEBAR_FILTER, SIDEBAR_NO_MATCH, topicCount } from "../strings";
 import type { CourseMeta } from "../types";
 import { Icon } from "./Icon";
@@ -47,7 +48,7 @@ export function CourseSidebar({ courses, activeId, onSelect }: Props) {
             title={course.name}
           >
             <span className="gf-side-leading" aria-hidden="true">
-              <Icon name="menu-book" size={18} />
+              <Icon name={courseIcon(course)} size={18} />
             </span>
             <span className="gf-side-row-copy">
               <span className="gf-side-name">{course.name}</span>

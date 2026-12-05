@@ -72,8 +72,9 @@ export interface TopicStudy {
 export interface Topic {
   id: string;
   week: number;
-  sub_cpmk: string;
+  sub_cpmks: string[];
   title: string;
+  display_title: string;
   prerequisites: string[];
   reference: Reference;
   study: TopicStudy;
@@ -94,12 +95,13 @@ export interface CourseMeta {
   topic_count: number;
   topic_ids: string[];
   topic_labels: Record<string, string>;
+  topic_source_titles: Record<string, string>;
   audit_status: string;
 }
 
 export interface Course extends Omit<
   CourseMeta,
-  "topic_count" | "topic_ids" | "topic_labels"
+  "topic_count" | "topic_ids" | "topic_labels" | "topic_source_titles"
 > {
   reviewed_on: string;
   source_scope_label: string;

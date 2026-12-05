@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { MdDialog } from "@material/web/dialog/dialog.js";
+import { courseIcon } from "../courseCategories";
 import { api } from "../lib/api";
 import { getDialogCloseAnimation, getDialogOpenAnimation } from "../theme/dialogMotion";
 import { Scrim, useDialogScrim } from "./Scrim";
@@ -203,7 +204,11 @@ export function OverviewView({
                   aria-label={`${PROGRESS_OPEN} ${item.name}${item.id === course.id ? `, ${PROGRESS_CURRENT}` : ""}, ${counts.percent}% covered`}
                   onClick={() => onOpenCourse(item.id)}
                 >
-                  <Icon name="route" size={20} className="gf-course-progress-open" />
+                  <Icon
+                    name={courseIcon(item)}
+                    size={20}
+                    className="gf-course-progress-open"
+                  />
                   <span className="gf-course-progress-identity">
                     <span className="gf-course-progress-name">
                       <strong>{item.name}</strong>

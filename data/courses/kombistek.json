@@ -188,8 +188,11 @@
     {
       "id": "kombistek-w01-foundations",
       "week": 1,
-      "sub_cpmk": "Sub-CPMK 1",
+      "sub_cpmks": [
+        "Sub-CPMK 1"
+      ],
       "title": "Foundations of business communication and AI",
+      "display_title": "Foundations of business communication and AI",
       "prerequisites": [],
       "reference": {
         "availability": "present",
@@ -284,8 +287,11 @@
     {
       "id": "kombistek-w02-writing-process",
       "week": 2,
-      "sub_cpmk": "Sub-CPMK 1",
+      "sub_cpmks": [
+        "Sub-CPMK 1"
+      ],
       "title": "The three-step writing process",
+      "display_title": "The three-step writing process",
       "prerequisites": [
         "kombistek-w01-foundations"
       ],
@@ -373,8 +379,11 @@
     {
       "id": "kombistek-w03-completing-messages",
       "week": 3,
-      "sub_cpmk": "Sub-CPMK 1",
+      "sub_cpmks": [
+        "Sub-CPMK 1"
+      ],
       "title": "Planning and completing business messages",
+      "display_title": "Planning and completing business messages",
       "prerequisites": [
         "kombistek-w02-writing-process"
       ],
@@ -462,8 +471,11 @@
     {
       "id": "kombistek-w04-business-messages",
       "week": 4,
-      "sub_cpmk": "Sub-CPMK 3",
+      "sub_cpmks": [
+        "Sub-CPMK 3"
+      ],
       "title": "Business messages and audience needs",
+      "display_title": "Business messages and audience needs",
       "prerequisites": [
         "kombistek-w01-foundations"
       ],
@@ -551,8 +563,11 @@
     {
       "id": "kombistek-w05-digital-media",
       "week": 5,
-      "sub_cpmk": "Sub-CPMK 2",
+      "sub_cpmks": [
+        "Sub-CPMK 2"
+      ],
       "title": "Digital, social, and visual media",
+      "display_title": "Digital, social, and visual media",
       "prerequisites": [
         "kombistek-w02-writing-process"
       ],
@@ -649,8 +664,11 @@
     {
       "id": "kombistek-w06-brief-messages",
       "week": 6,
-      "sub_cpmk": "Sub-CPMK 3",
+      "sub_cpmks": [
+        "Sub-CPMK 3"
+      ],
       "title": "Brief messages",
+      "display_title": "Brief messages",
       "prerequisites": [
         "kombistek-w04-business-messages"
       ],
@@ -738,8 +756,11 @@
     {
       "id": "kombistek-w07-persuasive-messages",
       "week": 7,
-      "sub_cpmk": "Sub-CPMK 3",
+      "sub_cpmks": [
+        "Sub-CPMK 3"
+      ],
       "title": "Negative and persuasive messages",
+      "display_title": "Negative and persuasive messages",
       "prerequisites": [
         "kombistek-w06-brief-messages"
       ],
@@ -827,8 +848,11 @@
     {
       "id": "kombistek-w09-reports-research",
       "week": 9,
-      "sub_cpmk": "Sub-CPMK 4",
+      "sub_cpmks": [
+        "Sub-CPMK 4"
+      ],
       "title": "Finding and evaluating information for reports",
+      "display_title": "Finding and evaluating information for reports",
       "prerequisites": [
         "kombistek-w03-completing-messages"
       ],
@@ -916,8 +940,11 @@
     {
       "id": "kombistek-w10-writing-reports",
       "week": 10,
-      "sub_cpmk": "Sub-CPMK 4",
+      "sub_cpmks": [
+        "Sub-CPMK 4"
+      ],
       "title": "Writing and completing reports and proposals",
+      "display_title": "Writing and completing reports and proposals",
       "prerequisites": [
         "kombistek-w09-reports-research"
       ],
@@ -1014,8 +1041,11 @@
     {
       "id": "kombistek-w11-presentations",
       "week": 11,
-      "sub_cpmk": "Sub-CPMK 5",
+      "sub_cpmks": [
+        "Sub-CPMK 5"
+      ],
       "title": "Developing and delivering business presentations",
+      "display_title": "Developing and delivering business presentations",
       "prerequisites": [
         "kombistek-w10-writing-reports"
       ],
@@ -1112,8 +1142,11 @@
     {
       "id": "kombistek-w12-employment",
       "week": 12,
-      "sub_cpmk": "Sub-CPMK 6",
+      "sub_cpmks": [
+        "Sub-CPMK 6"
+      ],
       "title": "Employment messages and interviews",
+      "display_title": "Employment messages and interviews",
       "prerequisites": [
         "kombistek-w11-presentations"
       ],
@@ -1201,8 +1234,11 @@
     {
       "id": "kombistek-w13-cv-interview",
       "week": 13,
-      "sub_cpmk": "Sub-CPMK 6",
+      "sub_cpmks": [
+        "Sub-CPMK 6"
+      ],
       "title": "CV and interview preparation",
+      "display_title": "CV and interview preparation",
       "prerequisites": [
         "kombistek-w12-employment"
       ],
@@ -1290,8 +1326,11 @@
     {
       "id": "kombistek-w14-proposal-presentation",
       "week": 14,
-      "sub_cpmk": "Sub-CPMK 5",
+      "sub_cpmks": [
+        "Sub-CPMK 6"
+      ],
       "title": "Business proposal presentation",
+      "display_title": "Business proposal presentation",
       "prerequisites": [
         "kombistek-w11-presentations"
       ],
@@ -1301,7 +1340,7 @@
         "slide_file_titles": [],
         "slide_numbers_by_key": {},
         "question_codes": [],
-        "provenance": "BRP and schedule; BRP table says Sub-CPMK 6, Sub-CPMK 5 retained for the final presentation.",
+        "provenance": "BRP and schedule, weeks 14-15, final presentation.",
         "location_label": "Kombistek course archive",
         "publication_ready": false,
         "material_keys": [
@@ -1379,8 +1418,11 @@
     {
       "id": "kombistek-w15-presentation-review",
       "week": 15,
-      "sub_cpmk": "Sub-CPMK 5",
+      "sub_cpmks": [
+        "Sub-CPMK 6"
+      ],
       "title": "Presentation feedback and reflection",
+      "display_title": "Presentation feedback and reflection",
       "prerequisites": [
         "kombistek-w14-proposal-presentation"
       ],
@@ -1390,7 +1432,7 @@
         "slide_file_titles": [],
         "slide_numbers_by_key": {},
         "question_codes": [],
-        "provenance": "BRP and schedule; BRP table says Sub-CPMK 6, Sub-CPMK 5 retained for the final presentation.",
+        "provenance": "BRP and schedule, weeks 14-15, final presentation.",
         "location_label": "Kombistek course archive",
         "publication_ready": false,
         "material_keys": [

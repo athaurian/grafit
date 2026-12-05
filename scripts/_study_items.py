@@ -117,7 +117,9 @@ def recommended(
 def write_course(output: Path, dataset: dict[str, Any]) -> None:
     """Validate a dataset against the course schema and write it as JSON."""
     schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
-    jsonschema.validate(dataset, schema)
+    jsonschema.Draft202012Validator(
+        schema, format_checker=jsonschema.FormatChecker()
+    ).validate(dataset)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(
         json.dumps(dataset, ensure_ascii=False, indent=2) + "\n",

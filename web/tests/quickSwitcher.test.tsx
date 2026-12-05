@@ -18,7 +18,11 @@ const firstCourse: CourseMeta = {
   topic_count: 2,
   topic_ids: ["ddp1-w06-functions", "custom-topic"],
   topic_labels: {
-    "ddp1-w06-functions": "Functions, Parameters, and Type Hints",
+    "ddp1-w06-functions": "Functions, parameter passing, and type hints",
+    "custom-topic": "Original Custom Title",
+  },
+  topic_source_titles: {
+    "ddp1-w06-functions": "Functions & Parameter Passings & Type Hints",
     "custom-topic": "Original Custom Title",
   },
   audit_status: "Not Audited",
@@ -32,7 +36,12 @@ const secondCourse: CourseMeta = {
   topic_count: 1,
   topic_ids: ["calc1-w05-derivative-fundamentals"],
   topic_labels: {
-    "calc1-w05-derivative-fundamentals": "Derivative fundamentals",
+    "calc1-w05-derivative-fundamentals":
+      "Derivative fundamentals and differentiation rules",
+  },
+  topic_source_titles: {
+    "calc1-w05-derivative-fundamentals":
+      "Derivative Fundamentals and Differentiation Rules",
   },
   audit_status: "Audited",
 };
@@ -108,7 +117,7 @@ describe("QuickSwitcher row spacing", () => {
 });
 
 describe("QuickSwitcher topic labels", () => {
-  test("shows polished labels for curated topics and original labels otherwise", () => {
+  test("shows API display labels for curated topics and source labels otherwise", () => {
     const markup = renderToStaticMarkup(
       <QuickSwitcher
         open={false}
@@ -128,7 +137,7 @@ describe("QuickSwitcher topic labels", () => {
     expect(markup).not.toContain("Functions, Parameters, and Type Hints");
   });
 
-  test("searches the polished topic wording", async () => {
+  test("searches the display topic wording", async () => {
     const runtime = await createRuntimeDom();
 
     try {
@@ -143,6 +152,35 @@ describe("QuickSwitcher topic labels", () => {
       );
       const field = runtime.query<HTMLInputElement>(".gf-switch-field");
       field.value = "parameter passing";
+      await act(async () => {
+        field.dispatchEvent(new runtime.window.Event("input", { bubbles: true }));
+      });
+
+      expect(
+        Array.from(runtime.container.querySelectorAll(".gf-switch-label")).map(
+          (label) => label.textContent,
+        ),
+      ).toEqual(["Functions, parameter passing, and type hints"]);
+    } finally {
+      await runtime.cleanup();
+    }
+  });
+
+  test("searches source-title aliases", async () => {
+    const runtime = await createRuntimeDom();
+
+    try {
+      await runtime.render(
+        <QuickSwitcher
+          open={false}
+          courses={[firstCourse]}
+          statusesByCourse={statusesByCourse}
+          onClose={() => {}}
+          onSelect={() => {}}
+        />,
+      );
+      const field = runtime.query<HTMLInputElement>(".gf-switch-field");
+      field.value = "Parameter Passings";
       await act(async () => {
         field.dispatchEvent(new runtime.window.Event("input", { bubbles: true }));
       });
@@ -180,16 +218,19 @@ describe("QuickSwitcher topic labels", () => {
     );
     expect(rows[0]).toContain('<span class="gf-switch-course">FIRST</span>');
     expect(rows[0]).toContain("is-partial");
+    expect(rows[0]).toContain('<span class="gf-sr-only">Partial</span>');
     expect(rows[1]).toContain(
       '<span class="gf-switch-label">Original Custom Title</span>',
     );
     expect(rows[1]).toContain('<span class="gf-switch-course">FIRST</span>');
     expect(rows[1]).toContain("is-missing");
+    expect(rows[1]).toContain('<span class="gf-sr-only">Missing</span>');
     expect(rows[2]).toContain(
-      '<span class="gf-switch-label">Derivatives and differentiation rules</span>',
+      '<span class="gf-switch-label">Derivative fundamentals and differentiation rules</span>',
     );
     expect(rows[2]).toContain('<span class="gf-switch-course">SECOND</span>');
     expect(rows[2]).toContain("is-covered");
+    expect(rows[2]).toContain('<span class="gf-sr-only">Covered</span>');
   });
 
   test("selects the next result with the keyboard", async () => {

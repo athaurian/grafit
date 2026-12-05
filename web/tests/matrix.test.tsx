@@ -8,8 +8,9 @@ function topic(id: string, title: string): Topic {
   return {
     id,
     week: 1,
-    sub_cpmk: "Test learning outcome",
+    sub_cpmks: ["Sub-CPMK 1"],
     title,
+    display_title: title,
     prerequisites: [],
     reference: {
       availability: "none",
@@ -137,9 +138,12 @@ describe("Matrix status icons", () => {
 });
 
 describe("Matrix topic labels", () => {
-  test("uses the graph's polished title for curated topics", () => {
+  test("uses the API display title for curated topics", () => {
     const markup = renderMatrix([
-      topic("ddp1-w06-functions", "Functions, Parameters, and Type Hints"),
+      {
+        ...topic("ddp1-w06-functions", "Functions, Parameters, and Type Hints"),
+        display_title: "Functions, parameter passing, and type hints",
+      },
     ]);
 
     expect(markup).toContain(

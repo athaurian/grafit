@@ -18,6 +18,7 @@ function course(id: string, topicIds: string[]): CourseMeta {
     topic_count: topicIds.length,
     topic_ids: topicIds,
     topic_labels: Object.fromEntries(topicIds.map((id) => [id, id])),
+    topic_source_titles: Object.fromEntries(topicIds.map((id) => [id, id])),
     audit_status: "Audited",
   };
 }

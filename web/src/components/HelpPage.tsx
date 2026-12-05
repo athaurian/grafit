@@ -38,7 +38,6 @@ import {
   HELP_SWITCH_VIEW,
   HELP_SWITCH_VIEW_KEY,
   HELP_THEME_DESCRIPTION,
-  HELP_THEME_LABEL,
   HELP_TOUCH,
   HELP_TOUCH_INTERACTIONS,
   HELP_VIEWS_GROUP,
@@ -47,6 +46,7 @@ import {
   STATUS_CLOSE_KEY,
   STATUS_SEARCH_KEY,
   progressDataScope,
+  themeSwitchLabel,
 } from "../strings";
 import type { Theme } from "../theme/theme";
 import type { Status } from "../types";
@@ -160,7 +160,7 @@ export function HelpPage({ theme, onToggleTheme, onOpenAbout, onClose }: Props) 
               </span>
               <md-switch
                 className="gf-help-theme-switch"
-                aria-label={HELP_THEME_LABEL}
+                aria-label={themeSwitchLabel(theme)}
                 selected={theme === "light"}
                 onChange={() => onToggleTheme(theme === "light" ? "dark" : "light")}
               />

@@ -57,9 +57,9 @@ Build and test notes:
 
 ## Build model
 
-- Vite emits one self-contained file at `web/dist/index.html`, and `vite-plugin-singlefile` inlines the compiled application
+- `vite-plugin-singlefile` inlines the application into `web/dist/index.html`, `web/dist/404.html`, and `web/dist/error.html`
 - The build empties `web/dist` before writing new output, and `web/dist` is gitignored
-- FastAPI serves the generated file at `/` and unmatched non-API paths, and extra asset files do not match the serving model
+- FastAPI serves `index.html` at `/` and `404.html` with HTTP 404 for unmatched non-API paths, and extra JavaScript or CSS assets do not match the serving model
 
 ## Frontend conventions
 

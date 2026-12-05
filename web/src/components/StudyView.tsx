@@ -32,7 +32,7 @@ import type {
   ViewData,
 } from "../types";
 import type { IconName } from "../icons";
-import { polishedTopicLabel } from "../graph/dagLabels";
+import { displayTitle, formatSubCpmks } from "../graph/topicLabels";
 import { Collapse } from "./Collapse";
 import { Icon } from "./Icon";
 import { StatusIcon } from "./StatusIcon";
@@ -239,7 +239,9 @@ export function StudyView({
   const status = statuses[topic.id] ?? "Missing";
   const prerequisites = view.prerequisites[topic.id] ?? [];
   const bibliography = course.bibliography;
-  const topicTitles = new Map(course.topics.map((item) => [item.id, item.title]));
+  const topicTitles = new Map(
+    course.topics.map((item) => [item.id, displayTitle(item)]),
+  );
 
   useEffect(() => {
     if (scrollRef.current) scrollRef.current.scrollTop = 0;
@@ -255,12 +257,12 @@ export function StudyView({
     >
       <article className="gf-page gf-reading-page gf-study">
         <header className="gf-study-head gf-reading-head">
-          <h2 className="gf-page-title">{polishedTopicLabel(topic.id, topic.title)}</h2>
+          <h2 className="gf-page-title">{displayTitle(topic)}</h2>
           <div className="gf-study-context">
             <div className="gf-study-meta">
               <span className="gf-study-meta-item">
                 <Icon name="school" size={16} />
-                {topic.sub_cpmk}
+                {formatSubCpmks(topic.sub_cpmks)}
               </span>
               <span className="gf-study-meta-item">
                 <Icon name="calendar-month" size={16} />
@@ -287,10 +289,7 @@ export function StudyView({
               ) : (
                 <span className="gf-study-prerequisites-list">
                   {prerequisites.map((id) => {
-                    const label = polishedTopicLabel(
-                      id,
-                      topicTitles.get(id) ?? view.labels[id] ?? id,
-                    );
+                    const label = topicTitles.get(id) ?? view.labels[id] ?? id;
                     return (
                       <button
                         key={id}

@@ -206,8 +206,11 @@
     {
       "id": "manbis-w01-business-environment",
       "week": 1,
-      "sub_cpmk": "Sub-CPMK 1",
+      "sub_cpmks": [
+        "Sub-CPMK 1"
+      ],
       "title": "Taking Risks and Making Profits in the Dynamic Business Environment",
+      "display_title": "Taking risks and making profits in the dynamic business environment",
       "prerequisites": [],
       "reference": {
         "availability": "present",
@@ -336,8 +339,11 @@
     {
       "id": "manbis-w02-economics-and-ethics",
       "week": 2,
-      "sub_cpmk": "Sub-CPMK 1",
+      "sub_cpmks": [
+        "Sub-CPMK 1"
+      ],
       "title": "Economics, Ethics and Social Responsibility",
+      "display_title": "Economics, ethics, and social responsibility",
       "prerequisites": [
         "manbis-w01-business-environment"
       ],
@@ -482,8 +488,11 @@
     {
       "id": "manbis-w03-business-ownership",
       "week": 3,
-      "sub_cpmk": "Sub-CPMK 2",
+      "sub_cpmks": [
+        "Sub-CPMK 2"
+      ],
       "title": "Business Ownership and Entrepreneurship",
+      "display_title": "Business ownership and entrepreneurship",
       "prerequisites": [
         "manbis-w01-business-environment"
       ],
@@ -618,8 +627,11 @@
     {
       "id": "manbis-w03-business-model",
       "week": 3,
-      "sub_cpmk": "Sub-CPMK 3",
+      "sub_cpmks": [
+        "Sub-CPMK 3"
+      ],
       "title": "Business Model Design and Testing",
+      "display_title": "Business model design and testing",
       "prerequisites": [
         "manbis-w01-business-environment"
       ],
@@ -740,8 +752,11 @@
     {
       "id": "manbis-w04-marketing-pricing",
       "week": 4,
-      "sub_cpmk": "Sub-CPMK 4",
+      "sub_cpmks": [
+        "Sub-CPMK 4"
+      ],
       "title": "Marketing, Product Development and Pricing",
+      "display_title": "Marketing, product development, and pricing",
       "prerequisites": [
         "manbis-w03-business-ownership"
       ],
@@ -926,8 +941,11 @@
     {
       "id": "manbis-w05-distribution-promotion",
       "week": 5,
-      "sub_cpmk": "Sub-CPMK 4",
+      "sub_cpmks": [
+        "Sub-CPMK 4"
+      ],
       "title": "Distribution and Effective Promotion",
+      "display_title": "Distribution and effective promotion",
       "prerequisites": [
         "manbis-w04-marketing-pricing"
       ],
@@ -1091,8 +1109,11 @@
     {
       "id": "manbis-w06-accounting",
       "week": 6,
-      "sub_cpmk": "Sub-CPMK 5",
+      "sub_cpmks": [
+        "Sub-CPMK 5"
+      ],
       "title": "Accounting and Financial Information",
+      "display_title": "Accounting and financial information",
       "prerequisites": [
         "manbis-w03-business-ownership"
       ],
@@ -1250,8 +1271,11 @@
     {
       "id": "manbis-w06-financial-management",
       "week": 6,
-      "sub_cpmk": "Sub-CPMK 5",
+      "sub_cpmks": [
+        "Sub-CPMK 5"
+      ],
       "title": "Financial Management",
+      "display_title": "Financial management",
       "prerequisites": [
         "manbis-w03-business-ownership"
       ],
@@ -1382,8 +1406,11 @@
     {
       "id": "manbis-w07-personal-finance",
       "week": 7,
-      "sub_cpmk": "Sub-CPMK 5",
+      "sub_cpmks": [
+        "Sub-CPMK 5"
+      ],
       "title": "Financial Management Continuation and Personal Finance",
+      "display_title": "Financial management continued and personal finance",
       "prerequisites": [
         "manbis-w06-financial-management",
         "manbis-w06-accounting"
@@ -1485,8 +1512,11 @@
     {
       "id": "manbis-w10-managers-decisions",
       "week": 10,
-      "sub_cpmk": "Sub-CPMK 7",
+      "sub_cpmks": [
+        "Sub-CPMK 7"
+      ],
       "title": "Managers in the Workplace and Decision Making",
+      "display_title": "Managers in the workplace and decision making",
       "prerequisites": [
         "manbis-w01-business-environment"
       ],
@@ -1657,8 +1687,11 @@
     {
       "id": "manbis-w11-managerial-challenges",
       "week": 11,
-      "sub_cpmk": "Sub-CPMK 8",
+      "sub_cpmks": [
+        "Sub-CPMK 8"
+      ],
       "title": "Managerial Constraints, Managing Change and Global Management",
+      "display_title": "Managerial constraints, managing change, and global management",
       "prerequisites": [
         "manbis-w10-managers-decisions"
       ],
@@ -1826,8 +1859,11 @@
     {
       "id": "manbis-w12-planning-strategy",
       "week": 12,
-      "sub_cpmk": "Sub-CPMK 9",
+      "sub_cpmks": [
+        "Sub-CPMK 9"
+      ],
       "title": "Planning, Goal Setting and Strategy",
+      "display_title": "Planning, goal setting, and strategy",
       "prerequisites": [
         "manbis-w11-managerial-challenges"
       ],
@@ -1983,8 +2019,11 @@
     {
       "id": "manbis-w13-organizing",
       "week": 13,
-      "sub_cpmk": "Sub-CPMK 10",
+      "sub_cpmks": [
+        "Sub-CPMK 10"
+      ],
       "title": "Organizational Structure, Groups, Teams and Human Resources",
+      "display_title": "Organizational structure, groups, teams, and human resources",
       "prerequisites": [
         "manbis-w12-planning-strategy"
       ],
@@ -2106,8 +2145,11 @@
     {
       "id": "manbis-w13-business-model-application",
       "week": 13,
-      "sub_cpmk": "Sub-CPMK 6",
+      "sub_cpmks": [
+        "Sub-CPMK 6"
+      ],
       "title": "Business Model Canvas Application",
+      "display_title": "Business model canvas application",
       "prerequisites": [
         "manbis-w03-business-model",
         "manbis-w05-distribution-promotion",
@@ -2213,8 +2255,11 @@
     {
       "id": "manbis-w14-leading",
       "week": 14,
-      "sub_cpmk": "Sub-CPMK 11",
+      "sub_cpmks": [
+        "Sub-CPMK 11"
+      ],
       "title": "Individual Behavior, Leadership and Motivation",
+      "display_title": "Individual behavior, leadership, and motivation",
       "prerequisites": [
         "manbis-w12-planning-strategy"
       ],
@@ -2279,9 +2324,9 @@
           },
           {
             "id": "manbis-w14-leading-read-open-4",
-            "title": "Individual behavior",
+            "title": "Individual and cultural factors in employee performance",
             "bibliography_id": "manbis-openstax-organizational-behavior",
-            "url": "https://openstax.org/books/organizational-behavior/pages/1-introduction",
+            "url": "https://openstax.org/books/organizational-behavior/pages/2-1-individual-and-cultural-factors-in-employee-performance",
             "note": "Identify individual differences that influence performance.",
             "publication_ready": true,
             "locator": "2.1"
@@ -2356,8 +2401,11 @@
     {
       "id": "manbis-w14-controlling",
       "week": 14,
-      "sub_cpmk": "Sub-CPMK 12",
+      "sub_cpmks": [
+        "Sub-CPMK 12"
+      ],
       "title": "Monitoring and Controlling",
+      "display_title": "Monitoring and controlling",
       "prerequisites": [
         "manbis-w13-organizing"
       ],
@@ -2463,8 +2511,11 @@
     {
       "id": "manbis-w15-management-case",
       "week": 15,
-      "sub_cpmk": "Sub-CPMK 13",
+      "sub_cpmks": [
+        "Sub-CPMK 13"
+      ],
       "title": "Management Problems and Case Study Presentation",
+      "display_title": "Management problems and case study presentation",
       "prerequisites": [
         "manbis-w14-controlling"
       ],

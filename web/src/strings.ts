@@ -1,7 +1,7 @@
 // All user-facing copy lives here. Keep this module small and framework free.
 
 // Shared
-export const QUICK_SEARCH = "Quick search";
+export const QUICK_SEARCH = "Search";
 export const STATUS_LABEL = "Status";
 
 export function requestFailed(status: number): string {
@@ -110,7 +110,7 @@ export const DETAIL_SCOPE = "Scope";
 export const DETAIL_AUDIT_STATUS = "Audit status";
 export const DETAIL_NOT_AUDITED = "Not audited";
 export const DETAIL_REVIEWED = "Reviewed";
-export const DETAIL_PUBLICATION_READY = "Archive readiness";
+export const DETAIL_PUBLICATION_READY = "Public archive";
 export const DETAIL_YES = "Yes";
 export const DETAIL_NO = "No";
 export const DETAIL_CLOSE = "Close topic details";
@@ -128,13 +128,14 @@ export const PROGRESS_CURRENT = "Current course";
 export const PROGRESS_OPEN = "Open";
 export const PROGRESS_EMPTY = "No courses available.";
 export const PROGRESS_MANAGE_DATA = "Manage data";
-export const PROGRESS_EXPORT = "Download JSON";
-export const PROGRESS_LOAD = "Load JSON";
+export const PROGRESS_EXPORT = "Export JSON";
+export const PROGRESS_LOAD = "Import JSON";
 export const PROGRESS_RESET = "Reset all progress";
-export const PROGRESS_EXPORTED = "All progress downloaded as JSON.";
+export const PROGRESS_EXPORTED = "All progress exported as JSON.";
 export const PROGRESS_RESET_DONE = "All progress reset. Every topic is now Missing.";
-export const PROGRESS_STORAGE = "Progress is stored only in this browser.";
-export const PROGRESS_CONFIRM_LOAD_TITLE = "Load progress JSON?";
+export const PROGRESS_STORAGE =
+  "Progress is stored in this browser. The API computes views from statuses without storing them.";
+export const PROGRESS_CONFIRM_LOAD_TITLE = "Import progress JSON?";
 export const PROGRESS_CONFIRM_RESET_TITLE = "Reset all progress?";
 export const PROGRESS_CONFIRM_ACTION = "Confirm";
 export const PROGRESS_CONFIRM_CANCEL = "Cancel";
@@ -148,7 +149,7 @@ export function progressStartedLabel(started: number, total: number): string {
 }
 
 export function progressTopicsCovered(covered: number, total: number): string {
-  return `${covered} of ${total} topics covered`;
+  return `${covered} of ${total} ${total === 1 ? "topic" : "topics"} covered`;
 }
 
 export function progressDataScope(): string {
@@ -156,7 +157,7 @@ export function progressDataScope(): string {
 }
 
 export function progressConfirmLoadBody(): string {
-  return "Loading replaces progress for every course in the file.";
+  return "Importing replaces progress for every course in the file.";
 }
 
 export function progressConfirmResetBody(): string {
@@ -165,9 +166,9 @@ export function progressConfirmResetBody(): string {
 
 export function progressImportSummary(changed: number, courses: number): string {
   if (changed === 0) {
-    return `Progress loaded. No status changes across ${courseCountLabel(courses)}.`;
+    return `Progress imported. No status changes across ${courseCountLabel(courses)}.`;
   }
-  return `Progress loaded. ${changed} ${
+  return `Progress imported. ${changed} ${
     changed === 1 ? "status" : "statuses"
   } changed across ${courseCountLabel(courses)}.`;
 }
@@ -250,7 +251,28 @@ export function auditStatusLabel(status: string): string {
 }
 
 export function sourceFootnote(source: string): string {
-  return `Source: ${source}.`;
+  return `Source: ${source.trim().replace(/[.\s]+$/, "")}.`;
+}
+
+export function formatDate(value: string): string {
+  return new Intl.DateTimeFormat("en", {
+    dateStyle: "long",
+    timeZone: "UTC",
+  }).format(new Date(`${value}T00:00:00Z`));
+}
+
+export function themeSwitchLabel(theme: "light" | "dark"): string {
+  return theme === "light" ? "Switch to dark mode" : "Switch to light mode";
+}
+
+export function viewErrorMessage(message: string): string {
+  if (/unknown course ids?|Unknown course/i.test(message)) {
+    return "The selected course is not available. Reload the course list and try again.";
+  }
+  if (/unsupported status/i.test(message)) {
+    return "The progress data contains an unsupported status. Use Covered, Partial, or Missing.";
+  }
+  return message;
 }
 
 // Quick switcher
@@ -350,7 +372,6 @@ export const ABOUT_FONTS =
 // Help page
 export const HELP_ARIA = "Help";
 export const HELP_HEADLINE = "Shortcuts and interactions";
-export const HELP_THEME_LABEL = "Light mode";
 export const HELP_THEME_DESCRIPTION = "Switch between the dark and light themes.";
 export const HELP_INTRO =
   "Find keyboard shortcuts, view controls, status meanings, and local progress options.";
@@ -365,7 +386,7 @@ export const HELP_CLOSE = "Close Help, a dialog, or a picker";
 export const HELP_MATRIX_INTERACTIONS =
   "Browse topics by week and track status at a glance";
 export const HELP_SELECT_TOPIC = "Select topic";
-export const HELP_OPEN_SEARCH = "Open quick search across topics in all courses";
+export const HELP_OPEN_SEARCH = "Open search across topics in all courses";
 export const HELP_SWITCH_VIEW = "Switch between matrix, graph, and study views";
 export const HELP_SEARCH_ALT_KEY = "Ctrl O";
 export const HELP_SWITCH_VIEW_KEY = "Ctrl G";
@@ -395,7 +416,7 @@ export const HELP_STATUS_MISSING = "the topic has no recorded progress";
 export const HELP_STATUS_EDGES =
   "In the graph, edges follow the status of the topic they leave.";
 export const HELP_STORAGE =
-  "Progress is stored only in this browser. Use the progress JSON file to move it between browsers or devices.";
+  "Progress is stored in this browser. The API computes views from statuses without storing them. Use the progress JSON file to move progress between browsers or devices.";
 
 // Status bar
 export const STATUS_LOCAL = "Progress saved locally";

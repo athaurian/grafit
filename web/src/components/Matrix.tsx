@@ -9,7 +9,7 @@ import {
   weekRange,
 } from "../strings";
 import type { Course, Status, Topic, ViewData } from "../types";
-import { polishedTopicLabel } from "../graph/dagLabels";
+import { displayTitle, formatSubCpmks } from "../graph/topicLabels";
 import { Icon } from "./Icon";
 import { StatusIcon } from "./StatusIcon";
 import { SummaryAlerts } from "./SummaryAlerts";
@@ -165,8 +165,8 @@ export function Matrix({
                   </td>
                   <td>
                     <span className="gf-topic">
-                      {polishedTopicLabel(topic.id, topic.title)}
-                      <span className="gf-sub">{topic.sub_cpmk}</span>
+                      {displayTitle(topic)}
+                      <span className="gf-sub">{formatSubCpmks(topic.sub_cpmks)}</span>
                     </span>
                   </td>
                   <td>
