@@ -8,6 +8,8 @@ export function requestFailed(status: number): string {
   return `Request failed (${status})`;
 }
 
+export const REQUEST_TIMED_OUT = "Request timed out";
+
 // App shell
 export const APP_TITLE = "Grafit";
 export const APP_LOADING = "Loading Grafit…";

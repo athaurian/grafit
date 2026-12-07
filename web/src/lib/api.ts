@@ -1,4 +1,4 @@
-import { requestFailed } from "../strings";
+import { REQUEST_TIMED_OUT, requestFailed } from "../strings";
 import type {
   Course,
   CourseMeta,
@@ -9,24 +9,33 @@ import type {
 } from "../types";
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL ?? "";
+const REQUEST_TIMEOUT_MS = 10_000;
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(`${API_BASE}${path}`, {
-    ...init,
-    headers: {
-      "Content-Type": "application/json",
-      ...init?.headers,
-    },
-  });
-  if (!response.ok) {
-    const payload = await response.json().catch(() => null);
-    const detail =
-      payload && typeof payload.detail === "string"
-        ? payload.detail
-        : requestFailed(response.status);
-    throw new Error(detail);
+  try {
+    const response = await fetch(`${API_BASE}${path}`, {
+      ...init,
+      signal: init?.signal ?? AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+      headers: {
+        "Content-Type": "application/json",
+        ...init?.headers,
+      },
+    });
+    if (!response.ok) {
+      const payload = await response.json().catch(() => null);
+      const detail =
+        payload && typeof payload.detail === "string"
+          ? payload.detail
+          : requestFailed(response.status);
+      throw new Error(detail);
+    }
+    return (await response.json()) as T;
+  } catch (error) {
+    if (error instanceof Error && error.name === "TimeoutError") {
+      throw new Error(REQUEST_TIMED_OUT, { cause: error });
+    }
+    throw error;
   }
-  return (await response.json()) as T;
 }
 
 export const api = {

@@ -46,7 +46,7 @@ Compact banner pages use a preview-only style override to stay visible at deskto
 | `status-pending`      | A view refresh is in flight, or the active course is still missing    | Status bar `Updating view...` with a pending icon                                          | `web/states/status-pending.html`      |
 | `graph-measuring`     | Graph is not ready and no measurement error is set                    | Absolute graph skeleton while fonts, canvas text, layout, and viewport measurements settle | `web/states/graph-measuring.html`     |
 
-Loading surfaces and the status bar pending label appear only after the work stays pending for 150ms. A faster response renders content directly without a loading flash.
+Loading surfaces and the status bar pending label appear only after the work stays pending for 150ms. A faster response renders content directly without a loading flash. API requests abort after 10 seconds, so an unreachable service reaches the error state instead of staying pending.
 
 ## Error states
 
@@ -131,7 +131,7 @@ These responses are JSON or plain text. A client request surfaces them through o
 | Zero-topic courses cannot start a view request                               | The shell can remain on the loading skeleton indefinitely                                    | `App.tsx`                        |
 | Matrix and graph have no zero-topic empty state                              | A zero-topic course shows an empty table or canvas with no message                           | `Matrix.tsx` and `DagView.tsx`   |
 | No React error boundary exists                                               | An uncaught render error has no in-app fallback page                                         | React root                       |
-| No request timeout or cancel action exists                                   | Boot, course, view, graph measurement, import, and export requests can remain pending        | `App.tsx` and `OverviewView.tsx` |
+| No request cancel action exists                                              | Requests abort after 10s but cannot be cancelled early                                       | `web/src/lib/api.ts`             |
 | Overview import and export have no busy indicator                            | Action buttons remain enabled while requests run                                             | `OverviewView.tsx`               |
 | Graph measurement error does not reach the shell                             | The status bar and mobile banner do not show the graph error                                 | `DagView.tsx`                    |
 | Storage error has no retry and is masked by content error on compact layouts | The banner shows the content error first                                                     | `App.tsx`                        |
