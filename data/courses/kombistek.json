@@ -36,6 +36,25 @@
         "publication_ready": true
       },
       {
+        "id": "tamu-writing-center",
+        "kind": "website",
+        "title": "University Writing Center",
+        "authors": [
+          "Texas A&M University"
+        ],
+        "publisher": "Texas A&M University",
+        "url": "https://writingcenter.tamu.edu/",
+        "publication_ready": true
+      },
+      {
+        "id": "google-search-help",
+        "kind": "documentation",
+        "title": "Google Search Help",
+        "publisher": "Google",
+        "url": "https://support.google.com/websearch/",
+        "publication_ready": true
+      },
+      {
         "id": "google-tech-writing",
         "kind": "course_notes",
         "title": "Technical Writing Courses",
@@ -51,7 +70,10 @@
         "kind": "website",
         "title": "AI in business communication education",
         "authors": [
-          "Georgia State University"
+          "Tamás Kökuti",
+          "László Balázs",
+          "István András",
+          "Mónika Rajcsányi-Molnár"
         ],
         "publisher": "Georgia State University",
         "url": "https://sites.gsu.edu/lt8000-2020/instructional-design-cases-in-various-settings/sp-2026-the-use-of-ai-in-business-communication-education-t-forbes",
@@ -68,6 +90,7 @@
         "edition": "14th",
         "year": 2018,
         "publisher": "Pearson",
+        "url": "https://isbnsearch.org/isbn/9780134562186",
         "publication_ready": false
       },
       {
@@ -79,11 +102,19 @@
         "publication_ready": true
       },
       {
+        "id": "kombistek-video-miscommunication",
+        "kind": "video",
+        "title": "How miscommunication happens (and how to avoid it)",
+        "publisher": "YouTube",
+        "url": "https://www.youtube.com/watch?v=gCfzeONu3Mo",
+        "publication_ready": true
+      },
+      {
         "id": "kombistek-video-planning",
         "kind": "video",
-        "title": "Planning business messages",
+        "title": "How to plan written and spoken messages",
         "publisher": "YouTube",
-        "url": "https://www.youtube.com/watch?v=L-L6n7bjo0Y",
+        "url": "https://www.youtube.com/watch?v=6Rf5eLQ1wsc",
         "publication_ready": true
       },
       {
@@ -97,9 +128,9 @@
       {
         "id": "kombistek-video-verbal",
         "kind": "video",
-        "title": "Verbal and non-verbal communication",
+        "title": "Verbal and nonverbal communication",
         "publisher": "YouTube",
-        "url": "https://www.youtube.com/watch?v=Nhg1_6NdDfo",
+        "url": "https://www.youtube.com/watch?v=wOhLMEKLTKE",
         "publication_ready": true
       },
       {
@@ -161,9 +192,9 @@
       {
         "id": "kombistek-video-interviews",
         "kind": "video",
-        "title": "Applying and interviewing for employment",
+        "title": "Answering any interview question: three vital steps to success",
         "publisher": "YouTube",
-        "url": "https://youtu.be/KdXxGicdFe0",
+        "url": "https://www.youtube.com/watch?v=vlWyd-NjqQs",
         "publication_ready": true
       },
       {
@@ -175,11 +206,19 @@
         "publication_ready": true
       },
       {
-        "id": "kombistek-video-improve",
+        "id": "kombistek-video-story",
         "kind": "video",
-        "title": "How to improve your business communication",
+        "title": "The secret structure of great talks",
         "publisher": "YouTube",
-        "url": "https://www.youtube.com/watch?v=SSgOiUNxlOA",
+        "url": "https://www.youtube.com/watch?v=1nYFpuc2Umk",
+        "publication_ready": true
+      },
+      {
+        "id": "kombistek-video-feedback",
+        "kind": "video",
+        "title": "The secret to giving great feedback",
+        "publisher": "YouTube",
+        "url": "https://www.youtube.com/watch?v=wtl5UrrgU8c",
         "publication_ready": true
       }
     ]
@@ -200,7 +239,7 @@
         "slide_file_titles": [],
         "slide_numbers_by_key": {},
         "question_codes": [],
-        "provenance": "BRP and schedule; local lecture material is recorded as an unpublished pointer.",
+        "provenance": "BRP and schedule. Local lecture material is recorded as an unpublished pointer.",
         "location_label": "Kombistek course archive",
         "publication_ready": false,
         "material_keys": [
@@ -274,6 +313,14 @@
             "url": "https://www.youtube.com/watch?v=qFWsTsvJ8Xw",
             "note": "Use the video as a short introduction to the course theme.",
             "publication_ready": true
+          },
+          {
+            "id": "kombistek-w01-rec-miscommunication",
+            "title": "How miscommunication happens (and how to avoid it)",
+            "bibliography_id": "kombistek-video-miscommunication",
+            "url": "https://www.youtube.com/watch?v=gCfzeONu3Mo",
+            "note": "See the communication model animated and learn where messages get lost.",
+            "publication_ready": true
           }
         ],
         "materials": [
@@ -301,7 +348,7 @@
         "slide_file_titles": [],
         "slide_numbers_by_key": {},
         "question_codes": [],
-        "provenance": "BRP and schedule; local lecture material is recorded as an unpublished pointer.",
+        "provenance": "BRP and schedule. Local lecture material is recorded as an unpublished pointer.",
         "location_label": "Kombistek course archive",
         "publication_ready": false,
         "material_keys": [
@@ -361,10 +408,18 @@
         "recommended": [
           {
             "id": "kombistek-w02-rec-planning",
-            "title": "Planning business messages",
+            "title": "How to plan written and spoken messages",
             "bibliography_id": "kombistek-video-planning",
-            "url": "https://www.youtube.com/watch?v=L-L6n7bjo0Y",
-            "note": "Reinforce the planning stage with a short lecture.",
+            "url": "https://www.youtube.com/watch?v=6Rf5eLQ1wsc",
+            "note": "Reinforce the planning stage with a lesson from Alanis Business Academy.",
+            "publication_ready": true
+          },
+          {
+            "id": "kombistek-w02-rec-invention",
+            "title": "Invention: starting the writing process",
+            "bibliography_id": "purdue-owl",
+            "url": "https://owl.purdue.edu/owl/general_writing/the_writing_process/invention_starting_the_writing_process.html",
+            "note": "Use prewriting questions and strategies to turn a vague assignment into a plan.",
             "publication_ready": true
           }
         ],
@@ -393,7 +448,7 @@
         "slide_file_titles": [],
         "slide_numbers_by_key": {},
         "question_codes": [],
-        "provenance": "BRP and schedule; quiz week, writing-process topic retained.",
+        "provenance": "BRP and schedule. Quiz week, writing-process topic retained.",
         "location_label": "Kombistek course archive",
         "publication_ready": false,
         "material_keys": [
@@ -458,6 +513,22 @@
             "url": "https://www.youtube.com/watch?v=TYRFa8mc-lw",
             "note": "Review the completing stage before the first graded message.",
             "publication_ready": true
+          },
+          {
+            "id": "kombistek-w03-rec-clarity",
+            "title": "Revising for concision and clarity",
+            "bibliography_id": "purdue-owl",
+            "url": "https://owl.purdue.edu/owl/subject_specific_writing/professional_technical_writing/revision_in_business_writing/revising_for_clarity.html",
+            "note": "Cut wordy phrasing and tighten sentences before you proofread.",
+            "publication_ready": true
+          },
+          {
+            "id": "kombistek-w03-rec-proofreading",
+            "title": "Finding common errors",
+            "bibliography_id": "purdue-owl",
+            "url": "https://owl.purdue.edu/owl/general_writing/the_writing_process/proofreading/proofreading_for_errors.html",
+            "note": "Check the draft for common grammar and punctuation errors.",
+            "publication_ready": true
           }
         ],
         "materials": [
@@ -485,7 +556,7 @@
         "slide_file_titles": [],
         "slide_numbers_by_key": {},
         "question_codes": [],
-        "provenance": "BRP and schedule; guest-lecture week, audience topic retained.",
+        "provenance": "BRP and schedule. Guest-lecture week, audience topic retained.",
         "location_label": "Kombistek course archive",
         "publication_ready": false,
         "material_keys": [
@@ -545,10 +616,18 @@
         "recommended": [
           {
             "id": "kombistek-w04-rec-verbal",
-            "title": "Verbal and non-verbal communication",
+            "title": "Verbal and nonverbal communication",
             "bibliography_id": "kombistek-video-verbal",
-            "url": "https://www.youtube.com/watch?v=Nhg1_6NdDfo",
-            "note": "Connect audience analysis with verbal and non-verbal signals.",
+            "url": "https://www.youtube.com/watch?v=wOhLMEKLTKE",
+            "note": "See how word choice and body language shape the message an audience receives.",
+            "publication_ready": true
+          },
+          {
+            "id": "kombistek-w04-rec-audience",
+            "title": "Audience analysis overview",
+            "bibliography_id": "purdue-owl",
+            "url": "https://owl.purdue.edu/owl/subject_specific_writing/professional_technical_writing/audience_analysis/index.html",
+            "note": "Profile readers by knowledge, needs, and stake before choosing a message strategy.",
             "publication_ready": true
           }
         ],
@@ -577,7 +656,7 @@
         "slide_file_titles": [],
         "slide_numbers_by_key": {},
         "question_codes": [],
-        "provenance": "BRP and schedule; local lecture material is recorded as an unpublished pointer.",
+        "provenance": "BRP and schedule. Local lecture material is recorded as an unpublished pointer.",
         "location_label": "Kombistek course archive",
         "publication_ready": false,
         "material_keys": [
@@ -649,7 +728,15 @@
             "title": "How to use social media for business",
             "bibliography_id": "kombistek-video-social",
             "url": "https://www.youtube.com/watch?v=rKtijMCqmvM",
-            "note": "Review professional social media use before the visual assignment.",
+            "note": "Review how businesses use social media for marketing.",
+            "publication_ready": true
+          },
+          {
+            "id": "kombistek-w05-rec-illustrating",
+            "title": "Illustrating",
+            "bibliography_id": "google-tech-writing",
+            "url": "https://developers.google.com/tech-writing/two/illustrations",
+            "note": "Choose figures that carry meaning and keep labels simple and consistent.",
             "publication_ready": true
           }
         ],
@@ -678,7 +765,7 @@
         "slide_file_titles": [],
         "slide_numbers_by_key": {},
         "question_codes": [],
-        "provenance": "BRP and schedule; local lecture material is recorded as an unpublished pointer.",
+        "provenance": "BRP and schedule. Local lecture material is recorded as an unpublished pointer.",
         "location_label": "Kombistek course archive",
         "publication_ready": false,
         "material_keys": [
@@ -743,6 +830,14 @@
             "url": "https://www.youtube.com/watch?v=amJZXjxnhTI",
             "note": "Use the email checklist before the brief message assignment.",
             "publication_ready": true
+          },
+          {
+            "id": "kombistek-w06-rec-memo",
+            "title": "Parts of a memo",
+            "bibliography_id": "purdue-owl",
+            "url": "https://owl.purdue.edu/owl/subject_specific_writing/professional_technical_writing/memos/parts_of_a_memo.html",
+            "note": "Compare the memo header and structure with the email you already studied.",
+            "publication_ready": true
           }
         ],
         "materials": [
@@ -770,7 +865,7 @@
         "slide_file_titles": [],
         "slide_numbers_by_key": {},
         "question_codes": [],
-        "provenance": "BRP and schedule; quiz week, message-strategy topic retained.",
+        "provenance": "BRP and schedule. Quiz week, message-strategy topic retained.",
         "location_label": "Kombistek course archive",
         "publication_ready": false,
         "material_keys": [
@@ -835,6 +930,22 @@
             "url": "https://www.youtube.com/watch?v=3tdCt2cJxco",
             "note": "Compare persuasive techniques before the message assignment.",
             "publication_ready": true
+          },
+          {
+            "id": "kombistek-w07-rec-positives",
+            "title": "Accentuating the positives",
+            "bibliography_id": "purdue-owl",
+            "url": "https://owl.purdue.edu/owl/subject_specific_writing/professional_technical_writing/accentuating_the_positives.html",
+            "note": "Word a negative message so the reader keeps a clear next step.",
+            "publication_ready": true
+          },
+          {
+            "id": "kombistek-w07-rec-rhetoric",
+            "title": "Using rhetorical strategies for persuasion",
+            "bibliography_id": "purdue-owl",
+            "url": "https://owl.purdue.edu/owl/general_writing/academic_writing/establishing_arguments/rhetorical_strategies.html",
+            "note": "Review ethos, pathos, and logos before analyzing a persuasive message.",
+            "publication_ready": true
           }
         ],
         "materials": [
@@ -862,7 +973,7 @@
         "slide_file_titles": [],
         "slide_numbers_by_key": {},
         "question_codes": [],
-        "provenance": "BRP and schedule; local lecture material is recorded as an unpublished pointer.",
+        "provenance": "BRP and schedule. Local lecture material is recorded as an unpublished pointer.",
         "location_label": "Kombistek course archive",
         "publication_ready": false,
         "material_keys": [
@@ -922,10 +1033,26 @@
         "recommended": [
           {
             "id": "kombistek-w09-rec-finding",
-            "title": "Finding, evaluating, and processing information",
+            "title": "Finding and evaluating sources",
             "bibliography_id": "kombistek-video-research",
             "url": "https://youtu.be/6aQngN8ml9o",
             "note": "Use the video as a walkthrough before the analytical report.",
+            "publication_ready": true
+          },
+          {
+            "id": "kombistek-w09-rec-evaluating",
+            "title": "Evaluating sources: general guidelines",
+            "bibliography_id": "saylor-bcs",
+            "url": "https://saylordotorg.github.io/text_business-communication-for-success/s09-04-ethics-plagiarism-and-reliable.html",
+            "note": "Apply a checklist for authority, accuracy, and currency.",
+            "publication_ready": true
+          },
+          {
+            "id": "kombistek-w09-rec-search",
+            "title": "Searching with a search engine",
+            "bibliography_id": "google-search-help",
+            "url": "https://support.google.com/websearch/answer/2466433",
+            "note": "Narrow a broad topic with modifiers before you search.",
             "publication_ready": true
           }
         ],
@@ -954,7 +1081,7 @@
         "slide_file_titles": [],
         "slide_numbers_by_key": {},
         "question_codes": [],
-        "provenance": "BRP and schedule; local lecture material is recorded as an unpublished pointer.",
+        "provenance": "BRP and schedule. Local lecture material is recorded as an unpublished pointer.",
         "location_label": "Kombistek course archive",
         "publication_ready": false,
         "material_keys": [
@@ -990,10 +1117,10 @@
           },
           {
             "id": "kombistek-w10-read-tech-writing",
-            "title": "Organizing technical documents",
+            "title": "Organizing large documents",
             "bibliography_id": "google-tech-writing",
-            "locator": "Technical Writing Two",
-            "url": "https://developers.google.com/tech-writing/two",
+            "locator": "Organizing large docs",
+            "url": "https://developers.google.com/tech-writing/two/large-docs",
             "note": "Apply document organization and drafting guidance to the report.",
             "publication_ready": true
           }
@@ -1026,7 +1153,23 @@
             "title": "Writing proposals",
             "bibliography_id": "kombistek-video-reports",
             "url": "https://youtu.be/moJNIbsjgI4",
-            "note": "Focus on proposal structure; pair it with the report reading.",
+            "note": "Focus on proposal structure and pair it with the report reading.",
+            "publication_ready": true
+          },
+          {
+            "id": "kombistek-w10-rec-documents",
+            "title": "Documents",
+            "bibliography_id": "google-tech-writing",
+            "url": "https://developers.google.com/tech-writing/one/documents",
+            "note": "Plan a document's scope and section order before drafting the report.",
+            "publication_ready": true
+          },
+          {
+            "id": "kombistek-w10-rec-abstracts",
+            "title": "Writing report abstracts",
+            "bibliography_id": "purdue-owl",
+            "url": "https://owl.purdue.edu/owl/subject_specific_writing/professional_technical_writing/technical_reports_and_report_abstracts/index.html",
+            "note": "Compare informational and descriptive abstracts before writing yours.",
             "publication_ready": true
           }
         ],
@@ -1055,7 +1198,7 @@
         "slide_file_titles": [],
         "slide_numbers_by_key": {},
         "question_codes": [],
-        "provenance": "BRP and schedule; local lecture material is recorded as an unpublished pointer.",
+        "provenance": "BRP and schedule. Local lecture material is recorded as an unpublished pointer.",
         "location_label": "Kombistek course archive",
         "publication_ready": false,
         "material_keys": [
@@ -1086,7 +1229,7 @@
             "bibliography_id": "saylor-bcs",
             "locator": "Chapter 12, Sections 12.4-12.6",
             "url": "https://saylordotorg.github.io/text_business-communication-for-success/s16-organization-and-outlines.html",
-            "note": "Build an outline that fits the rhetorical situation.",
+            "note": "Build an outline with organizing principles and transitions.",
             "publication_ready": true
           },
           {
@@ -1129,6 +1272,14 @@
             "url": "https://youtu.be/BuB7IhWZnJs",
             "note": "Use the examples to plan the presentation.",
             "publication_ready": true
+          },
+          {
+            "id": "kombistek-w11-rec-speaking-guide",
+            "title": "Delivering a presentation",
+            "bibliography_id": "tamu-writing-center",
+            "url": "https://writingcenter.tamu.edu/guides/resources/delivering-presentation.html",
+            "note": "Adapt space, voice, and slides to the room before you present.",
+            "publication_ready": true
           }
         ],
         "materials": [
@@ -1156,7 +1307,7 @@
         "slide_file_titles": [],
         "slide_numbers_by_key": {},
         "question_codes": [],
-        "provenance": "BRP and schedule; local lecture material is recorded as an unpublished pointer.",
+        "provenance": "BRP and schedule. Local lecture material is recorded as an unpublished pointer.",
         "location_label": "Kombistek course archive",
         "publication_ready": false,
         "material_keys": [
@@ -1187,7 +1338,7 @@
             "bibliography_id": "purdue-owl",
             "locator": "Resumes and CVs",
             "url": "https://owl.purdue.edu/owl/job_search_writing/resumes_and_vitas/index.html",
-            "note": "Compare resume and CV expectations before drafting.",
+            "note": "Browse the resume and CV resources before drafting.",
             "publication_ready": true
           }
         ],
@@ -1216,10 +1367,26 @@
         "recommended": [
           {
             "id": "kombistek-w12-rec-careers",
-            "title": "Building careers and writing resumes",
+            "title": "How to write a powerful CV",
             "bibliography_id": "kombistek-video-careers",
             "url": "https://youtu.be/uG2aEh5xBJE",
-            "note": "Connect the resume to the wider job search.",
+            "note": "Connect the CV to the wider job search.",
+            "publication_ready": true
+          },
+          {
+            "id": "kombistek-w12-rec-cover-letter",
+            "title": "Quick content tips for cover letters",
+            "bibliography_id": "purdue-owl",
+            "url": "https://owl.purdue.edu/owl/job_search_writing/job_search_letters/cover_letters_1_quick_tips/quick_content_tips.html",
+            "note": "Match each cover letter paragraph to the employer's needs.",
+            "publication_ready": true
+          },
+          {
+            "id": "kombistek-w12-rec-thank-you",
+            "title": "Thank you letters",
+            "bibliography_id": "purdue-owl",
+            "url": "https://owl.purdue.edu/owl/job_search_writing/job_search_letters/letters_concerning_employment/thank_you_letters.html",
+            "note": "Thank references and placement contacts who helped with your job search.",
             "publication_ready": true
           }
         ],
@@ -1248,7 +1415,7 @@
         "slide_file_titles": [],
         "slide_numbers_by_key": {},
         "question_codes": [],
-        "provenance": "BRP and schedule; quiz and review week, CV topic retained.",
+        "provenance": "BRP and schedule. Quiz and review week, CV topic retained.",
         "location_label": "Kombistek course archive",
         "publication_ready": false,
         "material_keys": [
@@ -1301,17 +1468,25 @@
             "bibliography_id": "purdue-owl",
             "locator": "Sample Resumes",
             "url": "https://owl.purdue.edu/owl/job_search_writing/resumes_and_vitas/sample_resumes/index.html",
-            "note": "Compare sample resumes and identify effective choices.",
+            "note": "Browse the sample resumes and identify effective choices.",
             "publication_ready": true
           }
         ],
         "recommended": [
           {
             "id": "kombistek-w13-rec-interviewing",
-            "title": "Applying and interviewing for employment",
+            "title": "Answering any interview question: three vital steps to success",
             "bibliography_id": "kombistek-video-interviews",
-            "url": "https://youtu.be/KdXxGicdFe0",
-            "note": "Review the interview sequence before the mock interview.",
+            "url": "https://www.youtube.com/watch?v=vlWyd-NjqQs",
+            "note": "Plan answers with the STAR method before the mock interview.",
+            "publication_ready": true
+          },
+          {
+            "id": "kombistek-w13-rec-interview-prep",
+            "title": "Preparing for a job interview",
+            "bibliography_id": "purdue-owl",
+            "url": "https://owl.purdue.edu/owl/job_search_writing/skilled_labor_job_search_resources/interviews/interviews_part_1.html",
+            "note": "Research the employer and rehearse answers before the interview.",
             "publication_ready": true
           }
         ],
@@ -1405,6 +1580,14 @@
             "url": "https://www.youtube.com/watch?v=Iwpi1Lm6dFo",
             "note": "Use the talk to improve slide design and delivery.",
             "publication_ready": true
+          },
+          {
+            "id": "kombistek-w14-rec-story",
+            "title": "The secret structure of great talks",
+            "bibliography_id": "kombistek-video-story",
+            "url": "https://www.youtube.com/watch?v=1nYFpuc2Umk",
+            "note": "Study the sparkline structure before you frame the proposal story.",
+            "publication_ready": true
           }
         ],
         "materials": [
@@ -1463,7 +1646,7 @@
             "bibliography_id": "saylor-bcs",
             "locator": "Chapter 7, Section 7.4",
             "url": "https://saylordotorg.github.io/text_business-communication-for-success/s11-04-evaluating-the-work-of-others.html",
-            "note": "Apply a fair evaluation framework to a peer presentation.",
+            "note": "Apply the five evaluation steps to a peer's work.",
             "publication_ready": true
           }
         ],
@@ -1485,17 +1668,25 @@
             "bibliography_id": "saylor-bcs",
             "locator": "Section 7.4 Exercises",
             "url": "https://saylordotorg.github.io/text_business-communication-for-success/s11-04-evaluating-the-work-of-others.html",
-            "note": "Evaluate a peer presentation against clear criteria.",
+            "note": "Evaluate a peer's work against clear criteria.",
             "publication_ready": true
           }
         ],
         "recommended": [
           {
-            "id": "kombistek-w15-rec-improve",
-            "title": "How to improve your business communication",
-            "bibliography_id": "kombistek-video-improve",
-            "url": "https://www.youtube.com/watch?v=SSgOiUNxlOA",
-            "note": "Close the course with a reflection on communication habits.",
+            "id": "kombistek-w15-rec-feedback",
+            "title": "The secret to giving great feedback",
+            "bibliography_id": "kombistek-video-feedback",
+            "url": "https://www.youtube.com/watch?v=wtl5UrrgU8c",
+            "note": "See a short method for making criticism specific and easy to act on.",
+            "publication_ready": true
+          },
+          {
+            "id": "kombistek-w15-rec-peer-review",
+            "title": "Giving feedback for peer review",
+            "bibliography_id": "purdue-owl",
+            "url": "https://owl.purdue.edu/owl/general_writing/the_writing_process/feedback/giving%20feedback_peer%20review.html",
+            "note": "Use the peer review questions to make feedback specific and actionable.",
             "publication_ready": true
           }
         ],

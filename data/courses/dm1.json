@@ -32,6 +32,7 @@
         "authors": [
           "P. D. Magnus",
           "Tim Button",
+          "Aaron Thomas-Bolduc",
           "Robert Trueman",
           "Richard Zach"
         ],
@@ -63,6 +64,52 @@
         "year": 2025,
         "publisher": "Open Math Books",
         "url": "https://discrete.openmathbooks.org/dmoi4.html",
+        "publication_ready": true
+      },
+      {
+        "id": "trevtutor",
+        "kind": "video",
+        "title": "Discrete Mathematics 1 video lessons",
+        "authors": [
+          "TrevTutor"
+        ],
+        "publisher": "YouTube",
+        "url": "https://www.youtube.com/@Trevtutor",
+        "publication_ready": true
+      },
+      {
+        "id": "kimberly-brehm",
+        "kind": "video",
+        "title": "Discrete Math I video lectures",
+        "authors": [
+          "Kimberly Brehm"
+        ],
+        "publisher": "SawFin Mathematics (YouTube)",
+        "url": "https://www.youtube.com/@SawFinMathematics",
+        "publication_ready": true
+      },
+      {
+        "id": "dr-trefor-bazett",
+        "kind": "video",
+        "title": "Dr. Trefor Bazett mathematics video lessons",
+        "authors": [
+          "Trefor Bazett"
+        ],
+        "publisher": "YouTube",
+        "url": "https://www.youtube.com/@DrTrefor",
+        "publication_ready": true
+      },
+      {
+        "id": "book-of-proof",
+        "kind": "open_textbook",
+        "title": "Book of Proof",
+        "authors": [
+          "Richard Hammack"
+        ],
+        "edition": "Third edition",
+        "year": 2018,
+        "publisher": "Richard Hammack",
+        "url": "https://richardhammack.github.io/BookOfProof/",
         "publication_ready": true
       }
     ],
@@ -162,7 +209,7 @@
             "id": "dm1-w01-read-forallx-truth-tables",
             "title": "Complete truth tables and grouping",
             "bibliography_id": "forallx-calgary",
-            "locator": "Chapter 11, sections 11.1-11.4",
+            "locator": "Chapter 11, sections 11.1-11.3",
             "url": "https://forallx.openlogicproject.org/html/Ch11.html",
             "note": "Practice reading nested formulas without losing grouping",
             "publication_ready": true
@@ -192,11 +239,19 @@
         ],
         "recommended": [
           {
-            "id": "dm1-w01-rec-forallx-connective-solutions",
-            "title": "Compare connective symbolizations with selected solutions",
+            "id": "dm1-w01-rec-forallx-truth-table-solutions",
+            "title": "Check complete truth-table solutions",
             "bibliography_id": "forallx-calgary",
-            "url": "https://forallx.openlogicproject.org/html/A5.html",
-            "note": "Use worked answers as feedback after attempting Chapter 5",
+            "url": "https://forallx.openlogicproject.org/html/A11.html",
+            "note": "Compare row-by-row truth tables after attempting Chapter 11",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w01-rec-trevtutor-truth-tables",
+            "title": "Watch truth tables built connective by connective",
+            "bibliography_id": "trevtutor",
+            "url": "https://www.youtube.com/watch?v=UiGu57JzLkE",
+            "note": "See each connective's table constructed before they are combined into a formula",
             "publication_ready": true
           }
         ],
@@ -308,11 +363,19 @@
         ],
         "recommended": [
           {
-            "id": "dm1-w02-rec-mit-proof-model",
-            "title": "Watch an instructor model logical problem solving",
-            "bibliography_id": "mit-6-042j-f10",
-            "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-1-introduction-and-proofs/",
-            "note": "See how an instructor turns logical constraints into a proof",
+            "id": "dm1-w02-rec-brehm-logic-circuits",
+            "title": "Translate propositions into logic circuits",
+            "bibliography_id": "kimberly-brehm",
+            "url": "https://www.youtube.com/watch?v=iyHXkQIbOUI",
+            "note": "Connect Boolean connectives to gates and circuit diagrams",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w02-rec-brehm-logic-puzzles",
+            "title": "Apply propositional logic to a logic puzzle",
+            "bibliography_id": "kimberly-brehm",
+            "url": "https://www.youtube.com/watch?v=N2YHianzseI",
+            "note": "See truth tables used to eliminate possibilities in a puzzle",
             "publication_ready": true
           }
         ],
@@ -427,6 +490,14 @@
             "bibliography_id": "forallx-calgary",
             "url": "https://forallx.openlogicproject.org/html/A12.html",
             "note": "Compare classifications and counterexamples after practice",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w02-sat-rec-trevtutor-truth-table-proofs",
+            "title": "Prove logical equivalence with truth tables",
+            "bibliography_id": "trevtutor",
+            "url": "https://www.youtube.com/watch?v=9fX6n0_MDic",
+            "note": "Work through side-by-side tables that establish equivalence",
             "publication_ready": true
           }
         ],
@@ -564,6 +635,14 @@
             "url": "https://forallx.openlogicproject.org/html/A24.html",
             "note": "Use official worked solutions to diagnose translation errors",
             "publication_ready": true
+          },
+          {
+            "id": "dm1-w03-rec-trevtutor-predicates",
+            "title": "Watch predicates and quantifier negation explained",
+            "bibliography_id": "trevtutor",
+            "url": "https://www.youtube.com/watch?v=gyoqX0W-NH4",
+            "note": "See universal and existential claims translated and negated",
+            "publication_ready": true
           }
         ],
         "materials": [
@@ -656,7 +735,7 @@
             "id": "dm1-w03-neg-read-forallx-conversion",
             "title": "Conversion of quantifiers",
             "bibliography_id": "forallx-calgary",
-            "locator": "Chapter 38, sections 38.1-38.3",
+            "locator": "Chapter 38, Conversion of quantifiers",
             "url": "https://forallx.openlogicproject.org/html/Ch38.html",
             "note": "Connect quantifier movement with formal derivations",
             "publication_ready": true
@@ -691,6 +770,14 @@
             "bibliography_id": "forallx-calgary",
             "url": "https://forallx.openlogicproject.org/html/A38.html",
             "note": "Check the justification for each quantifier step",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w03-neg-rec-trefor-negating-quantifiers",
+            "title": "Negate universal and existential statements",
+            "bibliography_id": "dr-trefor-bazett",
+            "url": "https://www.youtube.com/watch?v=q1rKFGSiZE8",
+            "note": "See the dual-quantifier rules applied to worked examples",
             "publication_ready": true
           }
         ],
@@ -829,6 +916,14 @@
             "bibliography_id": "forallx-calgary",
             "url": "https://forallx.openlogicproject.org/html/A25.html",
             "note": "Compare variable choices and quantifier scope after practice",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w04-rec-brehm-nested-quantifiers",
+            "title": "Work through nested quantifiers and their negations",
+            "bibliography_id": "kimberly-brehm",
+            "url": "https://www.youtube.com/watch?v=Jth7m3j8uGA",
+            "note": "Translate statements with several quantifiers and negate them in order",
             "publication_ready": true
           }
         ],
@@ -973,6 +1068,22 @@
             "url": "https://forallx.openlogicproject.org/html/A17.html",
             "note": "Compare line-by-line rule citations with official solutions",
             "publication_ready": true
+          },
+          {
+            "id": "dm1-w05-rec-trevtutor-inference",
+            "title": "Watch inference rules applied to arguments",
+            "bibliography_id": "trevtutor",
+            "url": "https://www.youtube.com/watch?v=8DW0K3mnc-0",
+            "note": "See each rule used to justify a step in a validity check",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w05-rec-book-of-proof-inference",
+            "title": "Read concise notes on logical inference",
+            "bibliography_id": "book-of-proof",
+            "url": "https://richardhammack.github.io/BookOfProof/Main.pdf#page=75",
+            "note": "Review the inference rules with short examples and exercises",
+            "publication_ready": true
           }
         ],
         "materials": [
@@ -1111,6 +1222,22 @@
             "bibliography_id": "mit-6-042j-f10",
             "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-1-introduction-and-proofs/",
             "note": "Focus on how assumptions are opened and the conclusion is reached",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w06-rec-trevtutor-contradiction",
+            "title": "Watch a proof by contradiction unfold",
+            "bibliography_id": "trevtutor",
+            "url": "https://www.youtube.com/watch?v=sRDwsfNDXak",
+            "note": "See the assumption opened and the impossible conclusion derived",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w06-rec-book-of-proof-proof-methods",
+            "title": "Read chapters on direct, contrapositive, and contradiction proofs",
+            "bibliography_id": "book-of-proof",
+            "url": "https://richardhammack.github.io/BookOfProof/Main.pdf#page=125",
+            "note": "Follow worked proofs with exercises for all three methods",
             "publication_ready": true
           }
         ],
@@ -1269,6 +1396,22 @@
             "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-1-introduction-and-proofs/",
             "note": "Focus on why each case or contradiction is introduced",
             "publication_ready": true
+          },
+          {
+            "id": "dm1-w07-rec-trevtutor-case-examples",
+            "title": "Watch case proofs worked out",
+            "bibliography_id": "trevtutor",
+            "url": "https://www.youtube.com/watch?v=QjvQQMaoKyQ",
+            "note": "Compare when cases are necessary with when a direct proof is shorter",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w07-rec-book-of-proof-strategies",
+            "title": "Read about iff, existence, and uniqueness proofs",
+            "bibliography_id": "book-of-proof",
+            "url": "https://richardhammack.github.io/BookOfProof/Main.pdf#page=159",
+            "note": "Use the chapter checklists when planning non-conditional proofs",
+            "publication_ready": true
           }
         ],
         "materials": [
@@ -1404,6 +1547,22 @@
             "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/38ca8d7baeedd6aa476010a0cbd041d0_MIT6_042JF10_chap02.pdf",
             "note": "Read Chapter 2, section 2.6 to learn mutual-inclusion proofs",
             "publication_ready": true
+          },
+          {
+            "id": "dm1-w09-rec-trevtutor-sets",
+            "title": "Watch a visual introduction to sets",
+            "bibliography_id": "trevtutor",
+            "url": "https://www.youtube.com/watch?v=tyDKR4FG3Yw",
+            "note": "See set notation and membership worked on concrete collections",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w09-rec-trevtutor-set-operations",
+            "title": "Watch union, intersection, and difference worked",
+            "bibliography_id": "trevtutor",
+            "url": "https://www.youtube.com/watch?v=4TlCToZZ5gA",
+            "note": "Follow each operation on concrete sets before proving identities",
+            "publication_ready": true
           }
         ],
         "materials": [
@@ -1475,7 +1634,7 @@
         "exercises": [
           {
             "id": "dm1-w10-set-cont-ex-olp-power-sets",
-            "title": "Power-set cardinality and products",
+            "title": "Power-set cardinality",
             "kind": "practice_set",
             "bibliography_id": "open-logic-sfr",
             "locator": "Sets, Problems set.2-set.3",
@@ -1501,6 +1660,22 @@
             "bibliography_id": "open-logic-sfr",
             "url": "https://builds.openlogicproject.org/content/sets-functions-relations/sets/russells-paradox.pdf",
             "note": "Use Russell's paradox to understand why set formation needs care",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w10-set-cont-rec-trevtutor-power-sets",
+            "title": "Watch subsets and power sets enumerated",
+            "bibliography_id": "trevtutor",
+            "url": "https://www.youtube.com/watch?v=H5D6EAezsXQ",
+            "note": "See why a set with n elements has 2^n subsets",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w10-set-cont-rec-trevtutor-cartesian",
+            "title": "Watch ordered pairs and Cartesian products",
+            "bibliography_id": "trevtutor",
+            "url": "https://www.youtube.com/watch?v=NnEkVooAsxk",
+            "note": "See how products of sets build tuples and their cardinalities",
             "publication_ready": true
           }
         ],
@@ -1623,6 +1798,22 @@
             "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-11-relations-partial-orders-and-scheduling/",
             "note": "See relation properties used in a concrete scheduling model",
             "publication_ready": true
+          },
+          {
+            "id": "dm1-w10-rel-rec-trevtutor-relations",
+            "title": "Watch relations represented as sets and graphs",
+            "bibliography_id": "trevtutor",
+            "url": "https://www.youtube.com/watch?v=FI6j5QZNVx0",
+            "note": "See relation properties demonstrated on small examples",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w10-rel-rec-trevtutor-injective-surjective",
+            "title": "Watch injective, surjective, and bijective functions compared",
+            "bibliography_id": "trevtutor",
+            "url": "https://www.youtube.com/watch?v=bZred_Ksz2k",
+            "note": "Classify mappings from their arrow diagrams",
+            "publication_ready": true
           }
         ],
         "materials": [
@@ -1739,6 +1930,22 @@
             "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/b6c5cecb1804b69a6ad12245303f2af3_MIT6_042JF10_rec14_sol.pdf",
             "note": "Check characteristic roots and initial-condition handling",
             "publication_ready": true
+          },
+          {
+            "id": "dm1-w10-seq-rec-brehm-summation-notation",
+            "title": "Watch sigma notation written and evaluated",
+            "bibliography_id": "kimberly-brehm",
+            "url": "https://www.youtube.com/watch?v=w9zIex42wnY",
+            "note": "Translate expanded sums into sigma form and back",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w10-seq-rec-trevtutor-recurrences",
+            "title": "Watch recurrence relations set up",
+            "bibliography_id": "trevtutor",
+            "url": "https://www.youtube.com/watch?v=eAaP4XaB8hM",
+            "note": "Turn recursive descriptions into formal recurrence relations",
+            "publication_ready": true
           }
         ],
         "materials": [
@@ -1841,6 +2048,14 @@
             "bibliography_id": "open-logic-sfr",
             "url": "https://builds.openlogicproject.org/content/sets-functions-relations/infinite/hilberts-hotel.pdf",
             "note": "Use a hotel model to visualize surprising infinite-set bijections",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w11-count-rec-trevtutor-countable",
+            "title": "Watch countable and uncountable sets distinguished",
+            "bibliography_id": "trevtutor",
+            "url": "https://www.youtube.com/watch?v=Z_Rr4d-3fFY",
+            "note": "See explicit enumerations followed by a diagonal uncountability argument",
             "publication_ready": true
           }
         ],
@@ -1953,6 +2168,22 @@
             "bibliography_id": "mit-6-042j-f10",
             "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-2-induction/",
             "note": "See the instructor motivate and structure the inductive step",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w11-ind-rec-trevtutor-induction",
+            "title": "Watch an induction proof built from base case to step",
+            "bibliography_id": "trevtutor",
+            "url": "https://www.youtube.com/watch?v=Tm2PJPvAULs",
+            "note": "See the induction hypothesis used to bridge to the next case",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w11-ind-rec-book-of-proof-induction",
+            "title": "Read a chapter on induction proofs",
+            "bibliography_id": "book-of-proof",
+            "url": "https://richardhammack.github.io/BookOfProof/Main.pdf#page=194",
+            "note": "Compare the proof template with worked sum and divisibility examples",
             "publication_ready": true
           }
         ],
@@ -2113,6 +2344,22 @@
             "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-3-strong-induction/",
             "note": "Compare strong induction with ordinary induction on concrete claims",
             "publication_ready": true
+          },
+          {
+            "id": "dm1-w12-strong-rec-brehm-strong-induction",
+            "title": "Watch strong induction proved and applied",
+            "bibliography_id": "kimberly-brehm",
+            "url": "https://www.youtube.com/watch?v=-vJhahLdmLI",
+            "note": "See why several base cases and a wider hypothesis are needed",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w12-strong-rec-book-of-proof-strong-induction",
+            "title": "Read about strong induction and smallest counterexample",
+            "bibliography_id": "book-of-proof",
+            "url": "https://richardhammack.github.io/BookOfProof/Main.pdf#page=199",
+            "note": "Compare strong induction with the smallest-counterexample method",
+            "publication_ready": true
           }
         ],
         "materials": [
@@ -2231,6 +2478,14 @@
             "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-16-counting-rules-i/",
             "note": "See bijection and product reasoning developed in lectures",
             "publication_ready": true
+          },
+          {
+            "id": "dm1-w13-count-rec-trevtutor-sum-product",
+            "title": "Watch the sum and product rules compared",
+            "bibliography_id": "trevtutor",
+            "url": "https://www.youtube.com/watch?v=MmzJF2L_5PA",
+            "note": "See how disjoint choices add while independent choices multiply",
+            "publication_ready": true
           }
         ],
         "materials": [
@@ -2335,6 +2590,14 @@
             "bibliography_id": "mit-6-042j-f10",
             "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/a784497ca2bfa98ecb310214329c9b7e_MIT6_042JF10_rec15_sol.pdf",
             "note": "Check the choice of pigeons, holes, and assignment map",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w13-php-rec-trevtutor-pigeonhole",
+            "title": "Watch pigeonhole arguments constructed",
+            "bibliography_id": "trevtutor",
+            "url": "https://www.youtube.com/watch?v=2-mxYrCNX60",
+            "note": "See how to choose pigeons and holes for each claim",
             "publication_ready": true
           }
         ],
@@ -2451,6 +2714,22 @@
             "bibliography_id": "mit-6-042j-f10",
             "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/resources/lecture-17-counting-rules-ii/",
             "note": "See ordered and unordered counts introduced through mappings",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w14-perm-rec-trevtutor-permutations",
+            "title": "Watch factorials and permutations counted",
+            "bibliography_id": "trevtutor",
+            "url": "https://www.youtube.com/watch?v=4Zwo8MBX724",
+            "note": "See the division principle applied to repeated letters",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w14-perm-rec-trevtutor-combinations",
+            "title": "Watch combinations derived from permutations",
+            "bibliography_id": "trevtutor",
+            "url": "https://www.youtube.com/watch?v=kWPj-Q5e9Lo",
+            "note": "See why unordered selections divide out the orderings",
             "publication_ready": true
           }
         ],
@@ -2602,6 +2881,22 @@
             "bibliography_id": "mit-6-042j-f10",
             "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/92126efe49394a8564aa0bf70aea3f37_MIT6_042JF10_rec16_sol.pdf",
             "note": "Compare two-count arguments and identity proofs after practice",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w15-binom-rec-trevtutor-repetition",
+            "title": "Watch combinations with repetition modeled",
+            "bibliography_id": "trevtutor",
+            "url": "https://www.youtube.com/watch?v=ZcSSI6VY1kM",
+            "note": "See stars-and-bars turn into an integer-solution count",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w15-binom-rec-trevtutor-binomial",
+            "title": "Watch the binomial theorem built from Pascal's triangle",
+            "bibliography_id": "trevtutor",
+            "url": "https://www.youtube.com/watch?v=stfqYC13bSY",
+            "note": "See each coefficient read as a count of subsets",
             "publication_ready": true
           }
         ],

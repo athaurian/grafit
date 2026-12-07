@@ -26,7 +26,6 @@
           "Allen B. Downey"
         ],
         "edition": "3rd",
-        "year": 2023,
         "publisher": "Green Tea Press",
         "url": "https://allendowney.github.io/ThinkPython/",
         "publication_ready": true
@@ -76,6 +75,9 @@
         "id": "ddp1-classes-practice",
         "kind": "tool",
         "title": "DDP 1 Classes and Objects practice",
+        "authors": [
+          "ilma-mannix"
+        ],
         "publisher": "Hugging Face",
         "url": "https://huggingface.co/spaces/ilma-mannix/latihan-object-classes",
         "publication_ready": true
@@ -149,6 +151,54 @@
         "edition": "3rd",
         "publisher": "University of California, Berkeley",
         "url": "https://www.composingprograms.com/3ed/",
+        "publication_ready": true
+      },
+      {
+        "id": "w3resource-tkinter",
+        "kind": "website",
+        "title": "Python Tkinter Exercises",
+        "publisher": "w3resource",
+        "url": "https://www.w3resource.com/python-exercises/tkinter/index.php",
+        "publication_ready": true
+      },
+      {
+        "id": "real-python",
+        "kind": "website",
+        "title": "Real Python",
+        "publisher": "Real Python",
+        "url": "https://realpython.com/",
+        "publication_ready": true
+      },
+      {
+        "id": "ddp1-python-tutor",
+        "kind": "tool",
+        "title": "Python Tutor",
+        "publisher": "Python Tutor",
+        "url": "https://pythontutor.com/",
+        "publication_ready": true
+      },
+      {
+        "id": "ddp1-organic-chemistry-tutor",
+        "kind": "video",
+        "title": "The Organic Chemistry Tutor",
+        "publisher": "YouTube",
+        "url": "https://www.youtube.com/@TheOrganicChemistryTutor",
+        "publication_ready": true
+      },
+      {
+        "id": "ddp1-codingbat",
+        "kind": "tool",
+        "title": "CodingBat",
+        "publisher": "CodingBat",
+        "url": "https://codingbat.com/python",
+        "publication_ready": true
+      },
+      {
+        "id": "ddp1-corey-schafer",
+        "kind": "video",
+        "title": "Corey Schafer",
+        "publisher": "YouTube",
+        "url": "https://www.youtube.com/@coreyms",
         "publication_ready": true
       }
     ]
@@ -234,6 +284,14 @@
             "bibliography_id": "python-setup",
             "url": "https://docs.python.org/3/using/index.html",
             "note": "Select the setup page for Windows, macOS, or Unix before the first lab."
+          },
+          {
+            "id": "ddp1-w01-rec-pythontutor",
+            "title": "Step through a first program visually",
+            "publication_ready": true,
+            "bibliography_id": "ddp1-python-tutor",
+            "url": "https://pythontutor.com/",
+            "note": "Run a short script line by line and watch variables change in the visual debugger."
           }
         ],
         "materials": [
@@ -329,6 +387,14 @@
             "bibliography_id": "runestone-fopp",
             "url": "https://runestone.academy/ns/books/published/fopp/SimplePythonData/Reassignment.html#developing-your-mental-model-of-how-python-evaluates",
             "note": "Step through reference diagrams to distinguish assignment from equality."
+          },
+          {
+            "id": "ddp1-w02-rec-number-systems",
+            "title": "Convert between number systems",
+            "publication_ready": true,
+            "bibliography_id": "ddp1-organic-chemistry-tutor",
+            "url": "https://www.youtube.com/watch?v=FFDMzbrEXaE",
+            "note": "Work through decimal, binary, octal, and hexadecimal conversions with the successive division method."
           }
         ],
         "materials": [
@@ -441,6 +507,14 @@
             "bibliography_id": "runestone-fopp",
             "url": "https://runestone.academy/ns/books/published/fopp/Iteration/FlowofExecutionoftheforLoop.html",
             "note": "Use the CodeLens activity to inspect each iteration and loop variable."
+          },
+          {
+            "id": "ddp1-w03-rec-codingbat-logic",
+            "title": "Solve conditional logic puzzles",
+            "publication_ready": true,
+            "bibliography_id": "ddp1-codingbat",
+            "url": "https://codingbat.com/python/Logic-1",
+            "note": "Practice if, else, and boolean expressions with instant feedback on each submission."
           }
         ],
         "materials": [
@@ -503,7 +577,7 @@
             "id": "ddp1-w04-read-python-strings",
             "title": "Strings",
             "bibliography_id": "python-tutorial",
-            "locator": "3.1.2 Strings",
+            "locator": "3.1.2 Text",
             "publication_ready": true,
             "url": "https://docs.python.org/3/tutorial/introduction.html#tut-strings"
           }
@@ -535,7 +609,15 @@
             "publication_ready": true,
             "bibliography_id": "runestone-fopp",
             "url": "https://runestone.academy/ns/books/published/fopp/Sequences/SplitandJoin.html",
-            "note": "Use the animated examples to connect delimiters, lists, and separators."
+            "note": "Use the interactive examples to connect delimiters, lists, and separators."
+          },
+          {
+            "id": "ddp1-w04-rec-corey-strings",
+            "title": "Watch string methods in action",
+            "publication_ready": true,
+            "bibliography_id": "ddp1-corey-schafer",
+            "url": "https://www.youtube.com/watch?v=k9TUPpGqYTo",
+            "note": "Follow worked examples of string formatting and the most useful string methods."
           }
         ],
         "materials": [
@@ -646,6 +728,14 @@
             "bibliography_id": "runestone-fopp",
             "url": "https://runestone.academy/ns/books/published/fopp/Files/With.html",
             "note": "Compare explicit close calls with with blocks for deterministic cleanup."
+          },
+          {
+            "id": "ddp1-w05-rec-realpython-files",
+            "title": "Read and write files with worked examples",
+            "publication_ready": true,
+            "bibliography_id": "real-python",
+            "url": "https://realpython.com/read-write-files-python/",
+            "note": "Compare text and binary modes and see why with blocks close files safely."
           }
         ],
         "materials": [
@@ -727,7 +817,7 @@
             "id": "ddp1-w06-read-python-typing",
             "title": "Support for type hints",
             "bibliography_id": "python-standard-library",
-            "locator": "typing module introduction",
+            "locator": "typing module reference",
             "publication_ready": true,
             "url": "https://docs.python.org/3/library/typing.html"
           }
@@ -760,6 +850,22 @@
             "bibliography_id": "runestone-fopp",
             "url": "https://runestone.academy/ns/books/published/fopp/Functions/FlowofExecutionSummary.html",
             "note": "Trace call and return order before debugging parameter behavior."
+          },
+          {
+            "id": "ddp1-w06-rec-realpython-functions",
+            "title": "Define functions with flexible parameters",
+            "publication_ready": true,
+            "bibliography_id": "real-python",
+            "url": "https://realpython.com/defining-your-own-python-function/",
+            "note": "Compare positional, keyword, default, and variadic parameters before writing your own helpers."
+          },
+          {
+            "id": "ddp1-w06-rec-type-hints",
+            "title": "Annotate functions with type hints",
+            "publication_ready": true,
+            "bibliography_id": "real-python",
+            "url": "https://realpython.com/python-type-checking/",
+            "note": "See how annotations document parameter and return types and how a checker uses them."
           }
         ],
         "materials": [
@@ -825,7 +931,7 @@
             "id": "ddp1-w07-read-python-lists",
             "title": "Lists and tuples",
             "bibliography_id": "python-tutorial",
-            "locator": "3.1.3, 5.1, 5.3",
+            "locator": "5.1, 5.3",
             "publication_ready": true,
             "url": "https://docs.python.org/3/tutorial/datastructures.html"
           }
@@ -857,7 +963,15 @@
             "publication_ready": true,
             "bibliography_id": "runestone-fopp",
             "url": "https://runestone.academy/ns/books/published/fopp/TransformingSequences/Aliasing.html",
-            "note": "Use CodeLens to predict when a mutation changes another variable."
+            "note": "Use the examples and questions to predict when a mutation changes another variable."
+          },
+          {
+            "id": "ddp1-w07-rec-lists-tuples",
+            "title": "Compare lists and tuples",
+            "publication_ready": true,
+            "bibliography_id": "real-python",
+            "url": "https://realpython.com/python-lists-tuples/",
+            "note": "Contrast mutable lists with immutable tuples through indexing, packing, and unpacking examples."
           }
         ],
         "materials": [
@@ -964,6 +1078,14 @@
             "bibliography_id": "runestone-fopp",
             "url": "https://runestone.academy/ns/books/published/fopp/Dictionaries/AccumulatingResultsFromaDictionary.html",
             "note": "Trace how repeated updates build counts and weighted totals."
+          },
+          {
+            "id": "ddp1-w10-rec-sets",
+            "title": "Practice set operations",
+            "publication_ready": true,
+            "bibliography_id": "real-python",
+            "url": "https://realpython.com/python-sets/",
+            "note": "Compare union, intersection, and difference with the operators and methods used in exercises."
           }
         ],
         "materials": [
@@ -1031,7 +1153,7 @@
         ],
         "exercises": [
           {
-            "id": "ddp1-w11-ex-snakify-8",
+            "id": "ddp1-w11-ex-think-python-5",
             "title": "Recursion and stack diagram exercises",
             "kind": "practice_set",
             "bibliography_id": "think-python-3e",
@@ -1057,6 +1179,14 @@
             "bibliography_id": "composing-programs-3e",
             "url": "https://www.composingprograms.com/3ed/recursive-functions#the-anatomy-of-recursive-functions",
             "note": "Step through environment diagrams to connect base cases with return values."
+          },
+          {
+            "id": "ddp1-w11-rec-recursion-guide",
+            "title": "Trace recursive functions step by step",
+            "publication_ready": true,
+            "bibliography_id": "real-python",
+            "url": "https://realpython.com/python-recursion/",
+            "note": "Follow worked examples from countdown to factorial and watch base cases resolve each call."
           }
         ],
         "materials": [
@@ -1150,7 +1280,7 @@
             "title": "Extend and test a Point class",
             "kind": "practice_set",
             "bibliography_id": "runestone-fopp",
-            "locator": "Section 20.17 Exercises 2-3",
+            "locator": "Section 20.17 Exercises 1-2",
             "publication_ready": true,
             "url": "https://runestone.academy/ns/books/published/fopp/Classes/Exercises.html#exercises"
           }
@@ -1162,6 +1292,14 @@
             "publication_ready": true,
             "bibliography_id": "ddp1-mooc",
             "note": "Reinforce class and object terminology through instructor demonstrations."
+          },
+          {
+            "id": "ddp1-w12-rec-oop-guide",
+            "title": "Build classes from scratch",
+            "publication_ready": true,
+            "bibliography_id": "real-python",
+            "url": "https://realpython.com/python3-object-oriented-programming/",
+            "note": "Define, instantiate, and extend a class in one worked example before the lab."
           }
         ],
         "materials": [
@@ -1211,7 +1349,7 @@
       "study": {
         "readings": [
           {
-            "id": "ddp1-w13-read-think-python-16",
+            "id": "ddp1-w13-read-composing-classes",
             "title": "Implementing classes and objects",
             "bibliography_id": "composing-programs-3e",
             "locator": "Chapter 2.6 Implementing Classes and Objects",
@@ -1263,6 +1401,14 @@
             "bibliography_id": "python-standard-library",
             "url": "https://docs.python.org/3/library/dataclasses.html",
             "note": "Compare generated methods with hand-written classes before adding GUI code."
+          },
+          {
+            "id": "ddp1-w13-rec-modules",
+            "title": "Organize code into modules and packages",
+            "publication_ready": true,
+            "bibliography_id": "real-python",
+            "url": "https://realpython.com/python-modules-packages/",
+            "note": "See how the import statement finds modules and how packages group them."
           }
         ],
         "materials": [
@@ -1328,21 +1474,21 @@
         "exercises": [
           {
             "id": "ddp1-w13-gui-ex-tkinter",
-            "title": "Build a simple Tkinter window",
+            "title": "Build a Tkinter window with a label",
             "kind": "practice_set",
-            "bibliography_id": "python-standard-library",
-            "locator": "tkinter",
+            "bibliography_id": "w3resource-tkinter",
+            "locator": "Exercises 1-2",
             "publication_ready": true,
-            "url": "https://docs.python.org/3/library/tkinter.html"
+            "url": "https://www.w3resource.com/python-exercises/tkinter/index-basic.php"
           },
           {
             "id": "ddp1-w13-gui-ex-events",
             "title": "Connect a button to a callback",
             "kind": "practice_set",
-            "bibliography_id": "python-standard-library",
-            "locator": "tkinter",
+            "bibliography_id": "w3resource-tkinter",
+            "locator": "Exercise 2",
             "publication_ready": true,
-            "url": "https://docs.python.org/3/library/tkinter.html"
+            "url": "https://www.w3resource.com/python-exercises/tkinter/tkinter_events_and_event_handling.php"
           }
         ],
         "recommended": [
@@ -1353,6 +1499,14 @@
             "bibliography_id": "python-standard-library",
             "url": "https://docs.python.org/3/library/tkinter.html",
             "note": "Review pack, grid, and place before arranging controls."
+          },
+          {
+            "id": "ddp1-w13-gui-rec-tkinter",
+            "title": "Build a Tkinter app with widgets",
+            "publication_ready": true,
+            "bibliography_id": "real-python",
+            "url": "https://realpython.com/python-gui-tkinter/",
+            "note": "Assemble widgets, layout, and event handlers into a small working application."
           }
         ],
         "materials": [
@@ -1438,7 +1592,7 @@
             "title": "Extend a parent class in a pet simulation",
             "kind": "practice_set",
             "bibliography_id": "runestone-fopp",
-            "locator": "Section 22.7 Exercises 1-5",
+            "locator": "Section 22.7 Exercise 1 (five tasks)",
             "publication_ready": true,
             "url": "https://runestone.academy/ns/books/published/fopp/Inheritance/Exercises.html#exercises"
           }
@@ -1451,6 +1605,14 @@
             "bibliography_id": "composing-programs-3e",
             "url": "https://www.composingprograms.com/3ed/object-oriented-programming",
             "note": "Study attribute-based interfaces to connect duck typing with subclass design."
+          },
+          {
+            "id": "ddp1-w14-rec-inheritance",
+            "title": "Choose between inheritance and composition",
+            "publication_ready": true,
+            "bibliography_id": "real-python",
+            "url": "https://realpython.com/inheritance-composition-python/",
+            "note": "Compare subclassing with composition using the same worked example."
           }
         ],
         "materials": [
@@ -1491,7 +1653,7 @@
       "study": {
         "readings": [
           {
-            "id": "ddp1-w15-read-python-files",
+            "id": "ddp1-w15-read-python-struct",
             "title": "Interpret bytes as packed binary data",
             "bibliography_id": "python-standard-library",
             "locator": "struct module, Format Strings",
@@ -1543,6 +1705,14 @@
             "bibliography_id": "python-standard-library",
             "url": "https://docs.python.org/3/library/contextlib.html#contextlib.AbstractContextManager",
             "note": "Extend with-block cleanup patterns beyond binary file handling."
+          },
+          {
+            "id": "ddp1-w15-rec-exceptions",
+            "title": "Trace exception handling with try, except, and finally",
+            "publication_ready": true,
+            "bibliography_id": "real-python",
+            "url": "https://realpython.com/python-exceptions/",
+            "note": "Trace cleanup order through else and finally before raising custom exceptions."
           }
         ],
         "materials": []
@@ -1621,9 +1791,9 @@
             "title": "Function wrapping and decorator coding examples",
             "kind": "practice_set",
             "bibliography_id": "runestone-fopp",
-            "locator": "Section 15.6 compose, addLogging, and @addLogging activities",
+            "locator": "ActiveCode activities 15.6.1 to 15.6.4 (compose, addLogging)",
             "publication_ready": true,
-            "url": "https://runestone.academy/ns/books/published/fopp/AdvancedFunctions/FunctionWrappingAndDecorators.html#function-wrapping-and-decorators"
+            "url": "https://runestone.academy/ns/books/published/fopp/AdvancedFunctions/FunctionWrappingAndDecorators.html#ac15_6_1"
           }
         ],
         "recommended": [
@@ -1634,6 +1804,14 @@
             "bibliography_id": "composing-programs-3e",
             "url": "https://www.composingprograms.com/3ed/higher-order-functions#function-decorators",
             "note": "Use environment diagrams to connect lambdas, closures, and decorators."
+          },
+          {
+            "id": "ddp1-w15-rec-generators",
+            "title": "Write generators with yield",
+            "publication_ready": true,
+            "bibliography_id": "real-python",
+            "url": "https://realpython.com/introduction-to-python-generators/",
+            "note": "Build a generator from scratch and connect yield to the iterator protocol."
           }
         ],
         "materials": []
@@ -1696,7 +1874,7 @@
             "title": "Process nested lists and dictionaries",
             "kind": "practice_set",
             "bibliography_id": "runestone-fopp",
-            "locator": "Section 17.8 Exercises 8-11",
+            "locator": "Section 17.8 Exercises 1-4",
             "publication_ready": true,
             "url": "https://runestone.academy/ns/books/published/fopp/NestedData/Exercises.html#exercises"
           },
@@ -1718,6 +1896,14 @@
             "bibliography_id": "python-standard-library",
             "url": "https://docs.python.org/3/py-modindex.html",
             "note": "Use the module index to map a project task to an official library module."
+          },
+          {
+            "id": "ddp1-w16-rec-venv",
+            "title": "Isolate project dependencies in a virtual environment",
+            "publication_ready": true,
+            "bibliography_id": "real-python",
+            "url": "https://realpython.com/python-virtual-environments-a-primer/",
+            "note": "Create, activate, and rebuild an environment so packages stay out of the system install."
           }
         ],
         "materials": []

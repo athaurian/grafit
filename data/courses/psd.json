@@ -83,6 +83,39 @@
         "publisher": "Logisim-evolution",
         "url": "https://github.com/logisim-evolution/logisim-evolution#features",
         "publication_ready": true
+      },
+      {
+        "id": "psd-ben-eater",
+        "kind": "video",
+        "title": "Ben Eater digital logic and computer build videos",
+        "authors": [
+          "Ben Eater"
+        ],
+        "publisher": "Ben Eater",
+        "url": "https://www.youtube.com/@BenEater",
+        "publication_ready": true
+      },
+      {
+        "id": "psd-neso-academy",
+        "kind": "video",
+        "title": "Neso Academy digital electronics lectures",
+        "authors": [
+          "Sujeet Singh"
+        ],
+        "publisher": "Neso Academy",
+        "url": "https://www.youtube.com/@nesoacademy",
+        "publication_ready": true
+      },
+      {
+        "id": "psd-crash-course-cs",
+        "kind": "video",
+        "title": "Crash Course Computer Science",
+        "authors": [
+          "Carrie Anne Philbin"
+        ],
+        "publisher": "Crash Course",
+        "url": "https://www.youtube.com/@crashcourse",
+        "publication_ready": true
       }
     ]
   },
@@ -179,6 +212,22 @@
             "bibliography_id": "psd-mit-6-004-s17",
             "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c1/c1s2/c1s2v5/",
             "note": "Get a visual explanation of code width and random access",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w01-rec-crash-course-binary",
+            "title": "Representing numbers and letters with binary",
+            "bibliography_id": "psd-crash-course-cs",
+            "url": "https://www.youtube.com/watch?v=1GSjbWt0c9M",
+            "note": "See how binary values represent numbers, text, and media",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w01-rec-number-system-problems",
+            "title": "Number system solved problems",
+            "bibliography_id": "psd-neso-academy",
+            "url": "https://www.youtube.com/watch?v=CnrTega81Ik",
+            "note": "Work through bit-capacity and minimum-width conversion problems",
             "publication_ready": true
           }
         ],
@@ -296,7 +345,23 @@
             "title": "Some myths about floating-point arithmetic",
             "bibliography_id": "psd-mit-18-335j-s19",
             "url": "https://ocw.mit.edu/courses/18-335j-introduction-to-numerical-methods-spring-2019/881299033165275f3b15ae8b172e6de8_MIT18_335JS19_lec2_supp.pdf",
-            "note": "Extend beyond representation to overflow, cancellation, and rounding myths",
+            "note": "Extend the representation material with rounding, precision, and accuracy myths",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w02-rec-float-representation",
+            "title": "Representations of floating-point numbers",
+            "bibliography_id": "psd-neso-academy",
+            "url": "https://www.youtube.com/watch?v=yvdtwKF87Ts",
+            "note": "Walk through normalization and exponent bias in binary floating-point representation",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w02-rec-float-problems",
+            "title": "Floating-point solved problems",
+            "bibliography_id": "psd-neso-academy",
+            "url": "https://www.youtube.com/watch?v=kI4PjBbUaQ8",
+            "note": "Practice five linked representation problems with a closing summary",
             "publication_ready": true
           }
         ],
@@ -406,6 +471,22 @@
             "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c4/c4s2/c4s2v3/",
             "note": "Watch bubble cancellation and DeMorgan transformations in circuit form",
             "publication_ready": true
+          },
+          {
+            "id": "psd-w03-rec-crash-course-boolean",
+            "title": "Boolean logic and logic gates",
+            "bibliography_id": "psd-crash-course-cs",
+            "url": "https://www.youtube.com/watch?v=gI-qXk7XojA",
+            "note": "Connect Boolean operations to real gate circuits with a visual walkthrough",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w03-rec-boolean-examples",
+            "title": "Boolean algebra worked examples",
+            "bibliography_id": "psd-neso-academy",
+            "url": "https://www.youtube.com/watch?v=k04ksfLBuak",
+            "note": "Follow two algebraic minimizations step by step",
+            "publication_ready": true
           }
         ],
         "materials": [
@@ -514,6 +595,14 @@
             "bibliography_id": "psd-mit-6-004-s17",
             "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c4/c4s2/c4s2v5/",
             "note": "Follow a guided map construction before solving the worksheets",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w04-rec-kmap-minimization",
+            "title": "Karnaugh map minimization",
+            "bibliography_id": "psd-neso-academy",
+            "url": "https://www.youtube.com/watch?v=FPrcIhqNPVo",
+            "note": "Watch canonical sum-of-products terms grouped and minimized on a map",
             "publication_ready": true
           }
         ],
@@ -627,10 +716,26 @@
         "recommended": [
           {
             "id": "psd-w05-rec-logisim-decoder",
-            "title": "Logisim-evolution for decoder construction",
+            "title": "Logisim-evolution first-circuit walkthrough",
             "bibliography_id": "psd-logisim-evolution",
-            "url": "https://github.com/logisim-evolution/logisim-evolution#getting-started-no-experience-needed",
-            "note": "Build a decoder and exhaustively test every input combination",
+            "url": "https://github.com/logisim-evolution/logisim-evolution",
+            "note": "Follow the first-circuit walkthrough to place inputs, gates, and probes",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w05-rec-encoder-decoder-intro",
+            "title": "Encoders and decoders explained",
+            "bibliography_id": "psd-neso-academy",
+            "url": "https://www.youtube.com/watch?v=feBvhLFQEDk",
+            "note": "Compare encoder and decoder behavior with worked examples",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w05-rec-hex-decoder-build",
+            "title": "Building a seven-segment hexadecimal decoder",
+            "bibliography_id": "psd-ben-eater",
+            "url": "https://www.youtube.com/watch?v=7zffjsXqATg",
+            "note": "Follow a complete 4-bit hexadecimal to seven-segment decoder build",
             "publication_ready": true
           }
         ],
@@ -771,6 +876,22 @@
             "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c4/c4s2/c4s2v6/",
             "note": "See how a MUX realizes a truth table one selected row at a time",
             "publication_ready": true
+          },
+          {
+            "id": "psd-w06-rec-mux-implementation",
+            "title": "Implementing a Boolean function with a multiplexer",
+            "bibliography_id": "psd-neso-academy",
+            "url": "https://www.youtube.com/watch?v=vOFeSu6Zr94",
+            "note": "Work a 4-to-1 MUX implementation of a Boolean function",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w06-rec-twos-complement",
+            "title": "Two's complement for negative binary numbers",
+            "bibliography_id": "psd-ben-eater",
+            "url": "https://www.youtube.com/watch?v=4qH4unVtJkE",
+            "note": "Compare sign-magnitude, ones' complement, and two's complement representations",
+            "publication_ready": true
           }
         ],
         "materials": [
@@ -884,7 +1005,7 @@
             "bibliography_id": "psd-mit-6-004-s17",
             "locator": "Basics of Information Worksheet, Problem 2, parts I through K",
             "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/79ff7fa28d6aec43d3b75fb24f278463_information_worksheet.pdf",
-            "note": "Predict 8-bit sums and distinguish carry-out from signed overflow",
+            "note": "Compute 8-bit sums, state the signed range, and subtract in two's complement",
             "publication_ready": true
           }
         ],
@@ -895,6 +1016,14 @@
             "bibliography_id": "psd-mit-6-004-s17",
             "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c8/c8s2/c8s2v2/",
             "note": "Add a speed-versus-area perspective to the adder designs",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w07-rec-adder-build",
+            "title": "Building a 4-bit adder",
+            "bibliography_id": "psd-ben-eater",
+            "url": "https://www.youtube.com/watch?v=wvJc9CZcvBc",
+            "note": "Follow a breadboard build of a working 4-bit adder circuit",
             "publication_ready": true
           }
         ],
@@ -1004,7 +1133,23 @@
             "title": "Logisim-evolution timing diagrams for latches",
             "bibliography_id": "psd-logisim-evolution",
             "url": "https://github.com/logisim-evolution/logisim-evolution#features",
-            "note": "Compare level-sensitive latch and edge-triggered register behavior",
+            "note": "Use the chronogram viewer to inspect signal changes in a simulated latch circuit",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w09-rec-sequential-intro",
+            "title": "Introduction to sequential circuits",
+            "bibliography_id": "psd-neso-academy",
+            "url": "https://www.youtube.com/watch?v=AaN72s5WfOM",
+            "note": "Contrast combinational and sequential behavior and see why state needs memory",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w09-rec-d-latch-build",
+            "title": "Building a D latch",
+            "bibliography_id": "psd-ben-eater",
+            "url": "https://www.youtube.com/watch?v=peCh_859q7Q",
+            "note": "Build a D latch and see how it stores one bit",
             "publication_ready": true
           }
         ],
@@ -1051,7 +1196,7 @@
             "id": "psd-w10-read-fsm-abstraction",
             "title": "Finite state machine abstraction",
             "bibliography_id": "psd-mit-6-004-s17",
-            "locator": "Chapter 6, sections 3 through 7",
+            "locator": "Chapter 6, sections 3 through 8",
             "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c6/c6s1/#3",
             "note": "Derive state diagrams, transition tables, and output rules",
             "publication_ready": true
@@ -1095,6 +1240,22 @@
             "bibliography_id": "psd-mit-6-004-s17",
             "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c6/c6s2/c6s2v7/",
             "note": "Check analysis technique against a complete instructor walkthrough",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w10-rec-state-models",
+            "title": "State tables, diagrams, and equations",
+            "bibliography_id": "psd-neso-academy",
+            "url": "https://www.youtube.com/watch?v=NNOSWnTHakY",
+            "note": "Connect state tables, state diagrams, and state equations as one model",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w10-rec-sequence-detector",
+            "title": "Sequence detector design example",
+            "bibliography_id": "psd-neso-academy",
+            "url": "https://www.youtube.com/watch?v=HXG_YPVNIsM",
+            "note": "Follow a complete sequence-detector design from states to logic",
             "publication_ready": true
           }
         ],
@@ -1183,6 +1344,22 @@
             "bibliography_id": "psd-logisim-evolution",
             "url": "https://github.com/logisim-evolution/logisim-evolution/blob/main/docs/docs.md#external-reads",
             "note": "Use a public circuit example set as a model for an FSM build",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w11-rec-roboant-example",
+            "title": "RoboAnt finite state machine example",
+            "bibliography_id": "psd-mit-6-004-s17",
+            "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c6/c6s2/c6s2v4/",
+            "note": "Watch the RoboAnt example worked from specification to states",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w11-rec-state-reduction",
+            "title": "State reduction and assignment",
+            "bibliography_id": "psd-neso-academy",
+            "url": "https://www.youtube.com/watch?v=IXORIs1dHs0",
+            "note": "Merge equivalent states and choose encodings before implementation",
             "publication_ready": true
           }
         ],
@@ -1285,10 +1462,26 @@
         "recommended": [
           {
             "id": "psd-w12-rec-logisim-register-file",
-            "title": "Logisim-evolution memory element notes",
+            "title": "Logisim-evolution register-file initialization",
             "bibliography_id": "psd-logisim-evolution",
             "url": "https://github.com/logisim-evolution/logisim-evolution/blob/main/docs/docs.md#limitations",
-            "note": "Understand initialization assumptions before simulating a register file",
+            "note": "Check the memory element initialization option before simulating a register file",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w12-rec-register-stage",
+            "title": "Designing and building a 1-bit register",
+            "bibliography_id": "psd-ben-eater",
+            "url": "https://www.youtube.com/watch?v=-arYx_oVIj8",
+            "note": "Design a one-bit register stage by stage before the 8-bit shortcut",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w12-rec-register-intro",
+            "title": "Introduction to registers",
+            "bibliography_id": "psd-neso-academy",
+            "url": "https://www.youtube.com/watch?v=-paFaxtTCkI",
+            "note": "Get a short introduction to registers before the datapath material",
             "publication_ready": true
           }
         ],
@@ -1405,7 +1598,23 @@
             "title": "Logisim-evolution chronogram simulation",
             "bibliography_id": "psd-logisim-evolution",
             "url": "https://github.com/logisim-evolution/logisim-evolution#features",
-            "note": "Observe shift and counter bit sequences in a clocked timing diagram",
+            "note": "Use the chronogram feature to observe signal evolution in a clocked circuit",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w13-rec-universal-shift",
+            "title": "Universal shift register",
+            "bibliography_id": "psd-neso-academy",
+            "url": "https://www.youtube.com/watch?v=AEGzpMlOsvc",
+            "note": "Study the circuit diagram for a universal shift register",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w13-rec-binary-counter",
+            "title": "Building a binary counter",
+            "bibliography_id": "psd-ben-eater",
+            "url": "https://www.youtube.com/watch?v=exGEmA67dNc",
+            "note": "Watch JK flip-flops wired into a binary counter",
             "publication_ready": true
           }
         ],
@@ -1502,10 +1711,26 @@
         "recommended": [
           {
             "id": "psd-w14-rec-bus-videos",
-            "title": "System-level Interfaces video",
+            "title": "System-level communication videos",
             "bibliography_id": "psd-mit-6-004-s17",
             "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c20/c20s2/",
-            "note": "Extend the shared-bus model to modern point-to-point interfaces",
+            "note": "Survey system-level interfaces, buses, and point-to-point communication",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w14-rec-bus-transfers",
+            "title": "Bus architecture and register transfers",
+            "bibliography_id": "psd-ben-eater",
+            "url": "https://www.youtube.com/watch?v=QzWW-CBugZo",
+            "note": "Trace how data moves between registers over a shared bus",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w14-rec-sync-counter-design",
+            "title": "Designing a synchronous counter",
+            "bibliography_id": "psd-neso-academy",
+            "url": "https://www.youtube.com/watch?v=5vkWccb7uO4",
+            "note": "Work through the design of a 2-bit synchronous up counter",
             "publication_ready": true
           }
         ],
@@ -1593,10 +1818,26 @@
         "recommended": [
           {
             "id": "psd-w15-rec-logisim-ram",
-            "title": "Logisim-evolution RAM simulation",
+            "title": "Logisim-evolution RAM initialization",
             "bibliography_id": "psd-logisim-evolution",
             "url": "https://github.com/logisim-evolution/logisim-evolution/blob/main/docs/docs.md#limitations",
-            "note": "Test read, write, and initial-value behavior of a small memory array",
+            "note": "Check how memory elements initialize at simulation start before testing a RAM array",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w15-rec-registers-ram",
+            "title": "Registers and RAM",
+            "bibliography_id": "psd-crash-course-cs",
+            "url": "https://www.youtube.com/watch?v=fpnE6UAfbtU",
+            "note": "See latches scale into a RAM array and why RAM is working memory",
+            "publication_ready": true
+          },
+          {
+            "id": "psd-w15-rec-memory-hierarchy",
+            "title": "Introduction to memory hierarchy",
+            "bibliography_id": "psd-neso-academy",
+            "url": "https://www.youtube.com/watch?v=PujjqfUhtNo",
+            "note": "Compare cache, primary memory, and secondary storage by architecture and use",
             "publication_ready": true
           }
         ],

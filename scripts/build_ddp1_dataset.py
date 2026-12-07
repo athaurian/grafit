@@ -143,7 +143,6 @@ BIBLIOGRAPHY = (
         "title": "Think Python",
         "authors": ["Allen B. Downey"],
         "edition": "3rd",
-        "year": 2023,
         "publisher": "Green Tea Press",
         "url": "https://allendowney.github.io/ThinkPython/",
         "publication_ready": True,
@@ -189,6 +188,7 @@ BIBLIOGRAPHY = (
         "id": "ddp1-classes-practice",
         "kind": "tool",
         "title": "DDP 1 Classes and Objects practice",
+        "authors": ["ilma-mannix"],
         "publisher": "Hugging Face",
         "url": ("https://huggingface.co/spaces/ilma-mannix/latihan-object-classes"),
         "publication_ready": True,
@@ -256,6 +256,54 @@ BIBLIOGRAPHY = (
         "url": "https://www.composingprograms.com/3ed/",
         "publication_ready": True,
     },
+    {
+        "id": "w3resource-tkinter",
+        "kind": "website",
+        "title": "Python Tkinter Exercises",
+        "publisher": "w3resource",
+        "url": "https://www.w3resource.com/python-exercises/tkinter/index.php",
+        "publication_ready": True,
+    },
+    {
+        "id": "real-python",
+        "kind": "website",
+        "title": "Real Python",
+        "publisher": "Real Python",
+        "url": "https://realpython.com/",
+        "publication_ready": True,
+    },
+    {
+        "id": "ddp1-python-tutor",
+        "kind": "tool",
+        "title": "Python Tutor",
+        "publisher": "Python Tutor",
+        "url": "https://pythontutor.com/",
+        "publication_ready": True,
+    },
+    {
+        "id": "ddp1-organic-chemistry-tutor",
+        "kind": "video",
+        "title": "The Organic Chemistry Tutor",
+        "publisher": "YouTube",
+        "url": "https://www.youtube.com/@TheOrganicChemistryTutor",
+        "publication_ready": True,
+    },
+    {
+        "id": "ddp1-codingbat",
+        "kind": "tool",
+        "title": "CodingBat",
+        "publisher": "CodingBat",
+        "url": "https://codingbat.com/python",
+        "publication_ready": True,
+    },
+    {
+        "id": "ddp1-corey-schafer",
+        "kind": "video",
+        "title": "Corey Schafer",
+        "publisher": "YouTube",
+        "url": "https://www.youtube.com/@coreyms",
+        "publication_ready": True,
+    },
 )
 
 
@@ -315,6 +363,13 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "https://docs.python.org/3/using/index.html",
                 note="Select the setup page for Windows, macOS, or Unix before the first lab.",
             ),
+            recommended(
+                "ddp1-w01-rec-pythontutor",
+                "Step through a first program visually",
+                "ddp1-python-tutor",
+                url="https://pythontutor.com/",
+                note="Run a short script line by line and watch variables change in the visual debugger.",
+            ),
         ],
     },
     "ddp1-w02-variables": {
@@ -361,6 +416,13 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                     "#developing-your-mental-model-of-how-python-evaluates"
                 ),
                 note="Step through reference diagrams to distinguish assignment from equality.",
+            ),
+            recommended(
+                "ddp1-w02-rec-number-systems",
+                "Convert between number systems",
+                "ddp1-organic-chemistry-tutor",
+                url="https://www.youtube.com/watch?v=FFDMzbrEXaE",
+                note="Work through decimal, binary, octal, and hexadecimal conversions with the successive division method.",
             ),
         ],
     },
@@ -422,6 +484,13 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 ),
                 note="Use the CodeLens activity to inspect each iteration and loop variable.",
             ),
+            recommended(
+                "ddp1-w03-rec-codingbat-logic",
+                "Solve conditional logic puzzles",
+                "ddp1-codingbat",
+                url="https://codingbat.com/python/Logic-1",
+                note="Practice if, else, and boolean expressions with instant feedback on each submission.",
+            ),
         ],
     },
     "ddp1-w04-strings": {
@@ -437,7 +506,7 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "ddp1-w04-read-python-strings",
                 "Strings",
                 "python-tutorial",
-                "3.1.2 Strings",
+                "3.1.2 Text",
                 "https://docs.python.org/3/tutorial/introduction.html#tut-strings",
             ),
         ],
@@ -466,7 +535,14 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                     "https://runestone.academy/ns/books/published/fopp/"
                     "Sequences/SplitandJoin.html"
                 ),
-                note="Use the animated examples to connect delimiters, lists, and separators.",
+                note="Use the interactive examples to connect delimiters, lists, and separators.",
+            ),
+            recommended(
+                "ddp1-w04-rec-corey-strings",
+                "Watch string methods in action",
+                "ddp1-corey-schafer",
+                url="https://www.youtube.com/watch?v=k9TUPpGqYTo",
+                note="Follow worked examples of string formatting and the most useful string methods.",
             ),
         ],
     },
@@ -524,6 +600,13 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 ("https://runestone.academy/ns/books/published/fopp/Files/With.html"),
                 note="Compare explicit close calls with with blocks for deterministic cleanup.",
             ),
+            recommended(
+                "ddp1-w05-rec-realpython-files",
+                "Read and write files with worked examples",
+                "real-python",
+                "https://realpython.com/read-write-files-python/",
+                note="Compare text and binary modes and see why with blocks close files safely.",
+            ),
         ],
     },
     "ddp1-w06-functions": {
@@ -556,7 +639,7 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "ddp1-w06-read-python-typing",
                 "Support for type hints",
                 "python-standard-library",
-                "typing module introduction",
+                "typing module reference",
                 "https://docs.python.org/3/library/typing.html",
             ),
         ],
@@ -590,6 +673,20 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 ),
                 note="Trace call and return order before debugging parameter behavior.",
             ),
+            recommended(
+                "ddp1-w06-rec-realpython-functions",
+                "Define functions with flexible parameters",
+                "real-python",
+                "https://realpython.com/defining-your-own-python-function/",
+                note="Compare positional, keyword, default, and variadic parameters before writing your own helpers.",
+            ),
+            recommended(
+                "ddp1-w06-rec-type-hints",
+                "Annotate functions with type hints",
+                "real-python",
+                "https://realpython.com/python-type-checking/",
+                note="See how annotations document parameter and return types and how a checker uses them.",
+            ),
         ],
     },
     "ddp1-w07-collections": {
@@ -612,7 +709,7 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "ddp1-w07-read-python-lists",
                 "Lists and tuples",
                 "python-tutorial",
-                "3.1.3, 5.1, 5.3",
+                "5.1, 5.3",
                 "https://docs.python.org/3/tutorial/datastructures.html",
             ),
         ],
@@ -641,7 +738,14 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                     "https://runestone.academy/ns/books/published/fopp/"
                     "TransformingSequences/Aliasing.html"
                 ),
-                note="Use CodeLens to predict when a mutation changes another variable.",
+                note="Use the examples and questions to predict when a mutation changes another variable.",
+            ),
+            recommended(
+                "ddp1-w07-rec-lists-tuples",
+                "Compare lists and tuples",
+                "real-python",
+                "https://realpython.com/python-lists-tuples/",
+                note="Contrast mutable lists with immutable tuples through indexing, packing, and unpacking examples.",
             ),
         ],
     },
@@ -706,6 +810,13 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 ),
                 note="Trace how repeated updates build counts and weighted totals.",
             ),
+            recommended(
+                "ddp1-w10-rec-sets",
+                "Practice set operations",
+                "real-python",
+                "https://realpython.com/python-sets/",
+                note="Compare union, intersection, and difference with the operators and methods used in exercises.",
+            ),
         ],
     },
     "ddp1-w11-recursion": {
@@ -727,7 +838,7 @@ STUDY_BY_TOPIC: dict[str, dict] = {
         ],
         "exercises": [
             exercise(
-                "ddp1-w11-ex-snakify-8",
+                "ddp1-w11-ex-think-python-5",
                 "Recursion and stack diagram exercises",
                 "think-python-3e",
                 "Chapter 5, Section 5.14 Exercises",
@@ -751,6 +862,13 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                     "#the-anatomy-of-recursive-functions"
                 ),
                 note="Step through environment diagrams to connect base cases with return values.",
+            ),
+            recommended(
+                "ddp1-w11-rec-recursion-guide",
+                "Trace recursive functions step by step",
+                "real-python",
+                "https://realpython.com/python-recursion/",
+                note="Follow worked examples from countdown to factorial and watch base cases resolve each call.",
             ),
         ],
     },
@@ -796,7 +914,7 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "ddp1-w12-ex-runestone-classes",
                 "Extend and test a Point class",
                 "runestone-fopp",
-                "Section 20.17 Exercises 2-3",
+                "Section 20.17 Exercises 1-2",
                 (
                     "https://runestone.academy/ns/books/published/fopp/"
                     "Classes/Exercises.html#exercises"
@@ -810,12 +928,19 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "ddp1-mooc",
                 note="Reinforce class and object terminology through instructor demonstrations.",
             ),
+            recommended(
+                "ddp1-w12-rec-oop-guide",
+                "Build classes from scratch",
+                "real-python",
+                "https://realpython.com/python3-object-oriented-programming/",
+                note="Define, instantiate, and extend a class in one worked example before the lab.",
+            ),
         ],
     },
     "ddp1-w13-oop-design": {
         "readings": [
             reading(
-                "ddp1-w13-read-think-python-16",
+                "ddp1-w13-read-composing-classes",
                 "Implementing classes and objects",
                 "composing-programs-3e",
                 "Chapter 2.6 Implementing Classes and Objects",
@@ -866,6 +991,13 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "https://docs.python.org/3/library/dataclasses.html",
                 note="Compare generated methods with hand-written classes before adding GUI code.",
             ),
+            recommended(
+                "ddp1-w13-rec-modules",
+                "Organize code into modules and packages",
+                "real-python",
+                "https://realpython.com/python-modules-packages/",
+                note="See how the import statement finds modules and how packages group them.",
+            ),
         ],
     },
     "ddp1-w13-gui": {
@@ -888,17 +1020,20 @@ STUDY_BY_TOPIC: dict[str, dict] = {
         "exercises": [
             exercise(
                 "ddp1-w13-gui-ex-tkinter",
-                "Build a simple Tkinter window",
-                "python-standard-library",
-                "tkinter",
-                "https://docs.python.org/3/library/tkinter.html",
+                "Build a Tkinter window with a label",
+                "w3resource-tkinter",
+                "Exercises 1-2",
+                "https://www.w3resource.com/python-exercises/tkinter/index-basic.php",
             ),
             exercise(
                 "ddp1-w13-gui-ex-events",
                 "Connect a button to a callback",
-                "python-standard-library",
-                "tkinter",
-                "https://docs.python.org/3/library/tkinter.html",
+                "w3resource-tkinter",
+                "Exercise 2",
+                (
+                    "https://www.w3resource.com/python-exercises/tkinter/"
+                    "tkinter_events_and_event_handling.php"
+                ),
             ),
         ],
         "recommended": [
@@ -908,6 +1043,13 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "python-standard-library",
                 "https://docs.python.org/3/library/tkinter.html",
                 note="Review pack, grid, and place before arranging controls.",
+            ),
+            recommended(
+                "ddp1-w13-gui-rec-tkinter",
+                "Build a Tkinter app with widgets",
+                "real-python",
+                "https://realpython.com/python-gui-tkinter/",
+                note="Assemble widgets, layout, and event handlers into a small working application.",
             ),
         ],
     },
@@ -947,7 +1089,7 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "ddp1-w14-ex-runestone-inheritance",
                 "Extend a parent class in a pet simulation",
                 "runestone-fopp",
-                "Section 22.7 Exercises 1-5",
+                "Section 22.7 Exercise 1 (five tasks)",
                 (
                     "https://runestone.academy/ns/books/published/fopp/"
                     "Inheritance/Exercises.html#exercises"
@@ -962,12 +1104,19 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "https://www.composingprograms.com/3ed/object-oriented-programming",
                 note="Study attribute-based interfaces to connect duck typing with subclass design.",
             ),
+            recommended(
+                "ddp1-w14-rec-inheritance",
+                "Choose between inheritance and composition",
+                "real-python",
+                "https://realpython.com/inheritance-composition-python/",
+                note="Compare subclassing with composition using the same worked example.",
+            ),
         ],
     },
     "ddp1-w15-advanced": {
         "readings": [
             reading(
-                "ddp1-w15-read-python-files",
+                "ddp1-w15-read-python-struct",
                 "Interpret bytes as packed binary data",
                 "python-standard-library",
                 "struct module, Format Strings",
@@ -1020,6 +1169,13 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                     "#contextlib.AbstractContextManager"
                 ),
                 note="Extend with-block cleanup patterns beyond binary file handling.",
+            ),
+            recommended(
+                "ddp1-w15-rec-exceptions",
+                "Trace exception handling with try, except, and finally",
+                "real-python",
+                "https://realpython.com/python-exceptions/",
+                note="Trace cleanup order through else and finally before raising custom exceptions.",
             ),
         ],
     },
@@ -1074,11 +1230,11 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "ddp1-w15-ex-runestone-decorators",
                 "Function wrapping and decorator coding examples",
                 "runestone-fopp",
-                "Section 15.6 compose, addLogging, and @addLogging activities",
+                "ActiveCode activities 15.6.1 to 15.6.4 (compose, addLogging)",
                 (
                     "https://runestone.academy/ns/books/published/fopp/"
                     "AdvancedFunctions/FunctionWrappingAndDecorators.html"
-                    "#function-wrapping-and-decorators"
+                    "#ac15_6_1"
                 ),
             ),
         ],
@@ -1092,6 +1248,13 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                     "higher-order-functions#function-decorators"
                 ),
                 note="Use environment diagrams to connect lambdas, closures, and decorators.",
+            ),
+            recommended(
+                "ddp1-w15-rec-generators",
+                "Write generators with yield",
+                "real-python",
+                "https://realpython.com/introduction-to-python-generators/",
+                note="Build a generator from scratch and connect yield to the iterator protocol.",
             ),
         ],
     },
@@ -1124,7 +1287,7 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "ddp1-w16-ex-runestone-nested-data",
                 "Process nested lists and dictionaries",
                 "runestone-fopp",
-                "Section 17.8 Exercises 8-11",
+                "Section 17.8 Exercises 1-4",
                 (
                     "https://runestone.academy/ns/books/published/fopp/"
                     "NestedData/Exercises.html#exercises"
@@ -1145,6 +1308,13 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "python-standard-library",
                 "https://docs.python.org/3/py-modindex.html",
                 note="Use the module index to map a project task to an official library module.",
+            ),
+            recommended(
+                "ddp1-w16-rec-venv",
+                "Isolate project dependencies in a virtual environment",
+                "real-python",
+                "https://realpython.com/python-virtual-environments-a-primer/",
+                note="Create, activate, and rebuild an environment so packages stay out of the system install.",
             ),
         ],
     },

@@ -61,7 +61,9 @@ PURDUE_SAMPLE_RESUMES = (
 )
 PURDUE_OWL = "https://owl.purdue.edu/owl/purdue_owl.html"
 GOOGLE_TECH_WRITING = "https://developers.google.com/tech-writing"
-GOOGLE_TECH_WRITING_TWO = "https://developers.google.com/tech-writing/two"
+GOOGLE_TECH_WRITING_LARGE_DOCS = (
+    "https://developers.google.com/tech-writing/two/large-docs"
+)
 GSU_AI = (
     "https://sites.gsu.edu/lt8000-2020/instructional-design-cases-in-various-settings/"
     "sp-2026-the-use-of-ai-in-business-communication-education-t-forbes"
@@ -74,9 +76,14 @@ VIDEOS = (
         "https://www.youtube.com/watch?v=qFWsTsvJ8Xw",
     ),
     (
+        "kombistek-video-miscommunication",
+        "How miscommunication happens (and how to avoid it)",
+        "https://www.youtube.com/watch?v=gCfzeONu3Mo",
+    ),
+    (
         "kombistek-video-planning",
-        "Planning business messages",
-        "https://www.youtube.com/watch?v=L-L6n7bjo0Y",
+        "How to plan written and spoken messages",
+        "https://www.youtube.com/watch?v=6Rf5eLQ1wsc",
     ),
     (
         "kombistek-video-completing",
@@ -85,8 +92,8 @@ VIDEOS = (
     ),
     (
         "kombistek-video-verbal",
-        "Verbal and non-verbal communication",
-        "https://www.youtube.com/watch?v=Nhg1_6NdDfo",
+        "Verbal and nonverbal communication",
+        "https://www.youtube.com/watch?v=wOhLMEKLTKE",
     ),
     (
         "kombistek-video-social",
@@ -125,8 +132,8 @@ VIDEOS = (
     ),
     (
         "kombistek-video-interviews",
-        "Applying and interviewing for employment",
-        "https://youtu.be/KdXxGicdFe0",
+        "Answering any interview question: three vital steps to success",
+        "https://www.youtube.com/watch?v=vlWyd-NjqQs",
     ),
     (
         "kombistek-video-enhancing",
@@ -134,9 +141,14 @@ VIDEOS = (
         "https://www.youtube.com/watch?v=Iwpi1Lm6dFo",
     ),
     (
-        "kombistek-video-improve",
-        "How to improve your business communication",
-        "https://www.youtube.com/watch?v=SSgOiUNxlOA",
+        "kombistek-video-story",
+        "The secret structure of great talks",
+        "https://www.youtube.com/watch?v=1nYFpuc2Umk",
+    ),
+    (
+        "kombistek-video-feedback",
+        "The secret to giving great feedback",
+        "https://www.youtube.com/watch?v=wtl5UrrgU8c",
     ),
 )
 
@@ -177,6 +189,23 @@ COURSE = {
             "publication_ready": True,
         },
         {
+            "id": "tamu-writing-center",
+            "kind": "website",
+            "title": "University Writing Center",
+            "authors": ["Texas A&M University"],
+            "publisher": "Texas A&M University",
+            "url": "https://writingcenter.tamu.edu/",
+            "publication_ready": True,
+        },
+        {
+            "id": "google-search-help",
+            "kind": "documentation",
+            "title": "Google Search Help",
+            "publisher": "Google",
+            "url": "https://support.google.com/websearch/",
+            "publication_ready": True,
+        },
+        {
             "id": "google-tech-writing",
             "kind": "course_notes",
             "title": "Technical Writing Courses",
@@ -189,7 +218,12 @@ COURSE = {
             "id": "kombistek-ai-case",
             "kind": "website",
             "title": "AI in business communication education",
-            "authors": ["Georgia State University"],
+            "authors": [
+                "Tamás Kökuti",
+                "László Balázs",
+                "István András",
+                "Mónika Rajcsányi-Molnár",
+            ],
             "publisher": "Georgia State University",
             "url": GSU_AI,
             "publication_ready": True,
@@ -202,6 +236,7 @@ COURSE = {
             "edition": "14th",
             "year": 2018,
             "publisher": "Pearson",
+            "url": "https://isbnsearch.org/isbn/9780134562186",
             "publication_ready": False,
         },
     ]
@@ -239,7 +274,7 @@ TOPICS = (
         "sub_cpmk": "Sub-CPMK 1",
         "title": "Planning and completing business messages",
         "material": "Planning and completing business messages",
-        "provenance": "BRP and schedule; quiz week, writing-process topic retained.",
+        "provenance": "BRP and schedule. Quiz week, writing-process topic retained.",
     },
     {
         "id": "kombistek-w04-business-messages",
@@ -247,7 +282,7 @@ TOPICS = (
         "sub_cpmk": "Sub-CPMK 3",
         "title": "Business messages and audience needs",
         "material": "Business messages and audience needs",
-        "provenance": "BRP and schedule; guest-lecture week, audience topic retained.",
+        "provenance": "BRP and schedule. Guest-lecture week, audience topic retained.",
     },
     {
         "id": "kombistek-w05-digital-media",
@@ -269,7 +304,7 @@ TOPICS = (
         "sub_cpmk": "Sub-CPMK 3",
         "title": "Negative and persuasive messages",
         "material": "Negative and persuasive messages",
-        "provenance": "BRP and schedule; quiz week, message-strategy topic retained.",
+        "provenance": "BRP and schedule. Quiz week, message-strategy topic retained.",
     },
     {
         "id": "kombistek-w09-reports-research",
@@ -305,7 +340,7 @@ TOPICS = (
         "sub_cpmk": "Sub-CPMK 6",
         "title": "CV and interview preparation",
         "material": "CV and interview preparation",
-        "provenance": "BRP and schedule; quiz and review week, CV topic retained.",
+        "provenance": "BRP and schedule. Quiz and review week, CV topic retained.",
     },
     {
         "id": "kombistek-w14-proposal-presentation",
@@ -382,11 +417,17 @@ def exercise(
     }
 
 
-def recommended(item_id: str, title: str, url: str, note: str) -> dict:
+def recommended(
+    item_id: str,
+    title: str,
+    url: str,
+    note: str,
+    bibliography_id: str | None = None,
+) -> dict:
     return {
         "id": item_id,
         "title": title,
-        "bibliography_id": VIDEO_BY_URL[url],
+        "bibliography_id": bibliography_id or VIDEO_BY_URL[url],
         "url": url,
         "note": note,
         "publication_ready": True,
@@ -441,7 +482,16 @@ STUDY = {
                 "The recipe for great communication",
                 "https://www.youtube.com/watch?v=qFWsTsvJ8Xw",
                 "Use the video as a short introduction to the course theme.",
-            )
+            ),
+            recommended(
+                "kombistek-w01-rec-miscommunication",
+                "How miscommunication happens (and how to avoid it)",
+                "https://www.youtube.com/watch?v=gCfzeONu3Mo",
+                (
+                    "See the communication model animated and learn where "
+                    "messages get lost."
+                ),
+            ),
         ],
     },
     "kombistek-w02-writing-process": {
@@ -480,10 +530,23 @@ STUDY = {
         "recommended": [
             recommended(
                 "kombistek-w02-rec-planning",
-                "Planning business messages",
-                "https://www.youtube.com/watch?v=L-L6n7bjo0Y",
-                "Reinforce the planning stage with a short lecture.",
-            )
+                "How to plan written and spoken messages",
+                "https://www.youtube.com/watch?v=6Rf5eLQ1wsc",
+                "Reinforce the planning stage with a lesson from Alanis Business Academy.",
+            ),
+            recommended(
+                "kombistek-w02-rec-invention",
+                "Invention: starting the writing process",
+                (
+                    "https://owl.purdue.edu/owl/general_writing/"
+                    "the_writing_process/invention_starting_the_writing_process.html"
+                ),
+                (
+                    "Use prewriting questions and strategies to turn a vague "
+                    "assignment into a plan."
+                ),
+                bibliography_id="purdue-owl",
+            ),
         ],
     },
     "kombistek-w03-completing-messages": {
@@ -525,7 +588,28 @@ STUDY = {
                 "Completing business messages",
                 "https://www.youtube.com/watch?v=TYRFa8mc-lw",
                 "Review the completing stage before the first graded message.",
-            )
+            ),
+            recommended(
+                "kombistek-w03-rec-clarity",
+                "Revising for concision and clarity",
+                (
+                    "https://owl.purdue.edu/owl/subject_specific_writing/"
+                    "professional_technical_writing/revision_in_business_writing/"
+                    "revising_for_clarity.html"
+                ),
+                "Cut wordy phrasing and tighten sentences before you proofread.",
+                bibliography_id="purdue-owl",
+            ),
+            recommended(
+                "kombistek-w03-rec-proofreading",
+                "Finding common errors",
+                (
+                    "https://owl.purdue.edu/owl/general_writing/"
+                    "the_writing_process/proofreading/proofreading_for_errors.html"
+                ),
+                "Check the draft for common grammar and punctuation errors.",
+                bibliography_id="purdue-owl",
+            ),
         ],
     },
     "kombistek-w04-business-messages": {
@@ -564,10 +648,26 @@ STUDY = {
         "recommended": [
             recommended(
                 "kombistek-w04-rec-verbal",
-                "Verbal and non-verbal communication",
-                "https://www.youtube.com/watch?v=Nhg1_6NdDfo",
-                "Connect audience analysis with verbal and non-verbal signals.",
-            )
+                "Verbal and nonverbal communication",
+                "https://www.youtube.com/watch?v=wOhLMEKLTKE",
+                (
+                    "See how word choice and body language shape the message "
+                    "an audience receives."
+                ),
+            ),
+            recommended(
+                "kombistek-w04-rec-audience",
+                "Audience analysis overview",
+                (
+                    "https://owl.purdue.edu/owl/subject_specific_writing/"
+                    "professional_technical_writing/audience_analysis/index.html"
+                ),
+                (
+                    "Profile readers by knowledge, needs, and stake before "
+                    "choosing a message strategy."
+                ),
+                bibliography_id="purdue-owl",
+            ),
         ],
     },
     "kombistek-w05-digital-media": {
@@ -615,8 +715,18 @@ STUDY = {
                 "kombistek-w05-rec-social",
                 "How to use social media for business",
                 "https://www.youtube.com/watch?v=rKtijMCqmvM",
-                "Review professional social media use before the visual assignment.",
-            )
+                "Review how businesses use social media for marketing.",
+            ),
+            recommended(
+                "kombistek-w05-rec-illustrating",
+                "Illustrating",
+                "https://developers.google.com/tech-writing/two/illustrations",
+                (
+                    "Choose figures that carry meaning and keep labels simple "
+                    "and consistent."
+                ),
+                bibliography_id="google-tech-writing",
+            ),
         ],
     },
     "kombistek-w06-brief-messages": {
@@ -658,7 +768,20 @@ STUDY = {
                 "Writing an effective business email",
                 "https://www.youtube.com/watch?v=amJZXjxnhTI",
                 "Use the email checklist before the brief message assignment.",
-            )
+            ),
+            recommended(
+                "kombistek-w06-rec-memo",
+                "Parts of a memo",
+                (
+                    "https://owl.purdue.edu/owl/subject_specific_writing/"
+                    "professional_technical_writing/memos/parts_of_a_memo.html"
+                ),
+                (
+                    "Compare the memo header and structure with the email "
+                    "you already studied."
+                ),
+                bibliography_id="purdue-owl",
+            ),
         ],
     },
     "kombistek-w07-persuasive-messages": {
@@ -703,7 +826,32 @@ STUDY = {
                 "Writing persuasive messages",
                 "https://www.youtube.com/watch?v=3tdCt2cJxco",
                 "Compare persuasive techniques before the message assignment.",
-            )
+            ),
+            recommended(
+                "kombistek-w07-rec-positives",
+                "Accentuating the positives",
+                (
+                    "https://owl.purdue.edu/owl/subject_specific_writing/"
+                    "professional_technical_writing/"
+                    "accentuating_the_positives.html"
+                ),
+                "Word a negative message so the reader keeps a clear next step.",
+                bibliography_id="purdue-owl",
+            ),
+            recommended(
+                "kombistek-w07-rec-rhetoric",
+                "Using rhetorical strategies for persuasion",
+                (
+                    "https://owl.purdue.edu/owl/general_writing/"
+                    "academic_writing/establishing_arguments/"
+                    "rhetorical_strategies.html"
+                ),
+                (
+                    "Review ethos, pathos, and logos before analyzing a "
+                    "persuasive message."
+                ),
+                bibliography_id="purdue-owl",
+            ),
         ],
     },
     "kombistek-w09-reports-research": {
@@ -742,10 +890,27 @@ STUDY = {
         "recommended": [
             recommended(
                 "kombistek-w09-rec-finding",
-                "Finding, evaluating, and processing information",
+                "Finding and evaluating sources",
                 "https://youtu.be/6aQngN8ml9o",
                 "Use the video as a walkthrough before the analytical report.",
-            )
+            ),
+            recommended(
+                "kombistek-w09-rec-evaluating",
+                "Evaluating sources: general guidelines",
+                (
+                    "https://saylordotorg.github.io/text_business-communication-for-success/"
+                    "s09-04-ethics-plagiarism-and-reliable.html"
+                ),
+                "Apply a checklist for authority, accuracy, and currency.",
+                bibliography_id="saylor-bcs",
+            ),
+            recommended(
+                "kombistek-w09-rec-search",
+                "Searching with a search engine",
+                "https://support.google.com/websearch/answer/2466433",
+                "Narrow a broad topic with modifiers before you search.",
+                bibliography_id="google-search-help",
+            ),
         ],
     },
     "kombistek-w10-writing-reports": {
@@ -766,9 +931,9 @@ STUDY = {
             ),
             reading(
                 "kombistek-w10-read-tech-writing",
-                "Organizing technical documents",
-                "Technical Writing Two",
-                GOOGLE_TECH_WRITING_TWO,
+                "Organizing large documents",
+                "Organizing large docs",
+                GOOGLE_TECH_WRITING_LARGE_DOCS,
                 "Apply document organization and drafting guidance to the report.",
                 bibliography_id="google-tech-writing",
             ),
@@ -794,8 +959,32 @@ STUDY = {
                 "kombistek-w10-rec-reports",
                 "Writing proposals",
                 "https://youtu.be/moJNIbsjgI4",
-                "Focus on proposal structure; pair it with the report reading.",
-            )
+                "Focus on proposal structure and pair it with the report reading.",
+            ),
+            recommended(
+                "kombistek-w10-rec-documents",
+                "Documents",
+                "https://developers.google.com/tech-writing/one/documents",
+                (
+                    "Plan a document's scope and section order before drafting "
+                    "the report."
+                ),
+                bibliography_id="google-tech-writing",
+            ),
+            recommended(
+                "kombistek-w10-rec-abstracts",
+                "Writing report abstracts",
+                (
+                    "https://owl.purdue.edu/owl/subject_specific_writing/"
+                    "professional_technical_writing/"
+                    "technical_reports_and_report_abstracts/index.html"
+                ),
+                (
+                    "Compare informational and descriptive abstracts "
+                    "before writing yours."
+                ),
+                bibliography_id="purdue-owl",
+            ),
         ],
     },
     "kombistek-w11-presentations": {
@@ -812,7 +1001,7 @@ STUDY = {
                 "Organizing and outlining a presentation",
                 "Chapter 12, Sections 12.4-12.6",
                 CH12,
-                "Build an outline that fits the rhetorical situation.",
+                "Build an outline with organizing principles and transitions.",
             ),
             reading(
                 "kombistek-w11-read-visuals",
@@ -844,7 +1033,17 @@ STUDY = {
                 "31 creative presentation ideas",
                 "https://youtu.be/BuB7IhWZnJs",
                 "Use the examples to plan the presentation.",
-            )
+            ),
+            recommended(
+                "kombistek-w11-rec-speaking-guide",
+                "Delivering a presentation",
+                (
+                    "https://writingcenter.tamu.edu/guides/resources/"
+                    "delivering-presentation.html"
+                ),
+                "Adapt space, voice, and slides to the room before you present.",
+                bibliography_id="tamu-writing-center",
+            ),
         ],
     },
     "kombistek-w12-employment": {
@@ -861,7 +1060,7 @@ STUDY = {
                 "Resumes and CVs",
                 "Resumes and CVs",
                 PURDUE_RESUMES,
-                "Compare resume and CV expectations before drafting.",
+                "Browse the resume and CV resources before drafting.",
                 bibliography_id="purdue-owl",
             ),
         ],
@@ -886,10 +1085,32 @@ STUDY = {
         "recommended": [
             recommended(
                 "kombistek-w12-rec-careers",
-                "Building careers and writing resumes",
+                "How to write a powerful CV",
                 "https://youtu.be/uG2aEh5xBJE",
-                "Connect the resume to the wider job search.",
-            )
+                "Connect the CV to the wider job search.",
+            ),
+            recommended(
+                "kombistek-w12-rec-cover-letter",
+                "Quick content tips for cover letters",
+                (
+                    "https://owl.purdue.edu/owl/job_search_writing/"
+                    "job_search_letters/cover_letters_1_quick_tips/"
+                    "quick_content_tips.html"
+                ),
+                "Match each cover letter paragraph to the employer's needs.",
+                bibliography_id="purdue-owl",
+            ),
+            recommended(
+                "kombistek-w12-rec-thank-you",
+                "Thank you letters",
+                (
+                    "https://owl.purdue.edu/owl/job_search_writing/"
+                    "job_search_letters/letters_concerning_employment/"
+                    "thank_you_letters.html"
+                ),
+                "Thank references and placement contacts who helped with your job search.",
+                bibliography_id="purdue-owl",
+            ),
         ],
     },
     "kombistek-w13-cv-interview": {
@@ -923,7 +1144,7 @@ STUDY = {
                 "Sample resume review",
                 "Sample Resumes",
                 PURDUE_SAMPLE_RESUMES,
-                "Compare sample resumes and identify effective choices.",
+                "Browse the sample resumes and identify effective choices.",
                 bibliography_id="purdue-owl",
                 kind="practice_set",
             ),
@@ -931,10 +1152,21 @@ STUDY = {
         "recommended": [
             recommended(
                 "kombistek-w13-rec-interviewing",
-                "Applying and interviewing for employment",
-                "https://youtu.be/KdXxGicdFe0",
-                "Review the interview sequence before the mock interview.",
-            )
+                "Answering any interview question: three vital steps to success",
+                "https://www.youtube.com/watch?v=vlWyd-NjqQs",
+                "Plan answers with the STAR method before the mock interview.",
+            ),
+            recommended(
+                "kombistek-w13-rec-interview-prep",
+                "Preparing for a job interview",
+                (
+                    "https://owl.purdue.edu/owl/job_search_writing/"
+                    "skilled_labor_job_search_resources/interviews/"
+                    "interviews_part_1.html"
+                ),
+                "Research the employer and rehearse answers before the interview.",
+                bibliography_id="purdue-owl",
+            ),
         ],
     },
     "kombistek-w14-proposal-presentation": {
@@ -976,7 +1208,13 @@ STUDY = {
                 "How to avoid death by PowerPoint",
                 "https://www.youtube.com/watch?v=Iwpi1Lm6dFo",
                 "Use the talk to improve slide design and delivery.",
-            )
+            ),
+            recommended(
+                "kombistek-w14-rec-story",
+                "The secret structure of great talks",
+                "https://www.youtube.com/watch?v=1nYFpuc2Umk",
+                "Study the sparkline structure before you frame the proposal story.",
+            ),
         ],
     },
     "kombistek-w15-presentation-review": {
@@ -993,7 +1231,7 @@ STUDY = {
                 "Evaluating the work of others",
                 "Chapter 7, Section 7.4",
                 CH7_EVALUATION,
-                "Apply a fair evaluation framework to a peer presentation.",
+                "Apply the five evaluation steps to a peer's work.",
             ),
         ],
         "exercises": [
@@ -1009,16 +1247,30 @@ STUDY = {
                 "Peer evaluation exercises",
                 "Section 7.4 Exercises",
                 CH7_EVALUATION,
-                "Evaluate a peer presentation against clear criteria.",
+                "Evaluate a peer's work against clear criteria.",
             ),
         ],
         "recommended": [
             recommended(
-                "kombistek-w15-rec-improve",
-                "How to improve your business communication",
-                "https://www.youtube.com/watch?v=SSgOiUNxlOA",
-                "Close the course with a reflection on communication habits.",
-            )
+                "kombistek-w15-rec-feedback",
+                "The secret to giving great feedback",
+                "https://www.youtube.com/watch?v=wtl5UrrgU8c",
+                (
+                    "See a short method for making criticism specific and "
+                    "easy to act on."
+                ),
+            ),
+            recommended(
+                "kombistek-w15-rec-peer-review",
+                "Giving feedback for peer review",
+                (
+                    "https://owl.purdue.edu/owl/general_writing/"
+                    "the_writing_process/feedback/"
+                    "giving%20feedback_peer%20review.html"
+                ),
+                "Use the peer review questions to make feedback specific and actionable.",
+                bibliography_id="purdue-owl",
+            ),
         ],
     },
 }
@@ -1053,7 +1305,7 @@ def build() -> dict:
                 "provenance": topic.get(
                     "provenance",
                     (
-                        "BRP and schedule; local lecture material is recorded "
+                        "BRP and schedule. Local lecture material is recorded "
                         "as an unpublished pointer."
                     ),
                 ),
