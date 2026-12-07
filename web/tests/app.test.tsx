@@ -157,6 +157,22 @@ async function settle(_runtime: Runtime): Promise<void> {
   });
 }
 
+async function waitFor(
+  _runtime: Runtime,
+  check: () => boolean,
+  timeout = 1000,
+): Promise<void> {
+  const started = Date.now();
+  while (!check()) {
+    if (Date.now() - started > timeout) {
+      throw new Error("Timed out waiting for condition");
+    }
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 10));
+    });
+  }
+}
+
 function installTabsStub(runtime: Runtime): void {
   if (runtime.window.customElements.get("md-tabs")) return;
   class TabsStub extends runtime.window.HTMLElement {
@@ -1197,8 +1213,13 @@ describe("App view loading", () => {
     try {
       await selectView(runtime, 2);
       expect(runtime.query(".gf-main").classList.contains("is-study")).toBe(true);
-      expect(runtime.query(".gf-study-loading")).not.toBeNull();
+      expect(runtime.container.querySelector(".gf-study-loading")).toBeNull();
       expect(runtime.container.querySelector(".gf-view-loading")).toBeNull();
+
+      await waitFor(
+        runtime,
+        () => runtime.container.querySelector(".gf-study-loading") !== null,
+      );
 
       await act(async () => {
         resolveView(view);
@@ -1208,6 +1229,22 @@ describe("App view loading", () => {
 
       expect(runtime.container.querySelector(".gf-study-loading")).toBeNull();
       expect(runtime.query(".gf-reading-page")).not.toBeNull();
+    } finally {
+      await runtime.cleanup();
+    }
+  });
+
+  test("skips the loading surfaces when the view resolves immediately", async () => {
+    const runtime = await renderApp(1340);
+
+    try {
+      expect(runtime.container.querySelector(".gf-boot")).toBeNull();
+      expect(runtime.container.querySelector(".gf-view-loading")).toBeNull();
+      expect(runtime.container.querySelector(".gf-detail-loading")).toBeNull();
+      expect(
+        runtime.container.querySelector(".gf-statusbar [role='status']"),
+      ).toBeNull();
+      expect(runtime.query(".gf-matrix-card")).not.toBeNull();
     } finally {
       await runtime.cleanup();
     }

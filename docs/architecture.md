@@ -53,6 +53,7 @@ Pydantic models in `grafit_server/schema.py` define request and response contrac
 - The root route opens Overview, and course routes open directly into the course shell without an entry prompt
 - Study centers the selected topic and shows its published content, with a collapsible bibliography
 - Keyboard shortcuts open quick search, cycle the three course views, and close transient panels
+- Loading skeletons and the status bar pending label appear only after 150ms of pending work, so fast responses render directly
 - `Ctrl G` advances through the course tabs and returns from Overview or Help to Matrix
 - Entering Study or Overview collapses Details, and closing Overview, Help, or About restores the state suspended when the destination opened
 - Leaving Study keeps the current Details state, a manual toggle in Study takes precedence, and selecting a prerequisite stays in Study

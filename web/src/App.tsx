@@ -23,6 +23,7 @@ import { StudyView } from "./components/StudyView";
 import { CourseViewLoading } from "./components/CourseViewLoading";
 import { DismissalProvider } from "./components/DismissalProvider";
 import { statusesForTopics } from "./lib/progress";
+import { useDelayedFlag } from "./hooks/useDelayedFlag";
 import { useMediaQuery } from "./hooks/useMediaQuery";
 import { prefersReducedMotion } from "./theme/motion";
 import {
@@ -490,6 +491,14 @@ export default function App() {
   activeTopicIdRef.current = activeTopic?.id ?? "";
   const selectedCourse = courses.find((item) => item.id === courseId) ?? null;
   const contentError = viewError ?? bootError;
+  const courseContentReady = Boolean(activeCourse && view && statuses);
+  const detailContentReady = Boolean(activeCourse && activeTopic && view && statuses);
+  const bootVisible = useDelayedFlag(!courseId && !bootError);
+  const courseLoadingVisible = useDelayedFlag(!courseContentReady);
+  const detailLoadingVisible = useDelayedFlag(!detailContentReady);
+  const statusPendingVisible = useDelayedFlag(
+    !overviewOpen && !helpOpen && !aboutOpen && (viewPending || !activeCourse),
+  );
 
   useEffect(() => {
     if (route.name !== "course" || !activeCourse) return;
@@ -838,11 +847,11 @@ export default function App() {
       );
     }
 
-    return (
+    return bootVisible ? (
       <div className="gf-boot" role="status">
         {APP_LOADING}
       </div>
-    );
+    ) : null;
   }
 
   const detailContent =
@@ -858,9 +867,9 @@ export default function App() {
         onClose={handleDetailClose}
         onOpenStudy={() => changeViewMode("study", { forceDetailClose: true })}
       />
-    ) : (
+    ) : detailLoadingVisible ? (
       <DetailLoading />
-    );
+    ) : null;
 
   const showViewBar = !aboutOpen && !helpOpen && !overviewOpen;
 
@@ -1042,9 +1051,9 @@ export default function App() {
             ) : !aboutOpen && !overviewOpen ? (
               contentError ? (
                 <ErrorPane message={contentError} onRetry={handleContentRetry} />
-              ) : (
+              ) : courseLoadingVisible ? (
                 <CourseViewLoading mode={displayViewMode} />
-              )
+              ) : null
             ) : null}
 
             <AboutPage hidden={!aboutOpen} theme={theme} onBack={handleCloseAbout} />
@@ -1068,9 +1077,7 @@ export default function App() {
           helpOpen={helpOpen}
           aboutOpen={aboutOpen}
           chainOnly={chainOnly}
-          pending={
-            !overviewOpen && !helpOpen && !aboutOpen && (viewPending || !activeCourse)
-          }
+          pending={statusPendingVisible}
           storageError={storageError}
           error={overviewOpen || helpOpen || aboutOpen ? null : contentError}
           onRetry={handleContentRetry}

@@ -46,6 +46,8 @@ Compact banner pages use a preview-only style override to stay visible at deskto
 | `status-pending`      | A view refresh is in flight, or the active course is still missing    | Status bar `Updating view...` with a pending icon                                          | `web/states/status-pending.html`      |
 | `graph-measuring`     | Graph is not ready and no measurement error is set                    | Absolute graph skeleton while fonts, canvas text, layout, and viewport measurements settle | `web/states/graph-measuring.html`     |
 
+Loading surfaces and the status bar pending label appear only after the work stays pending for 150ms. A faster response renders content directly without a loading flash.
+
 ## Error states
 
 | ID                            | Trigger                                                            | Visible surface                                                                                                                                                         | Preview                                       |
