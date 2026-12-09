@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { api } from "./lib/api";
 import { parseRoute, serializeRoute, type Route } from "./lib/route";
 import { withViewTransition } from "./lib/viewTransition";
+import { courseName } from "./i18n/content";
 import { AboutPage } from "./components/AboutPage";
 import { AppStatusPage } from "./components/AppStatusPage";
 import { CourseSidebar } from "./components/CourseSidebar";
@@ -527,7 +528,7 @@ export default function App() {
         : route.view === "graph"
           ? t("app.graph")
           : t("app.study");
-    document.title = `${selectedCourse.name} ${view} - ${t("app.title")}`;
+    document.title = `${courseName(selectedCourse)} ${view} - ${t("app.title")}`;
   }, [route, selectedCourse, courseNotFound, t]);
 
   useEffect(() => {

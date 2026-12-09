@@ -3,7 +3,8 @@ import { readFileSync } from "node:fs";
 import { act } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { StudyView } from "../src/components/StudyView";
-import { bibliographyCitation, materialKindLabel } from "../src/strings";
+import i18n from "../src/i18n";
+import { bibliographyCitation, materialKindLabel } from "../src/i18n/labels";
 import type {
   BibliographyEntry,
   Course,
@@ -71,6 +72,7 @@ const study: TopicStudy = {
       locator: null,
       url: null,
       note: null,
+      language: "id",
     },
   ],
   exercises: [
@@ -190,7 +192,7 @@ function renderStudy(selected: Topic = topic, selectedCourse: Course = course): 
 describe("bibliographyCitation", () => {
   test("does not repeat an author that is also the publisher", () => {
     expect(
-      bibliographyCitation({
+      bibliographyCitation(i18n.t, {
         authors: ["Python Software Foundation"],
         edition: null,
         year: null,
@@ -200,9 +202,9 @@ describe("bibliographyCitation", () => {
   });
 
   test("normalizes material kind labels and preserves unknown kinds", () => {
-    expect(materialKindLabel("slide")).toBe("Slide");
-    expect(materialKindLabel("practice")).toBe("Practice");
-    expect(materialKindLabel("custom")).toBe("custom");
+    expect(materialKindLabel(i18n.t, "slide")).toBe("Slide");
+    expect(materialKindLabel(i18n.t, "practice")).toBe("Practice");
+    expect(materialKindLabel(i18n.t, "custom")).toBe("custom");
   });
 });
 
@@ -275,6 +277,7 @@ describe("StudyView topic header", () => {
     expect(markup).toContain("Recommended resources");
     expect(markup).toContain("Materials");
     expect(markup).toContain('class="gf-study-prerequisite"');
+    expect(markup).toContain("Feedback on this topic");
   });
 
   test("renders readings, exercises, recommendations, and materials", () => {
@@ -308,6 +311,7 @@ describe("StudyView topic header", () => {
     expect(markup).toContain('<span class="gf-sr-only">No public link</span>');
     expect(markup).not.toContain("gf-study-row-state");
     expect(markup).toContain("Course guide notes");
+    expect(markup).toContain('class="gf-language-pill">ID</span>');
   });
 
   test("shows empty states when a topic has no published content", () => {

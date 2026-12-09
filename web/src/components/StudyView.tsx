@@ -108,14 +108,17 @@ function RowMeta({
   kind,
   label,
   text,
+  language,
 }: {
   kind: string | null;
   label: string | null;
   text: string;
+  language?: "en" | "id";
 }) {
-  if (!kind && !text) return null;
+  if (!kind && !text && language !== "id") return null;
   return (
     <span className="gf-study-row-meta">
+      {language === "id" ? <span className="gf-language-pill">ID</span> : null}
       {kind && label ? <SourcePill kind={kind} label={label} /> : null}
       {kind && text ? " " : null}
       {text}
@@ -138,7 +141,7 @@ function StudyItemRow({
     <>
       <span className="gf-study-row-copy">
         <span className="gf-study-row-title">{item.title}</span>
-        <RowMeta kind={kind} label={kindLabel} text={meta} />
+        <RowMeta kind={kind} label={kindLabel} text={meta} language={item.language} />
         {item.note && <span className="gf-study-row-note">{item.note}</span>}
       </span>
       {item.url ? (
@@ -191,6 +194,7 @@ function SourceRow({ entry }: { entry: BibliographyEntry }) {
           kind={entry.kind}
           label={bibliographyKindLabel(t, entry.kind)}
           text={meta}
+          language={entry.language}
         />
       </span>
       {entry.url ? (

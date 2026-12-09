@@ -22,10 +22,12 @@ def test_list_courses():
         "id",
         "code",
         "name",
+        "name_id",
         "term",
         "topic_count",
         "topic_ids",
         "topic_labels",
+        "topic_labels_id",
         "topic_source_titles",
         "audit_status",
     }
@@ -33,6 +35,10 @@ def test_list_courses():
     assert entry["topic_ids"] == [topic.id for topic in COURSE.topics]
     assert entry["topic_labels"] == {
         topic.id: topic.display_title for topic in COURSE.topics
+    }
+    assert entry["topic_labels_id"] == {
+        topic.id: topic.display_title_id or topic.display_title
+        for topic in COURSE.topics
     }
     assert entry["topic_source_titles"] == {
         topic.id: topic.title for topic in COURSE.topics
@@ -58,6 +64,7 @@ def test_get_course_returns_status_free_detail():
             "key": material.key,
             "title": material.title,
             "kind": material.kind,
+            "language": material.language,
         }
         for material in COURSE.unassigned_materials
     ]

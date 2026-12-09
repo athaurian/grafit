@@ -32,6 +32,7 @@ export interface MaterialPointer {
   key: string;
   title: string;
   kind: "slide" | "lab" | "material" | "practice";
+  language: "en" | "id";
 }
 
 export interface BibliographyEntry {
@@ -43,6 +44,7 @@ export interface BibliographyEntry {
   year: number | null;
   publisher: string | null;
   url: string | null;
+  language: "en" | "id";
 }
 
 export interface StudyItem {
@@ -53,6 +55,7 @@ export interface StudyItem {
   locator: string | null;
   url: string | null;
   note: string | null;
+  language: "en" | "id";
 }
 
 export interface StudyMaterial {
@@ -75,6 +78,7 @@ export interface Topic {
   sub_cpmks: string[];
   title: string;
   display_title: string;
+  display_title_id: string | null;
   prerequisites: string[];
   reference: Reference;
   study: TopicStudy;
@@ -91,17 +95,23 @@ export interface CourseMeta {
   id: string;
   code: string;
   name: string;
+  name_id: string | null;
   term: string;
   topic_count: number;
   topic_ids: string[];
   topic_labels: Record<string, string>;
+  topic_labels_id: Record<string, string>;
   topic_source_titles: Record<string, string>;
   audit_status: string;
 }
 
 export interface Course extends Omit<
   CourseMeta,
-  "topic_count" | "topic_ids" | "topic_labels" | "topic_source_titles"
+  | "topic_count"
+  | "topic_ids"
+  | "topic_labels"
+  | "topic_labels_id"
+  | "topic_source_titles"
 > {
   reviewed_on: string;
   source_scope_label: string;

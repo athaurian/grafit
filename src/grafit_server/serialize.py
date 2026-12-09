@@ -23,6 +23,7 @@ def _reference_out(reference: Any) -> dict[str, Any]:
                 "key": material.key,
                 "title": material.title,
                 "kind": material.kind,
+                "language": material.language,
             }
             for material in reference.supporting_materials
         ],
@@ -53,6 +54,7 @@ def _published_study_items(
                 "locator": item.locator,
                 "url": item.url or (entry.url if entry else None),
                 "note": item.note,
+                "language": item.language or (entry.language if entry else "en"),
             }
         )
     return result
@@ -143,6 +145,7 @@ def _course_detail(course: Any) -> dict[str, Any]:
         "id": course.id,
         "code": course.code,
         "name": course.name,
+        "name_id": course.name_id,
         "term": course.term,
         "reviewed_on": course.reviewed_on,
         "source_scope_label": course.source_scope_label,
@@ -154,6 +157,7 @@ def _course_detail(course: Any) -> dict[str, Any]:
                 "sub_cpmks": list(topic.sub_cpmks),
                 "title": topic.title,
                 "display_title": topic.display_title,
+                "display_title_id": topic.display_title_id,
                 "prerequisites": list(topic.prerequisites),
                 "reference": _reference_out(topic.reference),
                 "study": _study_out(topic, bibliography_by_id),
@@ -174,6 +178,7 @@ def _course_detail(course: Any) -> dict[str, Any]:
                 "key": material.key,
                 "title": material.title,
                 "kind": material.kind,
+                "language": material.language,
             }
             for material in course.unassigned_materials
         ],
@@ -187,6 +192,7 @@ def _course_detail(course: Any) -> dict[str, Any]:
                 "year": entry.year,
                 "publisher": entry.publisher,
                 "url": entry.url,
+                "language": entry.language,
             }
             for entry in course.bibliography
             if entry.publication_ready

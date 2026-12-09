@@ -36,6 +36,11 @@
       "enum": ["Not Audited", "Audited"],
       "description": "Whether a person has reviewed a curated claim."
     },
+    "language": {
+      "type": "string",
+      "enum": ["en", "id"],
+      "description": "Language of a source or label. Absent means English."
+    },
     "availability": {
       "type": "string",
       "enum": ["present", "none"],
@@ -76,6 +81,9 @@
           "type": "string",
           "description": "English display title without a source URL or file name."
         },
+        "language": {
+          "$ref": "#/$defs/language"
+        },
         "kind": {
           "type": "string",
           "enum": ["slide", "lab", "material", "practice"],
@@ -111,6 +119,9 @@
           "type": "string",
           "minLength": 1,
           "description": "English source title."
+        },
+        "language": {
+          "$ref": "#/$defs/language"
         },
         "authors": {
           "type": "array",
@@ -161,6 +172,9 @@
           "minLength": 1,
           "description": "English reading title."
         },
+        "language": {
+          "$ref": "#/$defs/language"
+        },
         "bibliography_id": {
           "type": "string",
           "minLength": 1,
@@ -208,6 +222,9 @@
           "type": "string",
           "minLength": 1,
           "description": "English exercise title."
+        },
+        "language": {
+          "$ref": "#/$defs/language"
         },
         "kind": {
           "type": "string",
@@ -261,6 +278,9 @@
           "type": "string",
           "minLength": 1,
           "description": "English resource title."
+        },
+        "language": {
+          "$ref": "#/$defs/language"
         },
         "bibliography_id": {
           "type": "string",
@@ -366,6 +386,11 @@
           "type": "string",
           "description": "English course name."
         },
+        "name_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Indonesian course name."
+        },
         "term": {
           "type": "string",
           "description": "Teaching term label."
@@ -445,6 +470,11 @@
           "type": "string",
           "minLength": 1,
           "description": "Curated sentence-case topic label for display."
+        },
+        "display_title_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Indonesian curated topic label. Falls back to display_title."
         },
         "prerequisites": {
           "type": "array",

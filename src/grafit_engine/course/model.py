@@ -34,6 +34,7 @@ class MaterialPointer:
     key: str
     title: str
     kind: str
+    language: str = "en"
 
 
 @dataclass(frozen=True)
@@ -47,6 +48,7 @@ class BibliographyEntry:
     year: int | None = None
     publisher: str | None = None
     url: str | None = None
+    language: str = "en"
 
 
 @dataclass(frozen=True)
@@ -60,6 +62,7 @@ class StudyItem:
     url: str | None
     note: str | None
     publication_ready: bool
+    language: str | None = None
 
 
 @dataclass(frozen=True)
@@ -86,6 +89,7 @@ class Topic:
     prerequisites: tuple[str, ...]
     reference: Reference
     study: TopicStudy | None = None
+    display_title_id: str | None = None
 
 
 @dataclass(frozen=True)
@@ -109,3 +113,4 @@ class Course:
     edges: tuple[Edge, ...]
     unassigned_materials: tuple[MaterialPointer, ...] = ()
     bibliography: tuple[BibliographyEntry, ...] = ()
+    name_id: str | None = None

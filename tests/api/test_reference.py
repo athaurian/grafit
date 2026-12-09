@@ -56,6 +56,7 @@ def test_reference_shape_matches_api_contract():
         "id",
         "code",
         "name",
+        "name_id",
         "term",
         "reviewed_on",
         "source_scope_label",
@@ -75,6 +76,7 @@ def test_reference_shape_matches_api_contract():
         "sub_cpmks",
         "title",
         "display_title",
+        "display_title_id",
         "prerequisites",
         "reference",
         "study",
@@ -92,6 +94,7 @@ def test_supporting_material_is_exposed_by_the_api():
             "key": "material:216126",
             "title": "Floating-Point Numbers",
             "kind": "material",
+            "language": "en",
         }
     ]
     assert body["unassigned_materials"] == []
@@ -107,6 +110,7 @@ def test_calc_practice_pointer_is_exposed_by_the_api():
         "key": "practice:calc1-218731-01",
         "title": "Worksheet 1",
         "kind": "practice",
+        "language": "en",
     } in topic["reference"]["supporting_materials"]
 
 

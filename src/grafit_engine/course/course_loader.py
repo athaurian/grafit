@@ -136,6 +136,7 @@ def _parse_material_pointer(raw: dict[str, Any], where: str) -> MaterialPointer:
         key=key,
         title=_field(raw, "title", str, where),
         kind=kind,
+        language=_language(raw, where, "en"),
     )
 
 
@@ -158,6 +159,18 @@ def _optional_string(raw: dict[str, Any], key: str, where: str) -> str | None:
     value = raw[key]
     if not isinstance(value, str) or not value:
         raise CourseError(f"{where}: field {key} has the wrong type")
+    return value
+
+
+LANGUAGES = {"en", "id"}
+
+
+def _language(raw: dict[str, Any], where: str, default: str | None) -> str | None:
+    value = raw.get("language", default)
+    if value is None:
+        return None
+    if not isinstance(value, str) or value not in LANGUAGES:
+        raise CourseError(f"{where}: field language has an unsupported value")
     return value
 
 
@@ -199,6 +212,7 @@ def _parse_bibliography_entry(
         year=year,
         publisher=_optional_string(raw, "publisher", where),
         url=_public_url(_optional_string(raw, "url", where), where),
+        language=_language(raw, where, "en"),
     )
 
 
@@ -224,6 +238,7 @@ def _parse_study_item(
         url=_public_url(_optional_string(raw, "url", where), where),
         note=_optional_string(raw, "note", where),
         publication_ready=_field(raw, "publication_ready", bool, where),
+        language=_language(raw, where, None),
     )
 
 
@@ -301,6 +316,7 @@ def _parse_topic(raw: dict[str, Any], where: str) -> Topic:
         prerequisites=prerequisites,
         reference=_parse_reference(_field(raw, "reference", dict, where), where),
         study=_parse_study(study_raw, where) if study_raw is not None else None,
+        display_title_id=_optional_string(raw, "display_title_id", where),
     )
 
 
@@ -357,6 +373,7 @@ def load_course(path: str | Path) -> Course:
             for index, item in enumerate(unassigned_materials)
         ),
         bibliography=bibliography,
+        name_id=_optional_string(meta, "name_id", "course"),
     )
     _validate_schema(raw, source)
     return course

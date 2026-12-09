@@ -30,6 +30,7 @@ class MaterialPointerOut(BaseModel):
     key: str
     title: str
     kind: MaterialKind
+    language: Literal["en", "id"]
 
 
 class ReferenceOut(BaseModel):
@@ -54,6 +55,7 @@ class BibliographyEntryOut(BaseModel):
     year: int | None
     publisher: str | None
     url: str | None
+    language: Literal["en", "id"]
 
 
 class StudyItemOut(BaseModel):
@@ -64,6 +66,7 @@ class StudyItemOut(BaseModel):
     locator: str | None
     url: str | None
     note: str | None
+    language: Literal["en", "id"]
 
 
 class StudyMaterialOut(BaseModel):
@@ -86,6 +89,7 @@ class TopicOut(BaseModel):
     sub_cpmks: list[str]
     title: str
     display_title: str
+    display_title_id: str | None
     prerequisites: list[str]
     reference: ReferenceOut
     study: TopicStudyOut
@@ -102,10 +106,12 @@ class CourseSummary(BaseModel):
     id: str
     code: str
     name: str
+    name_id: str | None
     term: str
     topic_count: int
     topic_ids: list[str]
     topic_labels: dict[str, str]
+    topic_labels_id: dict[str, str]
     topic_source_titles: dict[str, str]
     audit_status: str
 
@@ -118,6 +124,7 @@ class CourseDetail(BaseModel):
     id: str
     code: str
     name: str
+    name_id: str | None
     term: str
     reviewed_on: str
     source_scope_label: str

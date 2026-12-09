@@ -1,7 +1,11 @@
-import type { Topic } from "../types";
+import { topicName } from "../i18n/content";
 
-export function displayTitle(topic: Pick<Topic, "title" | "display_title">): string {
-  return topic.display_title || topic.title;
+export function displayTitle(topic: {
+  title: string;
+  display_title: string;
+  display_title_id?: string | null;
+}): string {
+  return topicName(topic);
 }
 
 export function formatSubCpmks(labels: string[]): string {

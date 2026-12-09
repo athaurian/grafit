@@ -24,18 +24,26 @@ All archive references remain unaudited. Every dataset uses `pending_confirmatio
 | Part               | Key fields                                                                                                                                                                                      |
 | :----------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Top level          | `schema_version`, `course`, `nodes`, `edges`                                                                                                                                                    |
-| Course             | `id`, `code`, `name`, `term`, `reviewed_on`, `source_scope_label`, `audit_status`, optional publication metadata, and `bibliography`                                                            |
+| Course             | `id`, `code`, `name`, optional `name_id`, `term`, `reviewed_on`, `source_scope_label`, `audit_status`, optional publication metadata, and `bibliography`                                        |
 | Node identity      | `id` and `week`                                                                                                                                                                                 |
-| Node curriculum    | `sub_cpmks`, `title`, and `display_title`                                                                                                                                                       |
+| Node curriculum    | `sub_cpmks`, `title`, `display_title`, and optional `display_title_id`                                                                                                                          |
 | Node relationships | `prerequisites`, `reference`, and optional `study`                                                                                                                                              |
 | Reference          | `availability`, `audit_status`, `slide_file_titles`, `slide_numbers_by_key`, `lab_topic`, `location_label`, `question_codes`, `provenance`, `publication_ready`, and optional material pointers |
-| Bibliography entry | `id`, `kind`, `title`, optional authors, edition, year, publisher, url, and `publication_ready`                                                                                                 |
-| Study item         | `id`, `title`, optional bibliography_id, source, locator, url, note, and `publication_ready`                                                                                                    |
+| Bibliography entry | `id`, `kind`, `title`, optional `language`, authors, edition, year, publisher, url, and `publication_ready`                                                                                     |
+| Study item         | `id`, `title`, optional `language`, bibliography_id, source, locator, url, note, and `publication_ready`                                                                                        |
 | Study exercise     | Study item fields plus required `kind`                                                                                                                                                          |
 | Study material     | `key` and `publication_ready`                                                                                                                                                                   |
 | Edge               | `from`, `to`, `basis`, `audit_status`                                                                                                                                                           |
 
 `course.source_scope_label` describes the source inventory. Workflow state remains in `course.publication_status`. Node `title` preserves source wording for provenance and search. Node `display_title` contains the curated sentence-case label used by the API and frontend.
+
+### Bilingual labels
+
+- English stays canonical. `course.name_id` and `node.display_title_id` are optional Indonesian labels, and the frontend uses them only while the interface locale is Indonesian, falling back to the English value when absent
+- `language` marks the language of a source on bibliography entries, Study items, and material pointers. It accepts `en` or `id`, and an absent value means `en`
+- Only Indonesian-language sources are tagged explicitly, so English sources stay untagged. A Study item inherits its bibliography entry's language when it has no tag of its own
+- The interface shows an `ID` pill beside tagged sources in Study
+- The API returns both label variants (`name` and `name_id`, `display_title` and `display_title_id`, `topic_labels` and `topic_labels_id`) and never resolves a locale on the server
 
 ### Shared enums
 
@@ -43,6 +51,7 @@ All archive references remain unaudited. Every dataset uses `pending_confirmatio
 | :----------------------------------------- | :----------------------------------------------------------------------------------- |
 | `availability`                             | `present`, `none`                                                                    |
 | `audit_status`                             | `Not Audited`, `Audited`                                                             |
+| `language`                                 | `en`, `id` (absent means `en`)                                                       |
 | Material kinds                             | `slide`, `lab`, `material`, `practice`                                               |
 | Bibliography kinds                         | `book`, `open_textbook`, `course_notes`, `documentation`, `video`, `website`, `tool` |
 | Exercise kinds                             | `textbook`, `practice_set`, `past_exam`, `quiz`, `lab`                               |

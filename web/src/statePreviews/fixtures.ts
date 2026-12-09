@@ -24,6 +24,7 @@ function studyItem(
     locator: null,
     url: null,
     note: null,
+    language: "en",
     ...extras,
   };
 }
@@ -41,6 +42,7 @@ function topic(
     sub_cpmks: ["Sub-CPMK 1"],
     title,
     display_title: title,
+    display_title_id: null,
     prerequisites,
     reference: {
       availability: "none",
@@ -117,6 +119,7 @@ const bibliography: BibliographyEntry[] = [
     year: 2024,
     publisher: "Example Press",
     url: "https://example.com/book",
+    language: "en",
   },
   {
     id: "notes-alpha",
@@ -127,6 +130,7 @@ const bibliography: BibliographyEntry[] = [
     year: 2026,
     publisher: null,
     url: "https://example.com/notes",
+    language: "en",
   },
 ];
 
@@ -134,6 +138,7 @@ export const previewCourseMeta: CourseMeta = {
   id: "preview-course",
   code: "PREV101",
   name: "Preview course",
+  name_id: null,
   term: "Preview term 2026/2027",
   topic_count: 4,
   topic_ids: ["topic-alpha", "topic-beta", "topic-gamma", "topic-delta"],
@@ -142,6 +147,12 @@ export const previewCourseMeta: CourseMeta = {
     "topic-beta": "Beta topic",
     "topic-gamma": "Gamma topic",
     "topic-delta": "Delta topic",
+  },
+  topic_labels_id: {
+    "topic-alpha": "Topik alfa",
+    "topic-beta": "Topik beta",
+    "topic-gamma": "Topik gama",
+    "topic-delta": "Topik delta",
   },
   topic_source_titles: {
     "topic-alpha": "Alpha topic",

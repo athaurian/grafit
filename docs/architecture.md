@@ -65,7 +65,7 @@ Pydantic models in `grafit_server/schema.py` define request and response contrac
 - `#/courses/{id}/{matrix|graph|study}` selects a course view, and an optional topic segment selects a topic
 - A course route without a topic replaces the address with the first topic, and an unknown course shows the shared not-found page
 - An unknown topic also canonicalizes to the first topic, while the course remains visible
-- Theme, panel state, and progress stay out of the URL, so a shared link never carries personal progress
+- Theme, panel state, and progress stay out of the URL, so a shared link never carries personal progress. The interface language is the exception and is carried by `?lang=`
 - `document.title` follows the active route
 
 #### History
@@ -78,6 +78,24 @@ Pydantic models in `grafit_server/schema.py` define request and response contrac
 | Select a course or search result from Help or About | Replace |
 | Close a destination                                 | Replace |
 | Default topic selection or invalid route            | Replace |
+
+### Internationalization
+
+- Interface copy is English or Indonesian through i18next and react-i18next
+- Catalogs are in `web/src/i18n/locales/en.ts` and `id.ts`, and `web/src/i18n/index.ts` initializes the runtime
+- Language selection follows a fixed order:
+  1. The `?lang=` parameter
+  2. The `grafit:language` browser value
+  3. The browser language
+  4. English as the fallback
+- The Help page language switch updates the URL, the stored preference, and `document.documentElement.lang`
+- Dates and plurals use the active locale through `Intl`
+- Enum values such as `Covered`, `Partial`, and `Missing` stay canonical in data and are translated only for display
+- Course content remains English, but curated Indonesian labels (`name_id`, `display_title_id`) are shown while the interface locale is Indonesian, with English as the fallback. Bibliography titles and locators remain English
+- Sources tagged `language: id` show an `ID` pill in Study, and English stays the untagged default
+- Server error prose also remains English
+- Static `noscript` copy stays English because it renders without JavaScript
+- Indonesian occurs in the interface catalogs and the curated data labels, the documented exception to the English-only repository rule. English stays the default for every other data value, including source titles and locators
 
 ### Help and search
 
