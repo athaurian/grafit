@@ -21,12 +21,10 @@ OUTPUT = ROOT / "data" / "courses" / "kombistek.json"
 
 SAYLOR = "https://saylordotorg.github.io/text_business-communication-for-success/"
 CH1 = SAYLOR + "s05-effective-business-communicati.html"
-CH3 = SAYLOR + "s07-understanding-your-audience.html"
 CH5 = SAYLOR + "s09-writing-preparation.html"
 CH6 = SAYLOR + "s10-writing.html"
 CH7 = SAYLOR + "s11-revising-and-presenting-your-w.html"
 CH8 = SAYLOR + "s12-feedback-in-the-writing-proces.html"
-CH9 = SAYLOR + "s13-business-writing-in-action.html"
 CH9_EMAIL = SAYLOR + "s13-01-text-e-mail-and-netiquette.html"
 CH9_MEMO = SAYLOR + "s13-02-memorandums-and-letters.html"
 CH9_PROPOSAL = SAYLOR + "s13-03-business-proposal.html"
@@ -76,24 +74,19 @@ VIDEOS = (
         "https://www.youtube.com/watch?v=qFWsTsvJ8Xw",
     ),
     (
-        "kombistek-video-miscommunication",
-        "How miscommunication happens (and how to avoid it)",
-        "https://www.youtube.com/watch?v=gCfzeONu3Mo",
+        "kombistek-video-improve",
+        "How to improve your Business Communication?",
+        "https://www.youtube.com/watch?v=SSgOiUNxlOA",
     ),
     (
-        "kombistek-video-planning",
-        "How to plan written and spoken messages",
-        "https://www.youtube.com/watch?v=6Rf5eLQ1wsc",
+        "kombistek-video-nonverbal",
+        "Verbal and Non-verbal Communications",
+        "https://www.youtube.com/watch?v=Nhg1_6NdDfo",
     ),
     (
         "kombistek-video-completing",
         "Completing business messages",
         "https://www.youtube.com/watch?v=TYRFa8mc-lw",
-    ),
-    (
-        "kombistek-video-verbal",
-        "Verbal and nonverbal communication",
-        "https://www.youtube.com/watch?v=wOhLMEKLTKE",
     ),
     (
         "kombistek-video-social",
@@ -116,14 +109,24 @@ VIDEOS = (
         "https://youtu.be/6aQngN8ml9o",
     ),
     (
+        "kombistek-video-report-planning",
+        "Part A Understanding and Planning Reports and Proposals -1",
+        "https://youtu.be/rvgTfmnoJ3o",
+    ),
+    (
         "kombistek-video-reports",
-        "Writing proposals",
+        "Writing Proposals",
         "https://youtu.be/moJNIbsjgI4",
     ),
     (
         "kombistek-video-presentations",
-        "31 creative presentation ideas",
+        "31 Creative Presentation Ideas to Delight Your Audience",
         "https://youtu.be/BuB7IhWZnJs",
+    ),
+    (
+        "kombistek-video-enhancing",
+        "Statistics 101 - Data Visualization",
+        "https://youtu.be/SKv7xUvJSpk",
     ),
     (
         "kombistek-video-careers",
@@ -131,24 +134,9 @@ VIDEOS = (
         "https://youtu.be/uG2aEh5xBJE",
     ),
     (
-        "kombistek-video-interviews",
-        "Answering any interview question: three vital steps to success",
-        "https://www.youtube.com/watch?v=vlWyd-NjqQs",
-    ),
-    (
-        "kombistek-video-enhancing",
-        "How to avoid death by PowerPoint",
-        "https://www.youtube.com/watch?v=Iwpi1Lm6dFo",
-    ),
-    (
-        "kombistek-video-story",
-        "The secret structure of great talks",
-        "https://www.youtube.com/watch?v=1nYFpuc2Umk",
-    ),
-    (
-        "kombistek-video-feedback",
-        "The secret to giving great feedback",
-        "https://www.youtube.com/watch?v=wtl5UrrgU8c",
+        "kombistek-video-interviewing",
+        "Chapter 14: Applying and Interviewing For Employment",
+        "https://youtu.be/KdXxGicdFe0",
     ),
 )
 
@@ -158,6 +146,7 @@ COURSE = {
     "id": "kombistek",
     "code": "CSIM603291",
     "name": "Business and Technical Communication",
+    "name_id": "Komunikasi Bisnis dan Teknis",
     "term": "Odd Semester 2026/2027",
     "reviewed_on": "2026-12-03",
     "source_scope_label": (
@@ -239,6 +228,15 @@ COURSE = {
             "url": "https://isbnsearch.org/isbn/9780134562186",
             "publication_ready": False,
         },
+        {
+            "id": "lindsell-roberts-ai",
+            "kind": "book",
+            "title": "Business Writing with AI",
+            "authors": ["S. Lindsell-Roberts"],
+            "year": 2024,
+            "publisher": "John Willey & Sons",
+            "publication_ready": False,
+        },
     ]
     + [
         {
@@ -280,9 +278,12 @@ TOPICS = (
         "id": "kombistek-w04-business-messages",
         "week": 4,
         "sub_cpmk": "Sub-CPMK 3",
-        "title": "Business messages and audience needs",
-        "material": "Business messages and audience needs",
-        "provenance": "BRP and schedule. Guest-lecture week, audience topic retained.",
+        "title": "Guest lecture: digital and social media",
+        "material": "Guest lecture: digital and social media",
+        "provenance": (
+            "BRP week 4 lists a guest lecture on 16 September 2026 with "
+            "[1] Ch 7-8, covering digital and social media."
+        ),
     },
     {
         "id": "kombistek-w05-digital-media",
@@ -302,16 +303,20 @@ TOPICS = (
         "id": "kombistek-w07-persuasive-messages",
         "week": 7,
         "sub_cpmk": "Sub-CPMK 3",
-        "title": "Negative and persuasive messages",
-        "material": "Negative and persuasive messages",
-        "provenance": "BRP and schedule. Quiz week, message-strategy topic retained.",
+        "title": "Quiz 2 and material review",
+        "material": "Quiz 2 and material review",
+        "provenance": (
+            "BRP week 7 lists Kuis 2 on 6 October 2026 with [1] Ch 11-12 "
+            "and a review of the earlier weeks."
+        ),
     },
     {
         "id": "kombistek-w09-reports-research",
         "week": 9,
         "sub_cpmk": "Sub-CPMK 4",
-        "title": "Finding and evaluating information for reports",
-        "material": "Finding and evaluating information for reports",
+        "title": "Reports and proposals",
+        "material": "Reports and proposals",
+        "provenance": "BRP week 9 covers Reports and Proposal with [1] Ch 13.",
     },
     {
         "id": "kombistek-w10-writing-reports",
@@ -359,6 +364,29 @@ TOPICS = (
         "provenance": "BRP and schedule, weeks 14-15, final presentation.",
     },
 )
+
+TOPIC_LABELS_ID = {
+    "kombistek-w01-foundations": "Fondasi komunikasi bisnis dan AI",
+    "kombistek-w02-writing-process": "Proses menulis tiga tahap",
+    "kombistek-w03-completing-messages": "Merencanakan dan menyelesaikan pesan bisnis",
+    "kombistek-w04-business-messages": "Kuliah tamu: media digital dan sosial",
+    "kombistek-w05-digital-media": "Media digital, sosial, dan visual",
+    "kombistek-w06-brief-messages": "Pesan singkat",
+    "kombistek-w07-persuasive-messages": "Kuis 2 dan tinjauan materi",
+    "kombistek-w09-reports-research": "Laporan dan proposal",
+    "kombistek-w10-writing-reports": "Menulis dan menyelesaikan laporan dan proposal",
+    "kombistek-w11-presentations": "Mengembangkan dan menyampaikan presentasi bisnis",
+    "kombistek-w12-employment": "Pesan lamaran kerja dan wawancara",
+    "kombistek-w13-cv-interview": "Persiapan CV dan wawancara",
+    "kombistek-w14-proposal-presentation": "Presentasi proposal bisnis",
+    "kombistek-w15-presentation-review": "Umpan balik dan refleksi presentasi",
+}
+
+TOPIC_LABELS_EN = {
+    "kombistek-w04-business-messages": "Guest lecture: digital and social media",
+    "kombistek-w07-persuasive-messages": "Quiz 2 and material review",
+    "kombistek-w09-reports-research": "Reports and proposals",
+}
 
 EDGES = (
     ("kombistek-w01-foundations", "kombistek-w02-writing-process"),
@@ -484,13 +512,10 @@ STUDY = {
                 "Use the video as a short introduction to the course theme.",
             ),
             recommended(
-                "kombistek-w01-rec-miscommunication",
-                "How miscommunication happens (and how to avoid it)",
-                "https://www.youtube.com/watch?v=gCfzeONu3Mo",
-                (
-                    "See the communication model animated and learn where "
-                    "messages get lost."
-                ),
+                "kombistek-w01-rec-improve",
+                "How to improve your Business Communication?",
+                "https://www.youtube.com/watch?v=SSgOiUNxlOA",
+                "Use the BRP video to frame the course's communication goals.",
             ),
         ],
     },
@@ -528,12 +553,6 @@ STUDY = {
             ),
         ],
         "recommended": [
-            recommended(
-                "kombistek-w02-rec-planning",
-                "How to plan written and spoken messages",
-                "https://www.youtube.com/watch?v=6Rf5eLQ1wsc",
-                "Reinforce the planning stage with a lesson from Alanis Business Academy.",
-            ),
             recommended(
                 "kombistek-w02-rec-invention",
                 "Invention: starting the writing process",
@@ -615,58 +634,48 @@ STUDY = {
     "kombistek-w04-business-messages": {
         "readings": [
             reading(
-                "kombistek-w04-read-audience",
-                "Understanding audience and perception",
-                "Chapter 3, Sections 3.3-3.5",
-                CH3,
-                "Analyze audience differences and listen for understanding.",
+                "kombistek-w04-read-digital",
+                "Text, email, and netiquette",
+                "Chapter 9, Section 9.1",
+                CH9_EMAIL,
+                "Choose digital channels and follow professional netiquette.",
             ),
             reading(
-                "kombistek-w04-read-messages",
-                "Email, memos, and letters",
-                "Chapter 9, Sections 9.1-9.2",
-                CH9,
-                "Match message forms to audience and purpose.",
+                "kombistek-w04-read-social",
+                "Viral messages and social networks",
+                "Chapter 15, Section 15.9",
+                CH15_VIRAL,
+                "Examine how social messages spread and how to plan them.",
             ),
         ],
         "exercises": [
             exercise(
-                "kombistek-w04-ex-audience",
-                "Audience analysis exercises",
-                "Section 3.4 Exercises",
-                CH3,
-                "Profile an audience before choosing a message strategy.",
+                "kombistek-w04-ex-digital",
+                "Digital channel etiquette exercises",
+                "Section 9.1 Exercises",
+                CH9_EMAIL,
+                "Rewrite short digital messages for clarity and tone.",
             ),
             exercise(
-                "kombistek-w04-ex-messages",
-                "Email and memo exercises",
-                "Section 9.1 Exercises",
-                CH9,
-                "Apply netiquette and audience orientation to digital messages.",
+                "kombistek-w04-ex-social",
+                "Social media message exercises",
+                "Section 15.9 Exercises",
+                CH15_VIRAL,
+                "Plan a short social media message for a business audience.",
             ),
         ],
         "recommended": [
             recommended(
-                "kombistek-w04-rec-verbal",
-                "Verbal and nonverbal communication",
-                "https://www.youtube.com/watch?v=wOhLMEKLTKE",
-                (
-                    "See how word choice and body language shape the message "
-                    "an audience receives."
-                ),
+                "kombistek-w04-rec-social",
+                "How to use social media for business",
+                "https://www.youtube.com/watch?v=rKtijMCqmvM",
+                "Review how businesses use social media for marketing.",
             ),
             recommended(
-                "kombistek-w04-rec-audience",
-                "Audience analysis overview",
-                (
-                    "https://owl.purdue.edu/owl/subject_specific_writing/"
-                    "professional_technical_writing/audience_analysis/index.html"
-                ),
-                (
-                    "Profile readers by knowledge, needs, and stake before "
-                    "choosing a message strategy."
-                ),
-                bibliography_id="purdue-owl",
+                "kombistek-w04-rec-nonverbal",
+                "Verbal and Non-verbal Communications",
+                "https://www.youtube.com/watch?v=Nhg1_6NdDfo",
+                "Watch the delivery cues that make a live lecture effective.",
             ),
         ],
     },
@@ -893,6 +902,12 @@ STUDY = {
                 "Finding and evaluating sources",
                 "https://youtu.be/6aQngN8ml9o",
                 "Use the video as a walkthrough before the analytical report.",
+            ),
+            recommended(
+                "kombistek-w09-rec-planning",
+                "Part A Understanding and Planning Reports and Proposals -1",
+                "https://youtu.be/rvgTfmnoJ3o",
+                "Plan the report before drafting, as the BRP week 9 topic requires.",
             ),
             recommended(
                 "kombistek-w09-rec-evaluating",
@@ -1152,8 +1167,8 @@ STUDY = {
         "recommended": [
             recommended(
                 "kombistek-w13-rec-interviewing",
-                "Answering any interview question: three vital steps to success",
-                "https://www.youtube.com/watch?v=vlWyd-NjqQs",
+                "Chapter 14: Applying and Interviewing For Employment",
+                "https://youtu.be/KdXxGicdFe0",
                 "Plan answers with the STAR method before the mock interview.",
             ),
             recommended(
@@ -1205,15 +1220,9 @@ STUDY = {
         "recommended": [
             recommended(
                 "kombistek-w14-rec-enhancing",
-                "How to avoid death by PowerPoint",
-                "https://www.youtube.com/watch?v=Iwpi1Lm6dFo",
-                "Use the talk to improve slide design and delivery.",
-            ),
-            recommended(
-                "kombistek-w14-rec-story",
-                "The secret structure of great talks",
-                "https://www.youtube.com/watch?v=1nYFpuc2Umk",
-                "Study the sparkline structure before you frame the proposal story.",
+                "Statistics 101 - Data Visualization",
+                "https://youtu.be/SKv7xUvJSpk",
+                "Review data visualization choices before designing the proposal slides.",
             ),
         ],
     },
@@ -1252,15 +1261,6 @@ STUDY = {
         ],
         "recommended": [
             recommended(
-                "kombistek-w15-rec-feedback",
-                "The secret to giving great feedback",
-                "https://www.youtube.com/watch?v=wtl5UrrgU8c",
-                (
-                    "See a short method for making criticism specific and "
-                    "easy to act on."
-                ),
-            ),
-            recommended(
                 "kombistek-w15-rec-peer-review",
                 "Giving feedback for peer review",
                 (
@@ -1277,7 +1277,7 @@ STUDY = {
 
 
 @normalize_course
-def build() -> dict:
+def _build_normalized() -> dict:
     prerequisites: dict[str, list[str]] = defaultdict(list)
     for source, target in EDGES:
         prerequisites[target].append(source)
@@ -1295,6 +1295,7 @@ def build() -> dict:
             "week": topic["week"],
             "sub_cpmk": topic["sub_cpmk"],
             "title": topic["title"],
+            "display_title_id": TOPIC_LABELS_ID[topic_id],
             "prerequisites": prerequisites.get(topic_id, []),
             "reference": {
                 "availability": "present",
@@ -1345,6 +1346,15 @@ def build() -> dict:
         "nodes": nodes,
         "edges": edges,
     }
+
+
+def build() -> dict:
+    dataset = _build_normalized()
+    for node in dataset["nodes"]:
+        label = TOPIC_LABELS_EN.get(node["id"])
+        if label is not None:
+            node["display_title"] = label
+    return dataset
 
 
 def main() -> None:
