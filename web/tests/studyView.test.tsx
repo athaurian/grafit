@@ -311,7 +311,7 @@ describe("StudyView topic header", () => {
     expect(markup).toContain('<span class="gf-sr-only">No public link</span>');
     expect(markup).not.toContain("gf-study-row-state");
     expect(markup).toContain("Course guide notes");
-    expect(markup).toContain('class="gf-language-flag" aria-hidden="true"');
+    expect(markup).toContain('<svg class="gf-language-flag"');
     expect(markup).toContain('<span class="gf-sr-only">Indonesian</span>');
   });
 

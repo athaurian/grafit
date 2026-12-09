@@ -121,7 +121,7 @@ function RowMeta({
     <span className="gf-study-row-meta">
       {language === "id" ? (
         <>
-          <span className="gf-language-flag" aria-hidden="true" />
+          <Icon name="flag-id" size={14} className="gf-language-flag" />
           <span className="gf-sr-only">{t("study.indonesian")}</span>
         </>
       ) : null}
