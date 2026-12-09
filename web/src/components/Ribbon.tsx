@@ -69,29 +69,36 @@ export function Ribbon({
     const rail = railRef.current;
     if (!rail) return;
     const compact = window.matchMedia("(max-width: 599px)");
+    const root = document.documentElement;
     const sync = () => {
       if (compact.matches) {
-        document.documentElement.style.removeProperty("--gf-rail-width");
+        root.style.removeProperty("--gf-rail-width");
         return;
       }
       const width = Math.ceil(rail.getBoundingClientRect().width);
-      if (width > 0) {
-        document.documentElement.style.setProperty("--gf-rail-width", `${width}px`);
-      } else {
-        document.documentElement.style.removeProperty("--gf-rail-width");
+      if (width <= 0) {
+        root.style.removeProperty("--gf-rail-width");
+        return;
+      }
+      const next = `${width}px`;
+      if (root.style.getPropertyValue("--gf-rail-width") !== next) {
+        root.style.setProperty("--gf-rail-width", next);
       }
     };
     sync();
+    compact.addEventListener("change", sync);
     if (typeof ResizeObserver === "undefined") {
       return () => {
-        document.documentElement.style.removeProperty("--gf-rail-width");
+        compact.removeEventListener("change", sync);
+        root.style.removeProperty("--gf-rail-width");
       };
     }
     const observer = new ResizeObserver(sync);
     observer.observe(rail);
     return () => {
       observer.disconnect();
-      document.documentElement.style.removeProperty("--gf-rail-width");
+      compact.removeEventListener("change", sync);
+      root.style.removeProperty("--gf-rail-width");
     };
   }, []);
 

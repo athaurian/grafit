@@ -1,41 +1,57 @@
 import { describe, expect, test } from "bun:test";
+import { readFileSync } from "node:fs";
+import { act } from "react";
 import { Ribbon } from "../src/components/Ribbon";
 import { createRuntimeDom } from "./runtimeDom";
 
+type Runtime = Awaited<ReturnType<typeof createRuntimeDom>>;
+
+function stubWindow(runtime: Runtime, matchesCompact: boolean) {
+  runtime.mockProperty(runtime.window, "matchMedia", (query: string) => ({
+    matches: matchesCompact && query.includes("max-width: 599px"),
+    media: query,
+    onchange: null,
+    addEventListener: () => {},
+    removeEventListener: () => {},
+    addListener: () => {},
+    removeListener: () => {},
+    dispatchEvent: () => false,
+  }));
+}
+
+function stubRailWidth(runtime: Runtime, width: () => number) {
+  runtime.mockProperty(
+    runtime.window.HTMLElement.prototype,
+    "getBoundingClientRect",
+    function (this: HTMLElement) {
+      const railWidth = this.classList.contains("gf-rail") ? width() : 0;
+      return new runtime.window.DOMRect(0, 0, railWidth, 900);
+    },
+  );
+}
+
+function ribbon() {
+  return (
+    <Ribbon
+      sidebarOpen={false}
+      detailOpen={false}
+      overviewOpen={false}
+      helpOpen={false}
+      aboutOpen={false}
+      onToggleSidebar={() => {}}
+      onOpenSwitcher={() => {}}
+      onToggleOverview={() => {}}
+      onToggleDetail={() => {}}
+      onToggleHelp={() => {}}
+    />
+  );
+}
+
 function renderRibbon(matchesCompact: boolean, railWidth: number) {
   return createRuntimeDom().then(async (runtime) => {
-    runtime.mockProperty(runtime.window, "matchMedia", (query: string) => ({
-      matches: matchesCompact && query.includes("max-width: 599px"),
-      media: query,
-      onchange: null,
-      addEventListener: () => {},
-      removeEventListener: () => {},
-      addListener: () => {},
-      removeListener: () => {},
-      dispatchEvent: () => false,
-    }));
-    runtime.mockProperty(
-      runtime.window.HTMLElement.prototype,
-      "getBoundingClientRect",
-      function (this: HTMLElement) {
-        const width = this.classList.contains("gf-rail") ? railWidth : 0;
-        return new runtime.window.DOMRect(0, 0, width, 900);
-      },
-    );
-    await runtime.render(
-      <Ribbon
-        sidebarOpen={false}
-        detailOpen={false}
-        overviewOpen={false}
-        helpOpen={false}
-        aboutOpen={false}
-        onToggleSidebar={() => {}}
-        onOpenSwitcher={() => {}}
-        onToggleOverview={() => {}}
-        onToggleDetail={() => {}}
-        onToggleHelp={() => {}}
-      />,
-    );
+    stubWindow(runtime, matchesCompact);
+    stubRailWidth(runtime, () => railWidth);
+    await runtime.render(ribbon());
     return runtime;
   });
 }
@@ -65,5 +81,45 @@ describe("Ribbon width sync", () => {
     } finally {
       await runtime.cleanup();
     }
+  });
+
+  test("shrinks the published width when the rail narrows", async () => {
+    const runtime = await createRuntimeDom();
+    let railWidth = 120;
+    let notifyResize: (() => void) | null = null;
+
+    class MockResizeObserver {
+      constructor(callback: ResizeObserverCallback) {
+        notifyResize = () => callback([], this as unknown as ResizeObserver);
+      }
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    }
+
+    runtime.mockProperty(globalThis, "ResizeObserver", MockResizeObserver);
+    stubWindow(runtime, false);
+    stubRailWidth(runtime, () => railWidth);
+
+    try {
+      await runtime.render(ribbon());
+      const root = runtime.window.document.documentElement;
+      expect(root.style.getPropertyValue("--gf-rail-width")).toBe("120px");
+
+      railWidth = 80;
+      await act(async () => {
+        notifyResize?.();
+      });
+      expect(root.style.getPropertyValue("--gf-rail-width")).toBe("80px");
+    } finally {
+      await runtime.cleanup();
+    }
+  });
+
+  test("keeps the rail minimum independent from the measured width", () => {
+    const css = readFileSync(new URL("../src/index.css", import.meta.url), "utf8");
+    const rail = css.match(/\.gf-rail \{([\s\S]*?)\n\}/)?.[1] ?? "";
+    expect(rail).toContain("min-width: var(--gf-rail-min-width)");
+    expect(rail).not.toContain("min-width: var(--gf-rail-width)");
   });
 });

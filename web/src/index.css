@@ -147,6 +147,7 @@
   --gf-heading-gap: var(--gf-space-12);
 
   --gf-rail-width: 72px;
+  --gf-rail-min-width: 72px;
   --gf-sidebar-width: 256px;
   --gf-detail-width: 360px;
   --gf-statusbar-height: 32px;
@@ -619,7 +620,7 @@ select:focus-visible,
 /* ---------- navigation rail ---------- */
 .gf-rail {
   width: max-content;
-  min-width: var(--gf-rail-width);
+  min-width: var(--gf-rail-min-width);
   flex: none;
   display: flex;
   flex-direction: column;
