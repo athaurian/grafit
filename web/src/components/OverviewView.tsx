@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { MdDialog } from "@material/web/dialog/dialog.js";
-import { courseName } from "../i18n/content";
+import { courseDisplayName, courseName } from "../i18n/content";
 import { statusLabel } from "../i18n/labels";
 import { api } from "../lib/api";
 import { getDialogCloseAnimation, getDialogOpenAnimation } from "../theme/dialogMotion";
@@ -213,7 +213,7 @@ export function OverviewView({
                   />
                   <span className="gf-course-progress-identity">
                     <span className="gf-course-progress-name">
-                      <strong>{courseName(item)}</strong>
+                      <strong>{courseDisplayName(item)}</strong>
                     </span>
                     <span className="gf-course-progress-term">{item.term}</span>
                   </span>

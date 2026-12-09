@@ -784,6 +784,7 @@ md-outlined-text-field.gf-field {
   font-size: 13px;
   line-height: 18px;
   letter-spacing: 0;
+  text-wrap: balance;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
 }
@@ -2611,6 +2612,7 @@ a.gf-study-row:focus-visible {
   min-width: 0;
   font: var(--gf-type-card-title);
   overflow-wrap: anywhere;
+  text-wrap: balance;
 }
 .gf-course-progress-name strong {
   font-weight: 500;

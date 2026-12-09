@@ -1,6 +1,11 @@
 import { describe, expect, test } from "bun:test";
 import { setLocale } from "../src/i18n";
-import { courseName, prefersIndonesian, topicName } from "../src/i18n/content";
+import {
+  courseDisplayName,
+  courseName,
+  prefersIndonesian,
+  topicName,
+} from "../src/i18n/content";
 
 const course = { name: "Business Management", name_id: "Manajemen Bisnis" };
 const topic = {
@@ -37,5 +42,26 @@ describe("content localization", () => {
     } finally {
       await setLocale("en", { persist: false, updateUrl: false });
     }
+  });
+
+  test("binds a trailing number for display without changing the plain name", async () => {
+    await setLocale("id", { persist: false, updateUrl: false });
+    try {
+      const numbered = {
+        name: "Fundamentals of Programming 1",
+        name_id: "Dasar-Dasar Pemrograman 1",
+      };
+      expect(courseName(numbered)).toBe("Dasar-Dasar Pemrograman 1");
+      expect(courseDisplayName(numbered)).toBe("Dasar-Dasar Pemrograman\u00A01");
+    } finally {
+      await setLocale("en", { persist: false, updateUrl: false });
+    }
+  });
+
+  test("keeps names without a trailing number unchanged for display", async () => {
+    await setLocale("en", { persist: false, updateUrl: false });
+    expect(courseDisplayName({ name: "Discrete Mathematics", name_id: null })).toBe(
+      "Discrete Mathematics",
+    );
   });
 });

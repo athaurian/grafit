@@ -90,6 +90,7 @@ Pydantic models in `grafit_server/schema.py` define request and response contrac
   4. English as the fallback
 - The Help page language switch updates the URL, the stored preference, and `document.documentElement.lang`
 - The navigation rail reserves the widest label across `SUPPORTED_LOCALES`, which keeps its width stable during a language switch
+- Course names use balanced wrapping, and a trailing number stays bound to the previous word in narrow columns
 - Dates and plurals use the active locale through `Intl`
 - Enum values such as `Covered`, `Partial`, and `Missing` stay canonical in data and are translated only for display
 - Course content remains English, but curated Indonesian labels (`name_id`, `display_title_id`) are shown while the interface locale is Indonesian, with English as the fallback. Bibliography titles and locators remain English
