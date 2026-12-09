@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import type { IconName } from "../icons";
 import { currentLocale, setLocale } from "../i18n";
+import { withViewTransition } from "../lib/viewTransition";
 import { statusLabel, themeSwitchLabel } from "../i18n/labels";
 import {
   CLOSE_KEY,
@@ -146,7 +147,11 @@ export function HelpPage({ theme, onToggleTheme, onOpenAbout, onClose }: Props) 
                       : t("help.switchToIndonesian")
                   }
                   selected={locale === "id"}
-                  onChange={() => void setLocale(locale === "id" ? "en" : "id")}
+                  onChange={() =>
+                    withViewTransition(() => {
+                      void setLocale(locale === "id" ? "en" : "id");
+                    })
+                  }
                 />
                 <span className="gf-sr-only">{t("help.languageDescription")}</span>
               </label>

@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { flushSync } from "react-dom";
 import { useTranslation } from "react-i18next";
 import { api } from "./lib/api";
 import { parseRoute, serializeRoute, type Route } from "./lib/route";
+import { withViewTransition } from "./lib/viewTransition";
 import { AboutPage } from "./components/AboutPage";
 import { AppStatusPage } from "./components/AppStatusPage";
 import { CourseSidebar } from "./components/CourseSidebar";
@@ -26,7 +26,6 @@ import { DismissalProvider } from "./components/DismissalProvider";
 import { statusesForTopics } from "./lib/progress";
 import { useDelayedFlag } from "./hooks/useDelayedFlag";
 import { useMediaQuery } from "./hooks/useMediaQuery";
-import { prefersReducedMotion } from "./theme/motion";
 import {
   applyTheme,
   prefersLight,
@@ -798,19 +797,10 @@ export default function App() {
 
   function handleToggleTheme(next: Theme) {
     writeStoredTheme(next);
-    const update = () => {
+    withViewTransition(() => {
       applyTheme(next);
-      flushSync(() => setTheme(next));
-    };
-    if (typeof document.startViewTransition !== "function" || prefersReducedMotion()) {
-      update();
-      return;
-    }
-    try {
-      document.startViewTransition(update);
-    } catch {
-      update();
-    }
+      setTheme(next);
+    });
   }
 
   function handleContentRetry() {
