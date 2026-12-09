@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { viewErrorMessage } from "../../i18n/labels";
+import { FeedbackLink } from "../FeedbackLink";
 import { Icon } from "../Icon";
 import { RetryAction } from "./RetryAction";
 
@@ -15,6 +16,7 @@ export function ErrorPane({ message, onRetry }: Props) {
       <Icon name="warning" size={20} />
       <span>{viewErrorMessage(t, message)}</span>
       {onRetry && <RetryAction className="gf-view-retry" onClick={onRetry} />}
+      <FeedbackLink labelKey="feedback.error" className="gf-error-feedback" />
     </div>
   );
 }

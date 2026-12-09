@@ -76,7 +76,7 @@ describe("AboutPage bullet lists", () => {
     expect(markup).toContain('<ul class="gf-bullet-list">');
     expect(markup).toContain("Grafit is an independent student project");
     expect(markup).toContain(
-      "The API computes views from statuses without storing them.",
+      "Progress is stored in this browser and is lost if site data is cleared.",
     );
 
     const css = readFileSync(new URL("../src/index.css", import.meta.url), "utf8");
@@ -154,7 +154,7 @@ describe("AboutPage references", () => {
 
     expect(markup).toContain('id="about-attributions-title">Attributions</h2>');
     expect(markup).toContain(
-      "Grafit takes cues from these projects. Credit goes to their authors.",
+      "Grafit takes cues from these projects. Credit goes to their developers.",
     );
     expect(markup).not.toContain("gf-about-reference-domain");
     expect(markup).toContain('class="gf-about-section gf-about-attributions"');
@@ -196,5 +196,15 @@ describe("AboutPage references", () => {
       '<span class="gf-about-reference-name">roadmap.sh</span><span class="gf-about-reference-description">Visual learning paths and progress tracking</span>',
     );
     expect(markup.match(/class="gf-about-card gf-about-reference"/g)).toHaveLength(4);
+  });
+});
+
+describe("AboutPage feedback", () => {
+  test("offers a feedback link", () => {
+    const markup = renderAbout();
+
+    expect(markup).toContain('class="gf-text-link gf-feedback-link"');
+    expect(markup).toContain("Send feedback");
+    expect(markup).toContain('target="_blank" rel="noreferrer"');
   });
 });

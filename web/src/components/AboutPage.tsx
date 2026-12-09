@@ -6,6 +6,7 @@ import coursevizIcon from "../assets/courseviz.png";
 import faviconDarkUrl from "../assets/favicon.svg";
 import faviconLightUrl from "../assets/favicon-light.svg";
 import { Icon } from "./Icon";
+import { FeedbackLink } from "./FeedbackLink";
 
 const CONTRIBUTORS = [
   {
@@ -89,6 +90,7 @@ export function AboutPage({
             <Icon name="arrow-back" size={16} />
             {t("about.back")}
           </button>
+          <FeedbackLink />
         </div>
         <div className="gf-about-definition">
           <h1 className="gf-about-name">

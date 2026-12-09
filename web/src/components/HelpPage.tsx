@@ -14,6 +14,7 @@ import {
   SWITCH_VIEW_KEY,
 } from "../lib/shortcuts";
 import type { Theme } from "../theme/theme";
+import { FeedbackLink } from "./FeedbackLink";
 import type { Status } from "../types";
 import { useDismissLayer } from "./DismissalProvider";
 import { Icon } from "./Icon";
@@ -156,14 +157,17 @@ export function HelpPage({ theme, onToggleTheme, onOpenAbout, onClose }: Props) 
                 <span className="gf-sr-only">{t("help.languageDescription")}</span>
               </label>
             </div>
-            <button
-              type="button"
-              className="gf-text-link gf-help-about"
-              onClick={onOpenAbout}
-            >
-              {t("help.about")}
-              <Icon name="arrow-outward" size={16} />
-            </button>
+            <div className="gf-help-links">
+              <button
+                type="button"
+                className="gf-text-link gf-help-about"
+                onClick={onOpenAbout}
+              >
+                {t("help.about")}
+                <Icon name="arrow-outward" size={16} />
+              </button>
+              <FeedbackLink />
+            </div>
           </div>
           <p className="gf-help-intro">{t("help.intro")}</p>
         </div>

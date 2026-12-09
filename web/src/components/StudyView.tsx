@@ -8,6 +8,7 @@ import {
   materialKindLabel,
   statusLabel,
 } from "../i18n/labels";
+import { FeedbackLink } from "./FeedbackLink";
 import type {
   BibliographyEntry,
   Course,
@@ -297,6 +298,7 @@ export function StudyView({
                 </span>
               )}
             </div>
+            <FeedbackLink labelKey="feedback.study" className="gf-study-feedback" />
           </div>
         </header>
 
@@ -340,6 +342,15 @@ export function StudyView({
               <MaterialRow key={material.key} material={material} />
             ))}
           </Section>
+
+          {topic.study.readings.length === 0 &&
+            topic.study.exercises.length === 0 &&
+            topic.study.recommended.length === 0 &&
+            topic.study.materials.length === 0 && (
+              <p className="gf-study-empty">
+                <FeedbackLink labelKey="feedback.study" />
+              </p>
+            )}
 
           <section className="gf-study-bibliography">
             <button

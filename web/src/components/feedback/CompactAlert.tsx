@@ -1,3 +1,4 @@
+import { FeedbackLink } from "../FeedbackLink";
 import { Icon } from "../Icon";
 import { RetryAction } from "./RetryAction";
 
@@ -11,7 +12,11 @@ export function CompactAlert({ message, onRetry }: Props) {
     <div className="gf-mobile-alert" role="alert">
       <Icon name="warning" size={16} />
       <span>{message}</span>
-      {onRetry && <RetryAction className="gf-mobile-alert-retry" onClick={onRetry} />}
+      {onRetry ? (
+        <RetryAction className="gf-mobile-alert-retry" onClick={onRetry} />
+      ) : (
+        <FeedbackLink className="gf-mobile-alert-feedback" />
+      )}
     </div>
   );
 }

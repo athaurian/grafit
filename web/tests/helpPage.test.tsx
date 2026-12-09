@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, test } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
 import { HelpPage } from "../src/components/HelpPage";
+import i18n from "../src/i18n";
 import type { Theme } from "../src/theme/theme";
 
 function renderHelpPage(theme: Theme = "dark"): string {
@@ -86,6 +87,44 @@ describe("HelpPage content", () => {
     );
   });
 
+  test("places the language switch beside the theme switch", () => {
+    const markup = renderHelpPage();
+    const switches = Array.from(
+      markup.matchAll(/<md-switch[^>]*>/g),
+      (match) => match[0],
+    );
+
+    expect(switches).toHaveLength(2);
+    expect(markup).toContain('class="gf-help-preferences"');
+    expect(markup).toContain('data-icon="flag-gb"');
+    expect(markup).toContain('aria-label="Switch to Indonesian"');
+    expect(markup).toContain("Switch the interface between English and Indonesian.");
+    expect(switches[1]).not.toContain("selected=");
+    expect(markup.indexOf('class="gf-help-preferences"')).toBeLessThan(
+      markup.indexOf('class="gf-text-link gf-help-about"'),
+    );
+  });
+
+  test("shows the Indonesian flag and switch state in Indonesian", async () => {
+    await i18n.changeLanguage("id");
+    try {
+      const markup = renderHelpPage();
+      const switches = Array.from(
+        markup.matchAll(/<md-switch[^>]*>/g),
+        (match) => match[0],
+      );
+
+      expect(markup).toContain('data-icon="flag-id"');
+      expect(markup).toContain('aria-label="Beralih ke bahasa Inggris"');
+      expect(markup).toContain(
+        "Beralih antara antarmuka bahasa Inggris dan Indonesia.",
+      );
+      expect(switches[1]).toContain("selected=");
+    } finally {
+      await i18n.changeLanguage("en");
+    }
+  });
+
   test("keeps keyboard rows in the mobile-hidden shortcuts section", () => {
     const markup = renderHelpPage();
     const shortcuts = markup.match(
@@ -130,9 +169,7 @@ describe("HelpPage content", () => {
     ]);
     expect(views).not.toContain("gf-kbd");
     expect(views).toContain("Browse topics by week and track status at a glance");
-    expect(views).toContain(
-      "Drag to pan, scroll to zoom, or hover to trace. Prerequisites lead in. Unlocks lead out.",
-    );
+    expect(views).toContain("Drag to pan, scroll to zoom, or hover to trace.");
     expect(views).toContain(
       "Drag to pan, pinch or double-tap to zoom, and tap to select a topic.",
     );
@@ -173,8 +210,9 @@ describe("HelpPage content", () => {
     expect(progress).toBeDefined();
     expect(progress).toContain("Export, import, and reset apply to every course.");
     expect(progress).toContain(
-      "Progress is stored in this browser. The API computes views from statuses without storing them. Use the progress JSON file to move progress between browsers or devices.",
+      "Progress is stored only in this browser. Export JSON as a backup or to move it between devices. Clearing site data will reset progress.",
     );
+    expect(progress).not.toContain("Send feedback");
     expect(progress).not.toContain("gf-help-about");
     expect(markup).toContain('class="gf-help-lead"');
     expect(markup).toContain('class="gf-help-top"');
@@ -182,6 +220,7 @@ describe("HelpPage content", () => {
     expect(markup).toContain(
       '<button type="button" class="gf-text-link gf-help-about">About Grafit',
     );
+    expect(markup).toContain("Send feedback");
     expect(markup.indexOf('class="gf-text-link gf-help-about"')).toBeLessThan(
       markup.indexOf('<h2 id="help-shortcuts-title">'),
     );

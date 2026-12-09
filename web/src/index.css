@@ -1770,6 +1770,22 @@ button.gf-text-link {
   font-family: inherit;
   cursor: pointer;
 }
+.gf-feedback-link {
+  color: var(--md-sys-color-on-surface-variant);
+}
+.gf-help-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gf-space-8) var(--gf-space-16);
+}
+.gf-error-feedback,
+.gf-study-feedback {
+  align-self: flex-start;
+}
+.gf-mobile-alert .gf-text-link.gf-feedback-link {
+  color: var(--md-sys-color-on-surface-variant);
+}
 
 /* ---------- shared section count ---------- */
 .gf-section-count,
