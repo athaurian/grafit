@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
+import { useTranslation } from "react-i18next";
 import { api } from "./lib/api";
 import { parseRoute, serializeRoute, type Route } from "./lib/route";
 import { AboutPage } from "./components/AboutPage";
@@ -34,25 +35,6 @@ import {
   writeStoredTheme,
   type Theme,
 } from "./theme/theme";
-import {
-  ABOUT_TITLE,
-  APP_CHAIN_TITLE,
-  APP_GRAPH,
-  APP_LOADING,
-  APP_MATRIX,
-  APP_NO_COURSES,
-  APP_OVERVIEW,
-  APP_STUDY,
-  APP_TITLE,
-  APP_VIEW_ARIA,
-  courseCountLabel,
-  HELP_ARIA,
-  HELP_HEADLINE,
-  NOT_FOUND_TITLE,
-  RIBBON_DETAILS,
-  SIDEBAR_ARIA,
-  STATUS_NOT_SAVED,
-} from "./strings";
 import type { Course, CourseMeta, Status, ViewData, ViewMode } from "./types";
 
 const VIEW_MODES: ViewMode[] = ["matrix", "graph", "study"];
@@ -112,6 +94,7 @@ function historyReturnTo(): string | undefined {
 }
 
 export default function App() {
+  const { t } = useTranslation();
   const isLarge = useMediaQuery(SIDEBAR_DOCK_QUERY);
   const isExpanded = useMediaQuery(DETAIL_DOCK_QUERY);
   const [courses, setCourses] = useState<CourseMeta[]>([]);
@@ -145,6 +128,7 @@ export default function App() {
     resolveTheme(readStoredTheme(), prefersLight()),
   );
   const [bootError, setBootError] = useState<string | null>(null);
+  const [coursesEmpty, setCoursesEmpty] = useState(false);
   const [viewError, setViewError] = useState<string | null>(null);
   const [viewPending, setViewPending] = useState(false);
   const [storageError, setStorageError] = useState(false);
@@ -392,6 +376,7 @@ export default function App() {
   useEffect(() => {
     let alive = true;
     setBootError(null);
+    setCoursesEmpty(false);
     api
       .courses()
       .then((data) => {
@@ -407,7 +392,7 @@ export default function App() {
           ),
         );
         if (data.courses.length === 0) {
-          setBootError(APP_NO_COURSES);
+          setCoursesEmpty(true);
         }
       })
       .catch((error: Error) => {
@@ -493,7 +478,7 @@ export default function App() {
   const contentError = viewError ?? bootError;
   const courseContentReady = Boolean(activeCourse && view && statuses);
   const detailContentReady = Boolean(activeCourse && activeTopic && view && statuses);
-  const bootVisible = useDelayedFlag(!courseId && !bootError);
+  const bootVisible = useDelayedFlag(!courseId && !bootError && !coursesEmpty);
   const courseLoadingVisible = useDelayedFlag(!courseContentReady);
   const detailLoadingVisible = useDelayedFlag(!detailContentReady);
   const statusPendingVisible = useDelayedFlag(
@@ -518,33 +503,33 @@ export default function App() {
 
   useEffect(() => {
     if (courseNotFound) {
-      document.title = `${NOT_FOUND_TITLE} - ${APP_TITLE}`;
+      document.title = `${t("app.notFoundTitle")} - ${t("app.title")}`;
       return;
     }
     if (route.name === "overview") {
-      document.title = `${APP_OVERVIEW} - ${APP_TITLE}`;
+      document.title = `${t("app.overview")} - ${t("app.title")}`;
       return;
     }
     if (route.name === "help") {
-      document.title = `${HELP_ARIA} - ${APP_TITLE}`;
+      document.title = `${t("help.aria")} - ${t("app.title")}`;
       return;
     }
     if (route.name === "about") {
-      document.title = ABOUT_TITLE;
+      document.title = t("about.title");
       return;
     }
     if (!selectedCourse) {
-      document.title = APP_TITLE;
+      document.title = t("app.title");
       return;
     }
     const view =
       route.view === "matrix"
-        ? APP_MATRIX
+        ? t("app.matrix")
         : route.view === "graph"
-          ? APP_GRAPH
-          : APP_STUDY;
-    document.title = `${selectedCourse.name} ${view} - ${APP_TITLE}`;
-  }, [route, selectedCourse, courseNotFound]);
+          ? t("app.graph")
+          : t("app.study");
+    document.title = `${selectedCourse.name} ${view} - ${t("app.title")}`;
+  }, [route, selectedCourse, courseNotFound, t]);
 
   useEffect(() => {
     if (!courseId || !course || course.id !== courseId) return;
@@ -838,18 +823,18 @@ export default function App() {
   }
 
   if (!courseId) {
-    if (bootError) {
+    if (bootError || coursesEmpty) {
       return (
         <AppStatusPage
           variant="error"
-          description={bootError === APP_NO_COURSES ? APP_NO_COURSES : undefined}
+          description={coursesEmpty ? t("app.noCourses") : undefined}
         />
       );
     }
 
     return bootVisible ? (
       <div className="gf-boot" role="status">
-        {APP_LOADING}
+        {t("app.loading")}
       </div>
     ) : null;
   }
@@ -878,8 +863,8 @@ export default function App() {
       <md-icon-button
         id={id}
         className={`gf-chain-toggle ${className}${chainOnly ? " is-active" : ""}`}
-        title={APP_CHAIN_TITLE}
-        aria-label={APP_CHAIN_TITLE}
+        title={t("app.chainTitle")}
+        aria-label={t("app.chainTitle")}
         aria-pressed={chainOnly}
         onClick={() => setChainOnly((value) => !value)}
       >
@@ -911,8 +896,8 @@ export default function App() {
             side="start"
             mode={sidebarMode}
             open={sidebarOpen}
-            label={SIDEBAR_ARIA}
-            fallbackFocus="button[aria-label='Courses']"
+            label={t("sidebar.aria")}
+            fallbackFocus="#ribbon-sidebar-toggle"
             onClose={handleSidebarClose}
           >
             <CourseSidebar
@@ -930,20 +915,20 @@ export default function App() {
               <div>
                 <h1>
                   {aboutOpen
-                    ? ABOUT_TITLE
+                    ? t("about.title")
                     : helpOpen
-                      ? HELP_ARIA
+                      ? t("help.aria")
                       : overviewOpen
-                        ? APP_OVERVIEW
-                        : (selectedCourse?.name ?? APP_LOADING)}
+                        ? t("app.overview")
+                        : (selectedCourse?.name ?? t("app.loading"))}
                 </h1>
                 {!aboutOpen && (helpOpen || selectedCourse) && (
                   <div className="gf-course-meta">
                     <span>
                       {helpOpen
-                        ? HELP_HEADLINE
+                        ? t("help.headline")
                         : overviewOpen
-                          ? courseCountLabel(courses.length)
+                          ? t("overview.courseCount", { count: courses.length })
                           : selectedCourse?.term}
                     </span>
                   </div>
@@ -962,19 +947,19 @@ export default function App() {
                 <md-tabs
                   ref={setTabsElement}
                   class="gf-tabs"
-                  aria-label={APP_VIEW_ARIA}
+                  aria-label={t("app.viewAria")}
                 >
                   <md-primary-tab inline-icon>
                     <Icon slot="icon" name="table-view" size={18} />
-                    {APP_MATRIX}
+                    {t("app.matrix")}
                   </md-primary-tab>
                   <md-primary-tab inline-icon>
                     <Icon slot="icon" name="account-tree" size={18} />
-                    {APP_GRAPH}
+                    {t("app.graph")}
                   </md-primary-tab>
                   <md-primary-tab inline-icon>
                     <Icon slot="icon" name="menu-book" size={18} />
-                    {APP_STUDY}
+                    {t("app.study")}
                   </md-primary-tab>
                 </md-tabs>
                 {(displayViewMode === "matrix" || displayViewMode === "graph") && (
@@ -990,7 +975,9 @@ export default function App() {
               (storageError || (!overviewOpen && contentError)) && (
                 <CompactAlert
                   message={
-                    overviewOpen ? STATUS_NOT_SAVED : (contentError ?? STATUS_NOT_SAVED)
+                    overviewOpen
+                      ? t("statusBar.notSaved")
+                      : (contentError ?? t("statusBar.notSaved"))
                   }
                   onRetry={
                     !overviewOpen && contentError ? handleContentRetry : undefined
@@ -1063,8 +1050,8 @@ export default function App() {
             side="end"
             mode={detailMode}
             open={detailOpen}
-            label={RIBBON_DETAILS}
-            fallbackFocus="button[aria-label='Details']"
+            label={t("ribbon.details")}
+            fallbackFocus="#ribbon-details-toggle"
             onClose={handleDetailClose}
           >
             {detailContent}

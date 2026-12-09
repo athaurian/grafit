@@ -1,27 +1,13 @@
 import { useEffect, useId, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
-  STUDY_ARIA,
-  STUDY_BIBLIOGRAPHY,
-  STUDY_EMPTY_BIBLIOGRAPHY,
-  STUDY_EMPTY_EXERCISES,
-  STUDY_EMPTY_MATERIALS,
-  STUDY_EMPTY_READINGS,
-  STUDY_EMPTY_RECOMMENDED,
-  STUDY_EXERCISES,
-  STUDY_EXTERNAL_LINK,
-  STUDY_MATERIALS,
-  STUDY_NO_PREREQUISITES,
-  STUDY_NO_PUBLIC_LINK,
-  STUDY_PREREQUISITES,
-  STUDY_READINGS,
-  STUDY_RECOMMENDED,
   bibliographyCitation,
   bibliographyKindLabel,
   deckSlidePointer,
   exerciseKindLabel,
   materialKindLabel,
-  weekDetail,
-} from "../strings";
+  statusLabel,
+} from "../i18n/labels";
 import type {
   BibliographyEntry,
   Course,
@@ -143,8 +129,9 @@ function StudyItemRow({
   item: StudyItem;
   includeKind?: boolean;
 }) {
+  const { t } = useTranslation();
   const kind = includeKind && item.kind ? item.kind : null;
-  const kindLabel = kind ? exerciseKindLabel(kind) : null;
+  const kindLabel = kind ? exerciseKindLabel(t, kind) : null;
   const meta = itemMeta(item);
   const body = (
     <>
@@ -156,9 +143,9 @@ function StudyItemRow({
       {item.url ? (
         <Icon name="arrow-outward" size={16} className="gf-study-row-arrow" />
       ) : (
-        <span className="gf-sr-only">{STUDY_NO_PUBLIC_LINK}</span>
+        <span className="gf-sr-only">{t("study.noPublicLink")}</span>
       )}
-      {item.url && <span className="gf-sr-only">{STUDY_EXTERNAL_LINK}</span>}
+      {item.url && <span className="gf-sr-only">{t("study.externalLink")}</span>}
     </>
   );
 
@@ -173,15 +160,18 @@ function StudyItemRow({
 }
 
 function MaterialRow({ material }: { material: StudyMaterial }) {
+  const { t } = useTranslation();
   const meta =
-    material.slide_numbers.length > 0 ? deckSlidePointer(material.slide_numbers) : "";
+    material.slide_numbers.length > 0
+      ? deckSlidePointer(t, material.slide_numbers)
+      : "";
   return (
     <div className="gf-study-row">
       <span className="gf-study-row-copy">
         <span className="gf-study-row-title">{material.title}</span>
         <RowMeta
           kind={material.kind}
-          label={materialKindLabel(material.kind)}
+          label={materialKindLabel(t, material.kind)}
           text={meta}
         />
       </span>
@@ -190,23 +180,24 @@ function MaterialRow({ material }: { material: StudyMaterial }) {
 }
 
 function SourceRow({ entry }: { entry: BibliographyEntry }) {
-  const meta = bibliographyCitation(entry);
+  const { t } = useTranslation();
+  const meta = bibliographyCitation(t, entry);
   const body = (
     <>
       <span className="gf-study-row-copy">
         <span className="gf-study-row-title">{entry.title}</span>
         <RowMeta
           kind={entry.kind}
-          label={bibliographyKindLabel(entry.kind)}
+          label={bibliographyKindLabel(t, entry.kind)}
           text={meta}
         />
       </span>
       {entry.url ? (
         <Icon name="arrow-outward" size={16} className="gf-study-row-arrow" />
       ) : (
-        <span className="gf-sr-only">{STUDY_NO_PUBLIC_LINK}</span>
+        <span className="gf-sr-only">{t("study.noPublicLink")}</span>
       )}
-      {entry.url && <span className="gf-sr-only">{STUDY_EXTERNAL_LINK}</span>}
+      {entry.url && <span className="gf-sr-only">{t("study.externalLink")}</span>}
     </>
   );
 
@@ -233,6 +224,7 @@ export function StudyView({
   onSelectTopic,
   hidden = false,
 }: Props) {
+  const { t } = useTranslation();
   const [bibliographyOpen, setBibliographyOpen] = useState(false);
   const bibliographyId = useId();
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -253,7 +245,7 @@ export function StudyView({
       className="gf-scroll"
       hidden={hidden}
       role="region"
-      aria-label={STUDY_ARIA}
+      aria-label={t("study.aria")}
     >
       <article className="gf-page gf-reading-page gf-study">
         <header className="gf-study-head gf-reading-head">
@@ -266,11 +258,11 @@ export function StudyView({
               </span>
               <span className="gf-study-meta-item">
                 <Icon name="calendar-month" size={16} />
-                {weekDetail(topic.week)}
+                {t("detail.week", { week: topic.week })}
               </span>
               <span className={`gf-study-meta-item is-${status.toLowerCase()}`}>
                 <StatusIcon status={status} size={16} />
-                {status}
+                {statusLabel(t, status)}
               </span>
             </div>
             <div className="gf-study-prerequisites">
@@ -280,11 +272,11 @@ export function StudyView({
                 className="gf-study-prerequisites-icon"
               />
               <span className="gf-study-prerequisites-label">
-                {STUDY_PREREQUISITES}
+                {t("study.prerequisites")}
               </span>
               {prerequisites.length === 0 ? (
                 <span className="gf-study-prerequisites-empty">
-                  {STUDY_NO_PREREQUISITES}
+                  {t("study.noPrerequisites")}
                 </span>
               ) : (
                 <span className="gf-study-prerequisites-list">
@@ -310,9 +302,9 @@ export function StudyView({
 
         <div className="gf-study-body">
           <Section
-            title={STUDY_READINGS}
+            title={t("study.readings")}
             count={topic.study.readings.length}
-            empty={STUDY_EMPTY_READINGS}
+            empty={t("study.emptyReadings")}
           >
             {topic.study.readings.map((item) => (
               <StudyItemRow key={item.id} item={item} />
@@ -320,9 +312,9 @@ export function StudyView({
           </Section>
 
           <Section
-            title={STUDY_EXERCISES}
+            title={t("study.exercises")}
             count={topic.study.exercises.length}
-            empty={STUDY_EMPTY_EXERCISES}
+            empty={t("study.emptyExercises")}
           >
             {topic.study.exercises.map((item) => (
               <StudyItemRow key={item.id} item={item} includeKind />
@@ -330,9 +322,9 @@ export function StudyView({
           </Section>
 
           <Section
-            title={STUDY_RECOMMENDED}
+            title={t("study.recommended")}
             count={topic.study.recommended.length}
-            empty={STUDY_EMPTY_RECOMMENDED}
+            empty={t("study.emptyRecommended")}
           >
             {topic.study.recommended.map((item) => (
               <StudyItemRow key={item.id} item={item} />
@@ -340,9 +332,9 @@ export function StudyView({
           </Section>
 
           <Section
-            title={STUDY_MATERIALS}
+            title={t("study.materials")}
             count={topic.study.materials.length}
-            empty={STUDY_EMPTY_MATERIALS}
+            empty={t("study.emptyMaterials")}
           >
             {topic.study.materials.map((material) => (
               <MaterialRow key={material.key} material={material} />
@@ -358,7 +350,7 @@ export function StudyView({
               aria-controls={bibliographyId}
             >
               <Icon name="chevron-right" size={16} />
-              <span>{STUDY_BIBLIOGRAPHY}</span>
+              <span>{t("study.bibliography")}</span>
               <span className="gf-study-bibliography-count">{bibliography.length}</span>
             </button>
             <Collapse
@@ -368,7 +360,7 @@ export function StudyView({
               innerClassName="gf-study-list"
             >
               {bibliography.length === 0 ? (
-                <p className="gf-study-empty">{STUDY_EMPTY_BIBLIOGRAPHY}</p>
+                <p className="gf-study-empty">{t("study.emptyBibliography")}</p>
               ) : (
                 bibliography.map((entry) => <SourceRow key={entry.id} entry={entry} />)
               )}

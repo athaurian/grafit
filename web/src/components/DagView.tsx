@@ -7,26 +7,8 @@ import {
   useRef,
   useState,
 } from "react";
-import {
-  DAG_ARIA,
-  DAG_CONTEXT,
-  DAG_DIRECT,
-  DAG_ISOLATED_LABEL,
-  DAG_METRICS_ERROR,
-  DAG_MODE_CHAIN,
-  DAG_NO_DEPENDENTS,
-  DAG_NO_PREREQUISITES,
-  DAG_REQUIRES,
-  DAG_UNLOCKS,
-  DAG_ZOOM_ARIA,
-  DAG_ZOOM_FIT,
-  DAG_ZOOM_IN,
-  DAG_ZOOM_OUT,
-  dependentList,
-  prerequisiteList,
-  weekStatus,
-  zoomPercent,
-} from "../strings";
+import { useTranslation } from "react-i18next";
+import { statusLabel } from "../i18n/labels";
 import type { Course, Status, ViewData } from "../types";
 import {
   layoutNetwork,
@@ -393,6 +375,7 @@ export function DagView({
   onSelectTopic,
   hidden = false,
 }: Props) {
+  const { t } = useTranslation();
   const [measureText, setMeasureText] = useState<MeasureText | undefined>(undefined);
   const [measurementReady, setMeasurementReady] = useState(false);
   const [measurementError, setMeasurementError] = useState(false);
@@ -407,8 +390,8 @@ export function DagView({
   );
   const selectedGraphNode = nodesById.get(selectedTopic);
   const relationshipLabel = chainOnly
-    ? `${DAG_DIRECT}. ${DAG_CONTEXT}.`
-    : `${DAG_REQUIRES}. ${DAG_UNLOCKS}.`;
+    ? `${t("graph.direct")}. ${t("graph.context")}.`
+    : `${t("graph.requires")}. ${t("graph.unlocks")}.`;
 
   const [hoveredTopic, setHoveredTopic] = useState<string | null>(null);
   const [focusedTopic, setFocusedTopic] = useState<string | null>(null);
@@ -1140,7 +1123,7 @@ export function DagView({
         {!ready &&
           (measurementError ? (
             <div className="gf-dag-error" role="alert">
-              {DAG_METRICS_ERROR}
+              {t("graph.metricsError")}
             </div>
           ) : (
             <div className="gf-dag-loading" aria-hidden="true">
@@ -1150,7 +1133,7 @@ export function DagView({
         {chainOnly && (
           <div className="gf-dag-toolbar">
             <span className="gf-dag-mode" aria-live="polite">
-              {DAG_MODE_CHAIN}
+              {t("graph.chainMode")}
             </span>
           </div>
         )}
@@ -1165,7 +1148,7 @@ export function DagView({
           width="100%"
           height="100%"
           role="group"
-          aria-label={DAG_ARIA}
+          aria-label={t("graph.aria")}
           aria-hidden={!ready}
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
@@ -1232,22 +1215,29 @@ export function DagView({
               const dependents = view.dependents[topic.id] ?? [];
               const relationshipDescriptions =
                 prerequisites.length === 0 && dependents.length === 0
-                  ? [DAG_ISOLATED_LABEL]
+                  ? [t("graph.isolated")]
                   : [
                       prerequisites.length > 0
-                        ? prerequisiteList(
-                            prerequisites.map((id) => view.labels[id] ?? id).join(", "),
-                          )
-                        : DAG_NO_PREREQUISITES,
+                        ? t("graph.prerequisiteList", {
+                            labels: prerequisites
+                              .map((id) => view.labels[id] ?? id)
+                              .join(", "),
+                          })
+                        : t("graph.noPrerequisites"),
                       dependents.length > 0
-                        ? dependentList(
-                            dependents.map((id) => view.labels[id] ?? id).join(", "),
-                          )
-                        : DAG_NO_DEPENDENTS,
+                        ? t("graph.dependentList", {
+                            labels: dependents
+                              .map((id) => view.labels[id] ?? id)
+                              .join(", "),
+                          })
+                        : t("graph.noDependents"),
                     ];
               const description = [
                 displayTitle(topic),
-                weekStatus(topic.week, status),
+                t("graph.weekStatus", {
+                  week: topic.week,
+                  status: statusLabel(t, status),
+                }),
                 ...relationshipDescriptions,
               ].join(". ");
               const descriptionId = `${descriptionIdPrefix}-${nodeIndex}`;
@@ -1349,44 +1339,44 @@ export function DagView({
               <>
                 <span className="gf-dag-relationship-direct">
                   <span className="gf-dag-relationship-line" aria-hidden="true" />
-                  <span>{DAG_DIRECT}</span>
+                  <span>{t("graph.direct")}</span>
                 </span>
                 <span className="gf-dag-relationship-context">
                   <span className="gf-dag-relationship-line" aria-hidden="true" />
-                  <span>{DAG_CONTEXT}</span>
+                  <span>{t("graph.context")}</span>
                 </span>
               </>
             ) : (
               <>
                 <span className="gf-dag-relationship-requires">
                   <span className="gf-dag-relationship-line" aria-hidden="true" />
-                  <span>{DAG_REQUIRES}</span>
+                  <span>{t("graph.requires")}</span>
                 </span>
                 <span className="gf-dag-relationship-unlocks">
                   <span
                     className="gf-dag-relationship-line is-unlock"
                     aria-hidden="true"
                   />
-                  <span>{DAG_UNLOCKS}</span>
+                  <span>{t("graph.unlocks")}</span>
                 </span>
               </>
             )}
           </div>
         )}
 
-        <div className="gf-dag-controls" role="group" aria-label={DAG_ZOOM_ARIA}>
+        <div className="gf-dag-controls" role="group" aria-label={t("graph.zoomAria")}>
           <md-icon-button
-            aria-label={DAG_ZOOM_OUT}
+            aria-label={t("graph.zoomOut")}
             disabled={!ready || scale <= zoomFloor}
             onClick={() => zoomBy(1 / 1.25)}
           >
             <Icon name="zoom-out" size={18} />
           </md-icon-button>
           <span className="gf-dag-zoom-value" role="status" aria-live="polite">
-            {zoomPercent(Math.round(scale * 100))}
+            {t("graph.zoomPercent", { percent: Math.round(scale * 100) })}
           </span>
           <md-icon-button
-            aria-label={DAG_ZOOM_IN}
+            aria-label={t("graph.zoomIn")}
             disabled={!ready}
             onClick={() => zoomBy(1.25)}
           >
@@ -1395,7 +1385,7 @@ export function DagView({
           <span className="gf-dag-control-divider" aria-hidden="true" />
           <md-icon-button
             className="gf-dag-fit-control"
-            aria-label={DAG_ZOOM_FIT}
+            aria-label={t("graph.zoomFit")}
             disabled={!ready}
             onClick={fit}
           >

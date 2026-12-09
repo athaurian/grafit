@@ -1,9 +1,10 @@
-import { APP_LOADING } from "../../strings";
+import { useTranslation } from "react-i18next";
 
 export function DetailLoading() {
+  const { t } = useTranslation();
   return (
-    <aside className="gf-detail gf-detail-loading" aria-label={APP_LOADING}>
-      <p className="gf-footnote">{APP_LOADING}</p>
+    <aside className="gf-detail gf-detail-loading" aria-label={t("app.loading")}>
+      <p className="gf-footnote">{t("app.loading")}</p>
     </aside>
   );
 }

@@ -2117,6 +2117,12 @@ button.gf-text-link {
   padding: var(--gf-space-4) 0;
   cursor: pointer;
 }
+.gf-help-preferences {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gf-space-4) var(--gf-space-16);
+}
 .gf-help-theme-switch {
   flex: none;
 }

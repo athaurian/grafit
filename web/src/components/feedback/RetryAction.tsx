@@ -1,4 +1,4 @@
-import { APP_RETRY } from "../../strings";
+import { useTranslation } from "react-i18next";
 import { Icon } from "../Icon";
 
 interface Props {
@@ -7,6 +7,7 @@ interface Props {
 }
 
 export function RetryAction({ className, onClick }: Props) {
+  const { t } = useTranslation();
   return (
     <button
       type="button"
@@ -14,7 +15,7 @@ export function RetryAction({ className, onClick }: Props) {
       onClick={onClick}
     >
       <Icon name="restart-alt" size={16} />
-      {APP_RETRY}
+      {t("common.retry")}
     </button>
   );
 }

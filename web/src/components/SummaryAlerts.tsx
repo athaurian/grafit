@@ -1,10 +1,5 @@
 import { useId, useState } from "react";
-import {
-  coverageWarning,
-  prerequisiteWarningSummary,
-  SUMMARY_INSPECT,
-  SUMMARY_REVIEW,
-} from "../strings";
+import { useTranslation } from "react-i18next";
 import type { ViewData, Warning } from "../types";
 import { Collapse } from "./Collapse";
 import { Icon } from "./Icon";
@@ -15,6 +10,7 @@ interface Props {
 }
 
 export function SummaryAlerts({ view, onInspect }: Props) {
+  const { t } = useTranslation();
   const [warningsOpen, setWarningsOpen] = useState(false);
   const warningsId = useId();
   const recommendation = view.recommendation;
@@ -32,14 +28,17 @@ export function SummaryAlerts({ view, onInspect }: Props) {
           <Icon name="warning" size={16} />
         )}
         <span className="gf-warning-text">
-          {coverageWarning(topicLabel, prerequisite)}
+          {t("summary.coverageWarning", {
+            topic: topicLabel,
+            prerequisite,
+          })}
         </span>
         <md-text-button
           className="gf-warning-action"
-          aria-label={`${SUMMARY_INSPECT} ${prerequisite}`}
+          aria-label={`${t("summary.inspect")} ${prerequisite}`}
           onClick={() => onInspect(warning.prerequisite_id)}
         >
-          {SUMMARY_INSPECT}
+          {t("summary.inspect")}
         </md-text-button>
       </>
     );
@@ -83,10 +82,12 @@ export function SummaryAlerts({ view, onInspect }: Props) {
           >
             <Icon name="warning" size={16} />
             <span className="gf-warning-text" aria-live="polite">
-              {prerequisiteWarningSummary(recommendation.warnings.length)}
+              {t("summary.prerequisiteWarnings", {
+                count: recommendation.warnings.length,
+              })}
             </span>
             <span className="gf-warning-review">
-              {SUMMARY_REVIEW}
+              {t("summary.review")}
               <Icon
                 name="keyboard-arrow-down"
                 size={16}

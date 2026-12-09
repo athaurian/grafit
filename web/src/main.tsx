@@ -12,9 +12,16 @@ import "@material/web/tabs/primary-tab.js";
 import "@material/web/switch/switch.js";
 import App from "./App";
 import { AppStatusPage } from "./components/AppStatusPage";
+import i18n from "./i18n";
 import "./index.css";
 
 const page = document.body.dataset.grafitPage;
+
+if (page === "not-found") {
+  document.title = `${i18n.t("app.notFoundTitle")} - ${i18n.t("app.title")}`;
+} else if (page === "error") {
+  document.title = `${i18n.t("app.errorPreviewTitle")} - ${i18n.t("app.title")}`;
+}
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

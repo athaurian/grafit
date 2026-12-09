@@ -1,13 +1,6 @@
 import { useEffect, useMemo, useRef } from "react";
-import {
-  MATRIX_BREAK,
-  MATRIX_SUBTITLE,
-  MATRIX_TITLE,
-  MATRIX_TOPIC,
-  MATRIX_WEEK,
-  STATUS_LABEL,
-  weekRange,
-} from "../strings";
+import { useTranslation } from "react-i18next";
+import { statusLabel } from "../i18n/labels";
 import type { Course, Status, Topic, ViewData } from "../types";
 import { displayTitle, formatSubCpmks } from "../graph/topicLabels";
 import { Icon } from "./Icon";
@@ -28,6 +21,10 @@ interface Props {
 type RowItem =
   { kind: "topic"; topic: Topic } | { kind: "break"; from: number; to: number };
 
+function weekRange(from: number, to: number): string {
+  return from === to ? String(from) : `${from}-${to}`;
+}
+
 export function Matrix({
   course,
   view,
@@ -38,6 +35,7 @@ export function Matrix({
   onInspect,
   hidden = false,
 }: Props) {
+  const { t } = useTranslation();
   const scrollRef = useRef<HTMLDivElement>(null);
   const selectedRowRef = useRef<HTMLTableRowElement>(null);
   const previousSelectedTopic = useRef(selectedTopic);
@@ -101,15 +99,18 @@ export function Matrix({
     }
   }, [selectedTopic, hidden]);
 
+  const title = t("matrix.title");
+  const statusHeading = t("common.status");
+
   return (
     <div ref={scrollRef} className="gf-scroll" hidden={hidden}>
       <section className="gf-matrix-card" aria-labelledby="matrix-title">
         <div className="gf-matrix-head">
-          <h2 id="matrix-title">{MATRIX_TITLE}</h2>
-          <p className="gf-matrix-subtitle">{MATRIX_SUBTITLE}</p>
+          <h2 id="matrix-title">{title}</h2>
+          <p className="gf-matrix-subtitle">{t("matrix.subtitle")}</p>
         </div>
         <SummaryAlerts view={view} onInspect={onInspect} />
-        <table className="gf-table" role="table" aria-label={MATRIX_TITLE}>
+        <table className="gf-table" role="table" aria-label={title}>
           <colgroup>
             <col className="gf-col-week" />
             <col />
@@ -117,9 +118,9 @@ export function Matrix({
           </colgroup>
           <thead>
             <tr>
-              <th scope="col">{MATRIX_WEEK}</th>
-              <th scope="col">{MATRIX_TOPIC}</th>
-              <th scope="col">{STATUS_LABEL}</th>
+              <th scope="col">{t("matrix.week")}</th>
+              <th scope="col">{t("matrix.topic")}</th>
+              <th scope="col">{statusHeading}</th>
             </tr>
           </thead>
           <tbody>
@@ -133,7 +134,7 @@ export function Matrix({
                           {weekRange(item.from, item.to)}
                         </span>
                         <Icon name="event-busy" size={14} />
-                        {MATRIX_BREAK}
+                        {t("matrix.break")}
                       </span>
                     </td>
                   </tr>
@@ -144,6 +145,11 @@ export function Matrix({
               const selected = topic.id === selectedTopic;
               const dimmed =
                 chainOnly && !chain.has(topic.id) && topic.id !== selectedTopic;
+              const statusText = statusLabel(t, status);
+              const statusAria = t("matrix.statusAria", {
+                label: statusHeading,
+                status: statusText,
+              });
               return (
                 <tr
                   key={topic.id}
@@ -173,8 +179,8 @@ export function Matrix({
                     <span
                       className={`gf-matrix-status is-${status.toLowerCase()}`}
                       role="img"
-                      aria-label={`${STATUS_LABEL}: ${status}`}
-                      title={`${STATUS_LABEL}: ${status}`}
+                      aria-label={statusAria}
+                      title={statusAria}
                     >
                       <StatusIcon status={status} size={16} />
                     </span>

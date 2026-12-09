@@ -1,12 +1,5 @@
 import { useLayoutEffect, useRef } from "react";
-import {
-  APP_OVERVIEW,
-  HELP_ARIA,
-  RIBBON_DETAILS,
-  RIBBON_NAV_ARIA,
-  RIBBON_SEARCH,
-  SIDEBAR_TITLE,
-} from "../strings";
+import { useTranslation } from "react-i18next";
 import { Icon } from "./Icon";
 
 interface Props {
@@ -23,6 +16,7 @@ interface Props {
 }
 
 function RailItem({
+  id,
   icon,
   label,
   active,
@@ -30,6 +24,7 @@ function RailItem({
   disabled,
   onClick,
 }: {
+  id?: string;
   icon: React.ReactNode;
   label: string;
   active?: boolean;
@@ -39,6 +34,7 @@ function RailItem({
 }) {
   return (
     <button
+      id={id}
       type="button"
       className={`gf-rail-item${active ? " is-active" : ""}`}
       onClick={onClick}
@@ -66,6 +62,7 @@ export function Ribbon({
   onToggleDetail,
   onToggleHelp,
 }: Props) {
+  const { t } = useTranslation();
   const railRef = useRef<HTMLElement>(null);
 
   useLayoutEffect(() => {
@@ -99,35 +96,37 @@ export function Ribbon({
   }, []);
 
   return (
-    <nav ref={railRef} className="gf-rail" aria-label={RIBBON_NAV_ARIA}>
+    <nav ref={railRef} className="gf-rail" aria-label={t("ribbon.navAria")}>
       <RailItem
+        id="ribbon-sidebar-toggle"
         icon={
           <Icon name={sidebarOpen ? "left-panel-close" : "left-panel-open"} size={24} />
         }
-        label={SIDEBAR_TITLE}
+        label={t("ribbon.courses")}
         controls="course-sidebar"
         active={sidebarOpen}
         onClick={onToggleSidebar}
       />
       <RailItem
         icon={<Icon name="dashboard" size={24} />}
-        label={APP_OVERVIEW}
+        label={t("app.overview")}
         active={overviewOpen}
         onClick={onToggleOverview}
       />
       <RailItem
         icon={<Icon name="search" size={24} />}
-        label={RIBBON_SEARCH}
+        label={t("ribbon.search")}
         onClick={onOpenSwitcher}
       />
       <RailItem
+        id="ribbon-details-toggle"
         icon={
           <Icon
             name={detailOpen ? "right-panel-close" : "right-panel-open"}
             size={24}
           />
         }
-        label={RIBBON_DETAILS}
+        label={t("ribbon.details")}
         controls="detail-panel"
         active={detailOpen}
         disabled={helpOpen || aboutOpen || overviewOpen}
@@ -135,7 +134,7 @@ export function Ribbon({
       />
       <RailItem
         icon={<Icon name="description" size={24} />}
-        label={HELP_ARIA}
+        label={t("help.aria")}
         active={helpOpen}
         onClick={onToggleHelp}
       />

@@ -1,60 +1,27 @@
 import { useEffect, useRef } from "react";
+import { Trans, useTranslation } from "react-i18next";
 import { useDismissLayer } from "./DismissalProvider";
 import type { Theme } from "../theme/theme";
-import {
-  ABOUT_ATTRIBUTIONS_INTRO,
-  ABOUT_BACK,
-  ABOUT_ATTRIBUTIONS_TITLE,
-  ABOUT_CONTRIBUTORS,
-  ABOUT_CONTRIBUTORS_TITLE,
-  ABOUT_FEATURES_TITLE,
-  ABOUT_FONTS,
-  ABOUT_GITHUB,
-  ABOUT_GRAPH_TEXT,
-  ABOUT_GRAPH_TITLE,
-  ABOUT_INTRO,
-  ABOUT_LIMITATIONS_AFFILIATION,
-  ABOUT_LIMITATIONS_GUIDANCE,
-  ABOUT_LIMITATIONS_PREREQUISITES,
-  ABOUT_LIMITATIONS_PROGRESS,
-  ABOUT_LIMITATIONS_RECOMMENDATIONS,
-  ABOUT_LIMITATIONS_TITLE,
-  ABOUT_MEANING,
-  ABOUT_M3_TEXT,
-  ABOUT_M3_TITLE,
-  ABOUT_MATRIX_TEXT,
-  ABOUT_MATRIX_TITLE,
-  ABOUT_NAME_PRONUNCIATION,
-  ABOUT_REFERENCE_CS_UI,
-  ABOUT_REFERENCE_CS_UI_DESCRIPTION,
-  ABOUT_REFERENCE_ALGEBRICA,
-  ABOUT_REFERENCE_ALGEBRICA_DESCRIPTION,
-  ABOUT_REFERENCE_OBSIDIAN,
-  ABOUT_REFERENCE_OBSIDIAN_DESCRIPTION,
-  ABOUT_REFERENCE_ROADMAP,
-  ABOUT_REFERENCE_ROADMAP_DESCRIPTION,
-  contributorLink,
-} from "../strings";
 import coursevizIcon from "../assets/courseviz.png";
 import faviconDarkUrl from "../assets/favicon.svg";
 import faviconLightUrl from "../assets/favicon-light.svg";
 import { Icon } from "./Icon";
 
-const FEATURES = [
+const CONTRIBUTORS = [
   {
-    icon: "table-view",
-    title: ABOUT_MATRIX_TITLE,
-    text: ABOUT_MATRIX_TEXT,
+    name: "Hanif Ilham Athaurrahman",
+    role: "about.roleLead",
+    github: "athaurian",
   },
   {
-    icon: "account-tree",
-    title: ABOUT_GRAPH_TITLE,
-    text: ABOUT_GRAPH_TEXT,
+    name: "Freinta Yemima Mokanne",
+    role: "about.roleKombistek",
+    github: "raiynarey",
   },
   {
-    icon: "palette",
-    title: ABOUT_M3_TITLE,
-    text: ABOUT_M3_TEXT,
+    name: "Aiko Taneisha Najla Adifa",
+    role: "about.roleManbis",
+    github: "aikotaneishaa",
   },
 ] as const;
 
@@ -67,6 +34,7 @@ export function AboutPage({
   theme: Theme;
   onBack: () => void;
 }) {
+  const { t } = useTranslation();
   const backRef = useRef<HTMLButtonElement>(null);
 
   useDismissLayer(!hidden, onBack);
@@ -74,6 +42,39 @@ export function AboutPage({
   useEffect(() => {
     if (!hidden) backRef.current?.focus();
   }, [hidden]);
+
+  const features = [
+    {
+      icon: "table-view",
+      title: t("about.matrixTitle"),
+      text: t("about.matrixText"),
+    },
+    {
+      icon: "account-tree",
+      title: t("about.graphTitle"),
+      text: t("about.graphText"),
+    },
+    {
+      icon: "palette",
+      title: t("about.m3Title"),
+      text: t("about.m3Text"),
+    },
+  ] as const;
+
+  const meaning = [
+    {
+      term: t("about.meaning.graphite.term"),
+      content: t("about.meaning.graphite.text"),
+    },
+    {
+      term: t("about.meaning.graf.term"),
+      content: <Trans i18nKey="about.meaning.graf.text" components={{ em: <em /> }} />,
+    },
+    {
+      term: t("about.meaning.graphIt.term"),
+      content: t("about.meaning.graphIt.text"),
+    },
+  ];
 
   return (
     <div className="gf-scroll" hidden={hidden}>
@@ -86,7 +87,7 @@ export function AboutPage({
             onClick={onBack}
           >
             <Icon name="arrow-back" size={16} />
-            {ABOUT_BACK}
+            {t("about.back")}
           </button>
         </div>
         <div className="gf-about-definition">
@@ -98,26 +99,22 @@ export function AboutPage({
               width={36}
               height={36}
             />
-            Grafit{" "}
-            <span className="gf-about-pronunciation">{ABOUT_NAME_PRONUNCIATION}</span>
+            Grafit <span className="gf-about-pronunciation">/ˈɡræf.ɪt/</span>
           </h1>
-          <p className="gf-about-intro">{ABOUT_INTRO}</p>
+          <p className="gf-about-intro">{t("about.intro")}</p>
           <ul className="gf-bullet-list gf-about-meaning">
-            {ABOUT_MEANING.map((entry) => (
+            {meaning.map((entry) => (
               <li key={entry.term}>
-                <strong>{entry.term}</strong>:{" "}
-                {entry.description.map((part, index) =>
-                  part.em ? <em key={index}>{part.text}</em> : part.text,
-                )}
+                <strong>{entry.term}</strong>: {entry.content}
               </li>
             ))}
           </ul>
         </div>
 
         <section className="gf-about-section" aria-labelledby="about-features-title">
-          <h2 id="about-features-title">{ABOUT_FEATURES_TITLE}</h2>
+          <h2 id="about-features-title">{t("about.featuresTitle")}</h2>
           <div className="gf-about-grid gf-about-features">
-            {FEATURES.map((feature, index) => (
+            {features.map((feature, index) => (
               <article
                 className="gf-about-card gf-about-feature"
                 key={feature.title}
@@ -142,16 +139,16 @@ export function AboutPage({
               <span className="gf-about-icon is-warning" aria-hidden="true">
                 <Icon name="warning" size={22} />
               </span>
-              <h2 id="about-limitations-title">{ABOUT_LIMITATIONS_TITLE}</h2>
+              <h2 id="about-limitations-title">{t("about.limitationsTitle")}</h2>
             </div>
             <ul className="gf-bullet-list">
-              <li>{ABOUT_LIMITATIONS_PREREQUISITES}</li>
+              <li>{t("about.limitationsPrerequisites")}</li>
               <li>
-                {ABOUT_LIMITATIONS_RECOMMENDATIONS}{" "}
-                <strong>{ABOUT_LIMITATIONS_GUIDANCE}</strong>
+                {t("about.limitationsRecommendations")}{" "}
+                <strong>{t("about.limitationsGuidance")}</strong>
               </li>
-              <li>{ABOUT_LIMITATIONS_PROGRESS}</li>
-              <li>{ABOUT_LIMITATIONS_AFFILIATION}</li>
+              <li>{t("about.limitationsProgress")}</li>
+              <li>{t("about.limitationsAffiliation")}</li>
             </ul>
           </section>
 
@@ -159,9 +156,9 @@ export function AboutPage({
             className="gf-about-card gf-about-contributors"
             aria-labelledby="about-contributors-title"
           >
-            <h2 id="about-contributors-title">{ABOUT_CONTRIBUTORS_TITLE}</h2>
+            <h2 id="about-contributors-title">{t("about.contributorsTitle")}</h2>
             <div className="gf-contributors">
-              {ABOUT_CONTRIBUTORS.map((contributor) => (
+              {CONTRIBUTORS.map((contributor) => (
                 <div className="gf-contributor" key={contributor.github}>
                   <img
                     className="gf-contributor-avatar"
@@ -173,15 +170,17 @@ export function AboutPage({
                   />
                   <div className="gf-contributor-copy">
                     <h3>{contributor.name}</h3>
-                    <p>{contributor.role}</p>
+                    <p>{t(contributor.role)}</p>
                   </div>
                   <a
                     className="gf-contributor-github"
                     href={`https://github.com/${contributor.github}`}
                     target="_blank"
                     rel="noreferrer"
-                    aria-label={contributorLink(contributor.name)}
-                    title={ABOUT_GITHUB}
+                    aria-label={t("about.contributorLink", {
+                      name: contributor.name,
+                    })}
+                    title={t("about.github")}
                   >
                     <Icon name="github" size={20} />
                   </a>
@@ -195,8 +194,8 @@ export function AboutPage({
           className="gf-about-section gf-about-attributions"
           aria-labelledby="about-attributions-title"
         >
-          <h2 id="about-attributions-title">{ABOUT_ATTRIBUTIONS_TITLE}</h2>
-          <p className="gf-about-attributions-intro">{ABOUT_ATTRIBUTIONS_INTRO}</p>
+          <h2 id="about-attributions-title">{t("about.attributionsTitle")}</h2>
+          <p className="gf-about-attributions-intro">{t("about.attributionsIntro")}</p>
           <a
             className="gf-about-card gf-about-reference"
             href="https://course.csui.dev"
@@ -211,9 +210,11 @@ export function AboutPage({
               height={40}
             />
             <span className="gf-about-reference-copy">
-              <span className="gf-about-reference-name">{ABOUT_REFERENCE_CS_UI}</span>
+              <span className="gf-about-reference-name">
+                {t("about.referenceCourseviz")}
+              </span>
               <span className="gf-about-reference-description">
-                {ABOUT_REFERENCE_CS_UI_DESCRIPTION}
+                {t("about.referenceCoursevizDescription")}
               </span>
             </span>
             <Icon name="arrow-outward" size={18} />
@@ -233,10 +234,10 @@ export function AboutPage({
             />
             <span className="gf-about-reference-copy">
               <span className="gf-about-reference-name">
-                {ABOUT_REFERENCE_ALGEBRICA}
+                {t("about.referenceAlgebrica")}
               </span>
               <span className="gf-about-reference-description">
-                {ABOUT_REFERENCE_ALGEBRICA_DESCRIPTION}
+                {t("about.referenceAlgebricaDescription")}
               </span>
             </span>
             <Icon name="arrow-outward" size={18} />
@@ -256,10 +257,10 @@ export function AboutPage({
             />
             <span className="gf-about-reference-copy">
               <span className="gf-about-reference-name">
-                {ABOUT_REFERENCE_OBSIDIAN}
+                {t("about.referenceObsidian")}
               </span>
               <span className="gf-about-reference-description">
-                {ABOUT_REFERENCE_OBSIDIAN_DESCRIPTION}
+                {t("about.referenceObsidianDescription")}
               </span>
             </span>
             <Icon name="arrow-outward" size={18} />
@@ -278,16 +279,18 @@ export function AboutPage({
               height={196}
             />
             <span className="gf-about-reference-copy">
-              <span className="gf-about-reference-name">{ABOUT_REFERENCE_ROADMAP}</span>
+              <span className="gf-about-reference-name">
+                {t("about.referenceRoadmap")}
+              </span>
               <span className="gf-about-reference-description">
-                {ABOUT_REFERENCE_ROADMAP_DESCRIPTION}
+                {t("about.referenceRoadmapDescription")}
               </span>
             </span>
             <Icon name="arrow-outward" size={18} />
           </a>
         </section>
 
-        <p className="gf-about-fonts">{ABOUT_FONTS}</p>
+        <p className="gf-about-fonts">{t("about.fonts")}</p>
       </article>
     </div>
   );

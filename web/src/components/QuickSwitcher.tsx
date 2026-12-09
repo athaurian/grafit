@@ -1,18 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 import type { MdDialog } from "@material/web/dialog/dialog.js";
 import Fuse, { type FuseResultMatch } from "fuse.js";
+import { prefersIndonesian } from "../i18n/content";
+import { statusLabel } from "../i18n/labels";
+import { CLOSE_KEY } from "../lib/shortcuts";
 import { getDialogCloseAnimation, getDialogOpenAnimation } from "../theme/dialogMotion";
-import {
-  QUICK_CLOSE,
-  QUICK_HEADLINE,
-  QUICK_NAVIGATE,
-  QUICK_NO_MATCH,
-  QUICK_OPEN,
-  QUICK_RESULTS_ARIA,
-  QUICK_SEARCH,
-  STATUS_CLOSE_KEY,
-} from "../strings";
 import type { CourseMeta, Status } from "../types";
 import { useDismissLayer } from "./DismissalProvider";
 import { Icon } from "./Icon";
@@ -92,6 +86,7 @@ export function QuickSwitcher({
   onClose,
   onSelect,
 }: Props) {
+  const { t } = useTranslation();
   const [query, setQuery] = useState("");
   const [index, setIndex] = useState(0);
   const dialogRef = useRef<HTMLElement>(null);
@@ -132,7 +127,6 @@ export function QuickSwitcher({
   useEffect(() => {
     const dialog = dialogRef.current as MdDialog | null;
     if (!dialog) return;
-    dialog.setAttribute("aria-label", QUICK_SEARCH);
     dialog.getOpenAnimation = getDialogOpenAnimation;
     dialog.getCloseAnimation = getDialogCloseAnimation;
 
@@ -199,13 +193,15 @@ export function QuickSwitcher({
     transitionRef.current = transitionRef.current.then(syncDialog, syncDialog);
   }, [open]);
 
+  const indonesian = prefersIndonesian();
   const entries = useMemo<Entry[]>(
     () =>
       courses.flatMap((course, courseIndex) =>
         course.topic_ids.map((id, topicIndex) => ({
           id,
           courseId: course.id,
-          label: course.topic_labels[id] ?? id,
+          label:
+            (indonesian ? course.topic_labels_id[id] : course.topic_labels[id]) ?? id,
           sourceTitle: course.topic_source_titles[id] ?? id,
           courseCode: course.code,
           status: statusesByCourse[course.id]?.[id] ?? "Missing",
@@ -214,7 +210,7 @@ export function QuickSwitcher({
           active: course.id === activeCourseId,
         })),
       ),
-    [courses, statusesByCourse, activeCourseId],
+    [indonesian, courses, statusesByCourse, activeCourseId],
   );
 
   const fuse = useMemo(
@@ -313,14 +309,19 @@ export function QuickSwitcher({
   }
 
   return (
-    <md-dialog ref={dialogRef} id="switcher-dialog" class="gf-command-dialog">
+    <md-dialog
+      ref={dialogRef}
+      id="switcher-dialog"
+      class="gf-command-dialog"
+      aria-label={t("quick.search")}
+    >
       <Scrim open={scrimOpen} scope="modal" />
       <div slot="content" className="gf-dialog-body">
         <div className="gf-switch-field-wrap">
           <md-outlined-text-field
             ref={inputRef}
             class="gf-switch-field"
-            label={QUICK_HEADLINE}
+            label={t("quick.headline")}
             value={query}
             onInput={(event: React.FormEvent<HTMLElement>) =>
               setQuery((event.target as HTMLInputElement).value)
@@ -336,7 +337,7 @@ export function QuickSwitcher({
           ref={listRef}
           className={`gf-switch-list${moreAbove ? " has-more-above" : ""}${moreBelow ? " has-more-below" : ""}`}
           role="listbox"
-          aria-label={QUICK_RESULTS_ARIA}
+          aria-label={t("quick.resultsAria")}
         >
           {results.map((result, position) => (
             <button
@@ -349,24 +350,24 @@ export function QuickSwitcher({
               onClick={() => onSelect(result.id)}
             >
               <StatusIcon status={result.status} size={16} />
-              <span className="gf-sr-only">{result.status}</span>
+              <span className="gf-sr-only">{statusLabel(t, result.status)}</span>
               <span className="gf-switch-label">
                 {highlightLabel(result.label, result.indices)}
               </span>
               <span className="gf-switch-course">{result.courseCode}</span>
             </button>
           ))}
-          {results.length === 0 && <p className="gf-empty">{QUICK_NO_MATCH}</p>}
+          {results.length === 0 && <p className="gf-empty">{t("quick.noMatch")}</p>}
         </div>
         <div className="gf-modal-foot">
           <span className="gf-kbd">↑↓</span>
-          <span>{QUICK_NAVIGATE}</span>
+          <span>{t("quick.navigate")}</span>
           <span className="gf-kbd">
             <Icon name="keyboard-return" size={12} />
           </span>
-          <span>{QUICK_OPEN}</span>
-          <span className="gf-kbd">{STATUS_CLOSE_KEY}</span>
-          <span>{QUICK_CLOSE}</span>
+          <span>{t("quick.open")}</span>
+          <span className="gf-kbd">{CLOSE_KEY}</span>
+          <span>{t("quick.close")}</span>
         </div>
       </div>
     </md-dialog>

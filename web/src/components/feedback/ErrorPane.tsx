@@ -1,4 +1,5 @@
-import { viewErrorMessage } from "../../strings";
+import { useTranslation } from "react-i18next";
+import { viewErrorMessage } from "../../i18n/labels";
 import { Icon } from "../Icon";
 import { RetryAction } from "./RetryAction";
 
@@ -8,10 +9,11 @@ interface Props {
 }
 
 export function ErrorPane({ message, onRetry }: Props) {
+  const { t } = useTranslation();
   return (
     <div className="gf-view-loading is-error" role="alert">
       <Icon name="warning" size={20} />
-      <span>{viewErrorMessage(message)}</span>
+      <span>{viewErrorMessage(t, message)}</span>
       {onRetry && <RetryAction className="gf-view-retry" onClick={onRetry} />}
     </div>
   );

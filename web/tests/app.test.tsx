@@ -1115,7 +1115,7 @@ describe("App dismissal layers", () => {
   test("keeps the status menu above the docked panes", async () => {
     const runtime = await renderApp(1280);
     try {
-      const menu = runtime.query<HTMLElement>("md-menu");
+      const menu = runtime.query<HTMLElement>("#detail-panel md-menu");
       runtime.mockProperty(menu, "show", () => {
         menu.setAttribute("open", "");
         menu.dispatchEvent(new runtime.window.Event("opened"));

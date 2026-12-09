@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, test } from "bun:test";
 import { api } from "../src/lib/api";
-import { REQUEST_TIMED_OUT } from "../src/strings";
+import i18n from "../src/i18n";
 
 describe("API base URL", () => {
   test("prefixes requests with the configured base URL", () => {
@@ -27,7 +27,7 @@ describe("API request timeout", () => {
     }) as typeof fetch;
 
     try {
-      await expect(api.courses()).rejects.toThrow(REQUEST_TIMED_OUT);
+      await expect(api.courses()).rejects.toThrow(i18n.t("common.requestTimedOut"));
     } finally {
       globalThis.fetch = originalFetch;
       AbortSignal.timeout = originalTimeout;

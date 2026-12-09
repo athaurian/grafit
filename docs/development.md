@@ -67,6 +67,9 @@ Build and test notes:
 - Use Material 3 custom properties for design tokens and the `--gf-space-*` scale for layout spacing
 - Use Material Web controls, register each new element in `web/src/main.tsx`, and keep TypeScript declarations in `web/src/m3.d.ts`
 - Do not use Tailwind utility classes, and keep user-facing text and comments in English
+- Interface copy can also be Indonesian through the i18n catalogs in `web/src/i18n`, as the scoped exception to the English-only rule
+- Code, comments, and documentation remain English
+- Course data keeps English as canonical, with Indonesian labels only in `name_id` and `display_title_id`
 
 The complete frontend rules are in [`AGENTS.md`](../AGENTS.md).
 

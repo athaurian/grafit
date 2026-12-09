@@ -18,14 +18,15 @@ Open <https://athaurian.github.io/grafit/>. The Pages site calls the FastAPI ser
 
 ## Explore a course
 
-| Area               | Features                                                                                        |
-| :----------------- | :---------------------------------------------------------------------------------------------- |
-| Weekly matrix      | Browse topics by week and view each topic's current status                                      |
-| Prerequisite graph | Trace learning dependencies with pan, zoom, chain filtering, topic focus, and inspection        |
-| Study              | Open published readings, exercises, recommendations, and materials for the selected topic       |
-| Overview           | Compare combined and per-course coverage and export, import, or reset progress for every course |
-| Search and Help    | Find topics across courses and read shortcuts, status meanings, and progress guidance           |
-| Topic details      | Review prerequisites, unlocks, and audit status                                                 |
+| Area               | Features                                                                                         |
+| :----------------- | :----------------------------------------------------------------------------------------------- |
+| Weekly matrix      | Browse topics by week and view each topic's current status                                       |
+| Prerequisite graph | Trace learning dependencies with pan, zoom, chain filtering, topic focus, and inspection         |
+| Study              | Open published readings, exercises, recommendations, and materials for the selected topic        |
+| Overview           | Compare combined and per-course coverage and export, import, or reset progress for every course  |
+| Search and Help    | Find topics across courses and read shortcuts, status meanings, and progress guidance            |
+| Language           | Switch the interface between English and Indonesian, with the choice kept in the URL and browser |
+| Topic details      | Review prerequisites, unlocks, and audit status                                                  |
 
 ## Architecture
 

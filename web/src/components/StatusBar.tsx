@@ -1,20 +1,5 @@
-import {
-  APP_RETRY,
-  STATUS_ABOUT,
-  STATUS_CHAIN,
-  STATUS_GRAPH,
-  STATUS_HELP,
-  STATUS_HINT_CLOSE,
-  STATUS_HINT_SEARCH,
-  STATUS_LOCAL,
-  STATUS_MATRIX,
-  STATUS_NOT_SAVED,
-  STATUS_OVERVIEW,
-  STATUS_SEARCH_KEY,
-  STATUS_CLOSE_KEY,
-  STATUS_STUDY,
-  STATUS_UPDATING,
-} from "../strings";
+import { useTranslation } from "react-i18next";
+import { CLOSE_KEY, SEARCH_KEY } from "../lib/shortcuts";
 import type { ViewMode } from "../types";
 import { Icon } from "./Icon";
 
@@ -41,6 +26,21 @@ export function StatusBar({
   error,
   onRetry,
 }: Props) {
+  const { t } = useTranslation();
+  const location = aboutOpen
+    ? t("statusBar.about")
+    : helpOpen
+      ? t("statusBar.help")
+      : overviewOpen
+        ? t("statusBar.overview")
+        : viewMode === "study"
+          ? t("statusBar.study")
+          : chainOnly
+            ? t("statusBar.chain")
+            : viewMode === "graph"
+              ? t("statusBar.graph")
+              : t("statusBar.matrix");
+
   return (
     <footer className="gf-statusbar">
       <div className="gf-statusbar-side">
@@ -52,7 +52,11 @@ export function StatusBar({
             name={storageError ? "warning" : pending ? "pending" : "check-circle"}
             size={12}
           />
-          {storageError ? STATUS_NOT_SAVED : pending ? STATUS_UPDATING : STATUS_LOCAL}
+          {storageError
+            ? t("statusBar.notSaved")
+            : pending
+              ? t("statusBar.updating")
+              : t("statusBar.local")}
         </span>
         <span className="gf-statusbar-divider" aria-hidden="true" />
         <span className="gf-stat">
@@ -63,19 +67,7 @@ export function StatusBar({
           !aboutOpen ? (
             <Icon name="center-focus-strong" size={12} />
           ) : null}
-          {aboutOpen
-            ? STATUS_ABOUT
-            : helpOpen
-              ? STATUS_HELP
-              : overviewOpen
-                ? STATUS_OVERVIEW
-                : viewMode === "study"
-                  ? STATUS_STUDY
-                  : chainOnly
-                    ? STATUS_CHAIN
-                    : viewMode === "graph"
-                      ? STATUS_GRAPH
-                      : STATUS_MATRIX}
+          {location}
         </span>
       </div>
       <div className="gf-statusbar-side">
@@ -85,18 +77,18 @@ export function StatusBar({
               {error}
             </span>
             <button type="button" onClick={onRetry}>
-              {APP_RETRY}
+              {t("common.retry")}
             </button>
           </span>
         ) : (
           <span className="gf-stat gf-statusbar-shortcuts">
             <span className="gf-statusbar-shortcut">
-              <span className="gf-kbd">{STATUS_SEARCH_KEY}</span>
-              {STATUS_HINT_SEARCH}
+              <span className="gf-kbd">{SEARCH_KEY}</span>
+              {t("statusBar.hintSearch")}
             </span>
             <span className="gf-statusbar-shortcut">
-              <span className="gf-kbd">{STATUS_CLOSE_KEY}</span>
-              {STATUS_HINT_CLOSE}
+              <span className="gf-kbd">{CLOSE_KEY}</span>
+              {t("statusBar.hintClose")}
             </span>
           </span>
         )}

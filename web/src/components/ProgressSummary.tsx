@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+import { statusLabel } from "../i18n/labels";
 import type { ProgressCounts } from "../lib/progress";
 import type { Status } from "../types";
 import { StatusIcon } from "./StatusIcon";
@@ -29,6 +31,7 @@ export function ProgressMeter({ counts }: Props) {
 }
 
 export function ProgressSummary({ counts }: Props) {
+  const { t } = useTranslation();
   const values: Array<{ status: Status; value: number }> = [
     { status: "Covered", value: counts.covered },
     { status: "Partial", value: counts.partial },
@@ -48,11 +51,11 @@ export function ProgressSummary({ counts }: Props) {
           <span
             key={status}
             className={`gf-progress-count is-${status.toLowerCase()}`}
-            title={`${status}: ${value}`}
+            title={`${statusLabel(t, status)}: ${value}`}
           >
             <StatusIcon status={status} size={16} />
             <span className="gf-progress-count-value">{value}</span>
-            <span className="gf-progress-count-label">{status}</span>
+            <span className="gf-progress-count-label">{statusLabel(t, status)}</span>
           </span>
         ))}
       </div>

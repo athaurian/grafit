@@ -1,11 +1,5 @@
 import { useEffect, useRef, type ReactNode } from "react";
-import {
-  APP_GRAPH,
-  APP_MATRIX,
-  APP_STUDY,
-  APP_VIEW_ARIA,
-  SIDEBAR_ARIA,
-} from "../strings";
+import { useTranslation } from "react-i18next";
 import type { ViewMode } from "../types";
 import { CourseSidebar } from "../components/CourseSidebar";
 import { DismissalProvider } from "../components/DismissalProvider";
@@ -22,6 +16,7 @@ const VIEW_INDEX: Record<ViewMode, number> = {
 };
 
 function PreviewTabs({ viewMode }: { viewMode: ViewMode }) {
+  const { t } = useTranslation();
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -30,18 +25,18 @@ function PreviewTabs({ viewMode }: { viewMode: ViewMode }) {
   }, [viewMode]);
 
   return (
-    <md-tabs ref={ref} class="gf-tabs" aria-label={APP_VIEW_ARIA}>
+    <md-tabs ref={ref} class="gf-tabs" aria-label={t("app.viewAria")}>
       <md-primary-tab inline-icon>
         <Icon slot="icon" name="table-view" size={18} />
-        {APP_MATRIX}
+        {t("app.matrix")}
       </md-primary-tab>
       <md-primary-tab inline-icon>
         <Icon slot="icon" name="account-tree" size={18} />
-        {APP_GRAPH}
+        {t("app.graph")}
       </md-primary-tab>
       <md-primary-tab inline-icon>
         <Icon slot="icon" name="menu-book" size={18} />
-        {APP_STUDY}
+        {t("app.study")}
       </md-primary-tab>
     </md-tabs>
   );
@@ -80,6 +75,7 @@ export function PreviewShell({
   aboutOpen = false,
   statusBar,
 }: Props) {
+  const { t } = useTranslation();
   const detailOpen = Boolean(detail);
 
   return (
@@ -106,8 +102,8 @@ export function PreviewShell({
               side="start"
               mode="docked"
               open
-              label={SIDEBAR_ARIA}
-              fallbackFocus="button[aria-label='Courses']"
+              label={t("sidebar.aria")}
+              fallbackFocus="#ribbon-sidebar-toggle"
               onClose={() => {}}
             >
               <CourseSidebar
@@ -145,8 +141,8 @@ export function PreviewShell({
               side="end"
               mode="docked"
               open
-              label="Topic details"
-              fallbackFocus="button[aria-label='Details']"
+              label={t("detail.aria")}
+              fallbackFocus="#ribbon-details-toggle"
               onClose={() => {}}
             >
               {detail}

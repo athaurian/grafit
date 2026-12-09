@@ -1,11 +1,4 @@
-import {
-  APP_ERROR_DESCRIPTION,
-  APP_LOAD_ERROR,
-  APP_RETRY,
-  NOT_FOUND_ACTION,
-  NOT_FOUND_DESCRIPTION,
-  NOT_FOUND_TITLE,
-} from "../strings";
+import { useTranslation } from "react-i18next";
 import { Icon } from "./Icon";
 
 interface Props {
@@ -14,6 +7,7 @@ interface Props {
 }
 
 export function AppStatusPage({ variant, description }: Props) {
+  const { t } = useTranslation();
   const notFound = variant === "not-found";
   const homeHref = import.meta.env.BASE_URL ?? "/";
 
@@ -28,20 +22,22 @@ export function AppStatusPage({ variant, description }: Props) {
           <Icon name={notFound ? "robot-outline" : "warning"} size={64} />
         </span>
         <h1 id="gf-status-title" className="gf-page-title">
-          {notFound ? NOT_FOUND_TITLE : APP_LOAD_ERROR}
+          {notFound ? t("app.notFoundTitle") : t("app.loadError")}
         </h1>
         <p className="gf-status-description">
-          {notFound ? NOT_FOUND_DESCRIPTION : (description ?? APP_ERROR_DESCRIPTION)}
+          {notFound
+            ? t("app.notFoundDescription")
+            : (description ?? t("app.errorDescription"))}
         </p>
         {notFound ? (
           <a className="gf-text-link gf-status-action" href={homeHref}>
             <Icon name="arrow-back" size={16} />
-            {NOT_FOUND_ACTION}
+            {t("app.notFoundAction")}
           </a>
         ) : (
           <a className="gf-text-link gf-status-action" href={homeHref}>
             <Icon name="restart-alt" size={16} />
-            {APP_RETRY}
+            {t("common.retry")}
           </a>
         )}
       </div>

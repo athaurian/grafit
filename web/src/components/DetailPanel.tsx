@@ -1,25 +1,11 @@
 import { useEffect, useId, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
-  DETAIL_ARIA,
-  DETAIL_AUDIT_STATUS,
-  DETAIL_CLOSE,
-  DETAIL_NO,
-  DETAIL_NO_DEPENDENTS,
-  DETAIL_NO_PREREQUISITES,
-  DETAIL_OPEN_STUDY,
-  DETAIL_PREREQUISITES,
-  DETAIL_PUBLICATION_READY,
-  DETAIL_REVIEWED,
-  DETAIL_SCOPE,
-  DETAIL_TRANSPARENCY,
-  DETAIL_UNLOCKS,
-  DETAIL_YES,
   auditStatusLabel,
   formatDate,
   sourceFootnote,
-  STATUS_LABEL,
-  weekDetail,
-} from "../strings";
+  statusLabel,
+} from "../i18n/labels";
 import { type Course, type Status, type Topic, type ViewData } from "../types";
 import { displayTitle } from "../graph/topicLabels";
 import { Collapse } from "./Collapse";
@@ -96,31 +82,32 @@ export function TransparencyDetails({
   course,
   topic,
 }: Pick<Props, "course" | "topic">) {
+  const { t, i18n } = useTranslation();
   const reference = topic.reference;
   return (
     <div className="gf-transparency">
       <Line
         icon={<Icon name="description" size={16} />}
-        label={DETAIL_SCOPE}
+        label={t("detail.scope")}
         value={course.source_scope_label}
         stacked
       />
       <Line
         icon={<Icon name="verified-user" size={16} />}
-        label={DETAIL_AUDIT_STATUS}
-        value={auditStatusLabel(course.audit_status)}
+        label={t("detail.auditStatus")}
+        value={auditStatusLabel(t, course.audit_status)}
       />
       <Line
         icon={<Icon name="calendar-month" size={16} />}
-        label={DETAIL_REVIEWED}
-        value={formatDate(course.reviewed_on)}
+        label={t("detail.reviewed")}
+        value={formatDate(course.reviewed_on, i18n.language)}
       />
       <Line
         icon={<Icon name="publish" size={16} />}
-        label={DETAIL_PUBLICATION_READY}
-        value={reference.publication_ready ? DETAIL_YES : DETAIL_NO}
+        label={t("detail.publicationReady")}
+        value={reference.publication_ready ? t("common.yes") : t("common.no")}
       />
-      <p className="gf-footnote">{sourceFootnote(reference.provenance)}</p>
+      <p className="gf-footnote">{sourceFootnote(t, reference.provenance)}</p>
     </div>
   );
 }
@@ -135,6 +122,7 @@ export function DetailPanel({
   onClose,
   onOpenStudy,
 }: Props) {
+  const { t } = useTranslation();
   const statusMenuRef = useRef<HTMLElement>(null);
   const statusMenuAnchor = useRef<HTMLElement | null>(null);
   const restoreStatusMenuFocus = useRef(false);
@@ -167,6 +155,7 @@ export function DetailPanel({
   const prerequisites = view.prerequisites[topic.id] ?? [];
   const dependents = view.dependents[topic.id] ?? [];
   const status = statuses[topic.id] ?? "Missing";
+  const statusText = statusLabel(t, status);
 
   function closeStatusMenu() {
     restoreStatusMenuFocus.current = true;
@@ -197,45 +186,49 @@ export function DetailPanel({
   }
 
   return (
-    <aside id="detail-panel" className="gf-detail" aria-label={DETAIL_ARIA}>
+    <aside id="detail-panel" className="gf-detail" aria-label={t("detail.aria")}>
       <div className="gf-detail-top">
         <div className="gf-detail-title">
           <span>{displayTitle(topic)}</span>
         </div>
         <md-icon-button
           className="gf-panel-close"
-          title={DETAIL_CLOSE}
-          aria-label={DETAIL_CLOSE}
+          title={t("detail.close")}
+          aria-label={t("detail.close")}
           onClick={onClose}
         >
           <Icon name="close" size={18} />
         </md-icon-button>
       </div>
-      <p className="gf-detail-sub">{weekDetail(topic.week)}</p>
+      <p className="gf-detail-sub">{t("detail.week", { week: topic.week })}</p>
 
       <div className="gf-detail-status">
-        <span className="gf-detail-status-label">{STATUS_LABEL}</span>
+        <span className="gf-detail-status-label">{t("common.status")}</span>
         <button
           type="button"
           className={`gf-status-trigger is-${status.toLowerCase()}`}
           onClick={openStatusMenu}
           aria-haspopup="menu"
-          aria-label={`${STATUS_LABEL}: ${status}`}
+          aria-label={`${t("common.status")}: ${statusText}`}
         >
           <StatusIcon status={status} />
-          <span>{status}</span>
+          <span>{statusText}</span>
           <Icon name="keyboard-arrow-down" size={14} className="gf-status-caret" />
         </button>
       </div>
 
       <md-outlined-button className="gf-detail-study" onClick={onOpenStudy}>
         <Icon slot="icon" name="menu-book" size={18} />
-        {DETAIL_OPEN_STUDY}
+        {t("detail.openStudy")}
       </md-outlined-button>
 
-      <Section title={DETAIL_PREREQUISITES} count={prerequisites.length} defaultOpen>
+      <Section
+        title={t("detail.prerequisites")}
+        count={prerequisites.length}
+        defaultOpen
+      >
         {prerequisites.length === 0 ? (
-          <p className="gf-footnote">{DETAIL_NO_PREREQUISITES}</p>
+          <p className="gf-footnote">{t("detail.noPrerequisites")}</p>
         ) : (
           prerequisites.map((id, index) => (
             <button
@@ -253,9 +246,9 @@ export function DetailPanel({
         )}
       </Section>
 
-      <Section title={DETAIL_UNLOCKS} count={dependents.length}>
+      <Section title={t("detail.unlocks")} count={dependents.length}>
         {dependents.length === 0 ? (
-          <p className="gf-footnote">{DETAIL_NO_DEPENDENTS}</p>
+          <p className="gf-footnote">{t("detail.noDependents")}</p>
         ) : (
           dependents.map((id, index) => (
             <button
@@ -273,7 +266,7 @@ export function DetailPanel({
         )}
       </Section>
 
-      <Section title={DETAIL_TRANSPARENCY}>
+      <Section title={t("detail.transparency")}>
         <TransparencyDetails course={course} topic={topic} />
       </Section>
 

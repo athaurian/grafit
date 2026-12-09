@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import type { MdDialog } from "@material/web/dialog/dialog.js";
 import { courseIcon } from "../courseCategories";
+import { statusLabel } from "../i18n/labels";
 import { api } from "../lib/api";
 import { getDialogCloseAnimation, getDialogOpenAnimation } from "../theme/dialogMotion";
 import { Scrim, useDialogScrim } from "./Scrim";
@@ -11,31 +13,6 @@ import {
   statusesForTopics,
   summarizeCourseProgress,
 } from "../lib/progress";
-import {
-  PROGRESS_ARIA,
-  PROGRESS_CONFIRM_ACTION,
-  PROGRESS_CONFIRM_CANCEL,
-  PROGRESS_CONFIRM_LOAD_TITLE,
-  PROGRESS_CONFIRM_RESET_TITLE,
-  PROGRESS_COURSES,
-  PROGRESS_CURRENT,
-  PROGRESS_EMPTY,
-  PROGRESS_EXPORT,
-  PROGRESS_EXPORTED,
-  PROGRESS_LOAD,
-  PROGRESS_MANAGE_DATA,
-  PROGRESS_OPEN,
-  PROGRESS_OVERALL,
-  PROGRESS_RESET,
-  PROGRESS_RESET_DONE,
-  PROGRESS_STORAGE,
-  progressConfirmLoadBody,
-  progressConfirmResetBody,
-  progressDataScope,
-  progressImportSummary,
-  progressStartedLabel,
-  progressTopicsCovered,
-} from "../strings";
 import type { CourseMeta, Status } from "../types";
 import { useDismissLayer } from "./DismissalProvider";
 import { Icon } from "./Icon";
@@ -68,6 +45,7 @@ export function OverviewView({
   onReset,
   onClose,
 }: Props) {
+  const { t } = useTranslation();
   const [notice, setNotice] = useState<Notice | null>(null);
   const [confirmation, setConfirmation] = useState<Confirmation | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -82,10 +60,12 @@ export function OverviewView({
   ).length;
   const confirmTitle =
     confirmation === "reset"
-      ? PROGRESS_CONFIRM_RESET_TITLE
-      : PROGRESS_CONFIRM_LOAD_TITLE;
+      ? t("overview.confirmResetTitle")
+      : t("overview.confirmLoadTitle");
   const confirmBody =
-    confirmation === "reset" ? progressConfirmResetBody() : progressConfirmLoadBody();
+    confirmation === "reset"
+      ? t("overview.confirmResetBody")
+      : t("overview.confirmLoadBody");
 
   useEffect(() => {
     const dialog = dialogRef.current as MdDialog | null;
@@ -122,7 +102,7 @@ export function OverviewView({
       return;
     }
     onReset();
-    setNotice({ text: PROGRESS_RESET_DONE, ok: true });
+    setNotice({ text: t("overview.resetDone"), ok: true });
   }
 
   async function handleExport() {
@@ -139,7 +119,7 @@ export function OverviewView({
       anchor.download = "grafit-progress.json";
       anchor.click();
       URL.revokeObjectURL(url);
-      setNotice({ text: PROGRESS_EXPORTED, ok: true });
+      setNotice({ text: t("overview.exported"), ok: true });
     } catch (error) {
       setNotice({ text: (error as Error).message, ok: false });
     }
@@ -164,8 +144,17 @@ export function OverviewView({
       );
       onImported(imported);
       const changed = countStatusChanges(statusesByCourse, result.courses);
+      const courseCount = Object.keys(imported).length;
       setNotice({
-        text: progressImportSummary(changed, Object.keys(imported).length),
+        text:
+          changed === 0
+            ? t("overview.importSummaryNone", {
+                courses: t("overview.courseCount", { count: courseCount }),
+              })
+            : t("overview.importSummaryChanged", {
+                count: changed,
+                courses: t("overview.courseCount", { count: courseCount }),
+              }),
         ok: true,
       });
     } catch (error) {
@@ -174,13 +163,18 @@ export function OverviewView({
   }
 
   return (
-    <div className="gf-scroll" role="region" aria-label={PROGRESS_ARIA}>
+    <div className="gf-scroll" role="region" aria-label={t("overview.aria")}>
       <Scrim open={scrimOpen} scope="modal" />
       <article className="gf-page gf-progress-page">
         <section aria-labelledby="progress-overall-title">
           <div className="gf-progress-section-head">
-            <h2 id="progress-overall-title">{PROGRESS_OVERALL}</h2>
-            <span>{progressTopicsCovered(overall.covered, overall.total)}</span>
+            <h2 id="progress-overall-title">{t("overview.overall")}</h2>
+            <span>
+              {t("overview.topicsCovered", {
+                count: overall.total,
+                covered: overall.covered,
+              })}
+            </span>
           </div>
           <ProgressSummary counts={overall} />
         </section>
@@ -190,8 +184,8 @@ export function OverviewView({
           aria-labelledby="progress-courses-title"
         >
           <div className="gf-progress-section-head">
-            <h2 id="progress-courses-title">{PROGRESS_COURSES}</h2>
-            <span>{progressStartedLabel(started, courses.length)}</span>
+            <h2 id="progress-courses-title">{t("overview.courses")}</h2>
+            <span>{t("overview.started", { started, total: courses.length })}</span>
           </div>
           {courseProgress.length > 0 ? (
             <div className="gf-course-progress-grid">
@@ -201,7 +195,15 @@ export function OverviewView({
                   type="button"
                   className={`gf-course-progress-card${item.id === course.id ? " is-current" : ""}`}
                   aria-current={item.id === course.id ? "true" : undefined}
-                  aria-label={`${PROGRESS_OPEN} ${item.name}${item.id === course.id ? `, ${PROGRESS_CURRENT}` : ""}, ${counts.percent}% covered`}
+                  aria-label={t("overview.openCourseAria", {
+                    action: t("overview.open"),
+                    course: item.name,
+                    current:
+                      item.id === course.id ? `, ${t("overview.currentCourse")}` : "",
+                    progress: t("overview.coveredPercent", {
+                      percent: counts.percent,
+                    }),
+                  })}
                   onClick={() => onOpenCourse(item.id)}
                 >
                   <Icon
@@ -222,23 +224,28 @@ export function OverviewView({
                         ["Partial", counts.partial],
                         ["Missing", counts.missing],
                       ] as const
-                    ).map(([status, value]) => (
-                      <span
-                        key={status}
-                        className={`gf-course-progress-count is-${status.toLowerCase()}`}
-                        aria-label={`${status}: ${value}`}
-                        title={`${status}: ${value}`}
-                      >
-                        <StatusIcon status={status} size={14} />
-                        <span className="gf-course-progress-count-value">{value}</span>
+                    ).map(([status, value]) => {
+                      const label = statusLabel(t, status);
+                      return (
                         <span
-                          className="gf-course-progress-count-label"
-                          aria-hidden="true"
+                          key={status}
+                          className={`gf-course-progress-count is-${status.toLowerCase()}`}
+                          aria-label={`${label}: ${value}`}
+                          title={`${label}: ${value}`}
                         >
-                          {status}
+                          <StatusIcon status={status} size={14} />
+                          <span className="gf-course-progress-count-value">
+                            {value}
+                          </span>
+                          <span
+                            className="gf-course-progress-count-label"
+                            aria-hidden="true"
+                          >
+                            {label}
+                          </span>
                         </span>
-                      </span>
-                    ))}
+                      );
+                    })}
                   </span>
                   <span className="gf-course-progress-percent">
                     {counts.percent}
@@ -249,30 +256,30 @@ export function OverviewView({
               ))}
             </div>
           ) : (
-            <p className="gf-progress-empty">{PROGRESS_EMPTY}</p>
+            <p className="gf-progress-empty">{t("overview.empty")}</p>
           )}
         </section>
 
         <section className="gf-progress-manage" aria-labelledby="progress-manage-title">
           <div className="gf-progress-manage-summary">
             <h2 id="progress-manage-title" className="gf-progress-manage-label">
-              {PROGRESS_MANAGE_DATA}
+              {t("overview.manageData")}
             </h2>
           </div>
           <div className="gf-progress-data">
-            <p className="gf-progress-data-scope">{progressDataScope()}</p>
+            <p className="gf-progress-data-scope">{t("overview.dataScope")}</p>
             <div className="gf-progress-actions">
               <md-outlined-button onClick={handleExport}>
                 <span slot="icon">
                   <Icon name="download" size={16} />
                 </span>
-                {PROGRESS_EXPORT}
+                {t("overview.exportJson")}
               </md-outlined-button>
               <md-outlined-button onClick={() => setConfirmation("load")}>
                 <span slot="icon">
                   <Icon name="upload" size={16} />
                 </span>
-                {PROGRESS_LOAD}
+                {t("overview.loadJson")}
               </md-outlined-button>
               <md-outlined-button
                 className="gf-danger-btn"
@@ -281,7 +288,7 @@ export function OverviewView({
                 <span slot="icon">
                   <Icon name="restart-alt" size={16} />
                 </span>
-                {PROGRESS_RESET}
+                {t("overview.resetAll")}
               </md-outlined-button>
               <input
                 ref={fileRef}
@@ -302,7 +309,7 @@ export function OverviewView({
           </div>
         </section>
 
-        <p className="gf-progress-storage">{PROGRESS_STORAGE}</p>
+        <p className="gf-progress-storage">{t("overview.storage")}</p>
       </article>
 
       <md-dialog
@@ -324,13 +331,15 @@ export function OverviewView({
         </div>
         <div slot="actions" className="gf-confirm-actions">
           <md-text-button class="gf-dialog-cancel" onClick={closeConfirmation}>
-            {PROGRESS_CONFIRM_CANCEL}
+            {t("overview.confirmCancel")}
           </md-text-button>
           <md-text-button
             class={`gf-dialog-confirm${confirmation === "reset" ? " gf-danger-text-btn" : ""}`}
             onClick={confirmAction}
           >
-            {confirmation === "reset" ? PROGRESS_CONFIRM_ACTION : PROGRESS_LOAD}
+            {confirmation === "reset"
+              ? t("overview.confirmAction")
+              : t("overview.loadJson")}
           </md-text-button>
         </div>
       </md-dialog>

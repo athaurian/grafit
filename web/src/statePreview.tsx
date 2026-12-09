@@ -12,6 +12,7 @@ import "@material/web/tabs/primary-tab.js";
 import "@material/web/switch/switch.js";
 import "./index.css";
 import "./statePreviews/preview.css";
+import "./i18n";
 import { StatePreview } from "./statePreviews/StatePreview";
 
 const state = document.body.dataset.state ?? "";

@@ -1,5 +1,5 @@
 import { useEffect, type ReactNode } from "react";
-import { APP_LOADING, PROGRESS_EXPORT, STATUS_NOT_SAVED } from "../strings";
+import i18n from "../i18n";
 import type { Status, ViewData } from "../types";
 import { AppStatusPage } from "../components/AppStatusPage";
 import { CourseViewLoading } from "../components/CourseViewLoading";
@@ -184,7 +184,7 @@ function OverviewDataErrorPreview() {
     const interval = window.setInterval(() => {
       const button = Array.from(
         document.querySelectorAll<HTMLElement>("md-outlined-button"),
-      ).find((element) => element.textContent?.includes(PROGRESS_EXPORT));
+      ).find((element) => element.textContent?.includes(i18n.t("overview.exportJson")));
       if (!button) return;
       window.clearInterval(interval);
       button.click();
@@ -198,8 +198,8 @@ function OverviewDataErrorPreview() {
   return (
     <PreviewShell
       mainClass="is-overview"
-      title="Overview"
-      subtitle="1 course"
+      title={i18n.t("app.overview")}
+      subtitle={i18n.t("overview.courseCount", { count: 1 })}
       showTabs={false}
       overviewOpen
       statusBar={{ viewMode: "matrix", overviewOpen: true }}
@@ -261,7 +261,7 @@ function OverviewPreview({
   return (
     <PreviewShell
       mainClass="is-overview"
-      title="Overview"
+      title={i18n.t("app.overview")}
       subtitle={subtitle}
       showTabs={false}
       overviewOpen
@@ -335,7 +335,9 @@ function StaleContentErrorPreview({ compact = false }: { compact?: boolean }) {
 function StorageErrorPreview({ compact = false }: { compact?: boolean }) {
   return (
     <PreviewShell
-      mobileAlert={compact ? <CompactAlert message={STATUS_NOT_SAVED} /> : undefined}
+      mobileAlert={
+        compact ? <CompactAlert message={i18n.t("statusBar.notSaved")} /> : undefined
+      }
       statusBar={{ storageError: true }}
     >
       <Matrix
@@ -361,7 +363,11 @@ function ViewLoadingPreview({ mode }: { mode: "matrix" | "graph" | "study" }) {
 
 function HeaderLoadingPreview() {
   return (
-    <PreviewShell title={APP_LOADING} subtitle={undefined} detail={<DetailLoading />}>
+    <PreviewShell
+      title={i18n.t("app.loading")}
+      subtitle={undefined}
+      detail={<DetailLoading />}
+    >
       <CourseViewLoading mode="matrix" />
     </PreviewShell>
   );
@@ -396,7 +402,7 @@ function StudyEmptyPreview({
 const RENDERERS: Record<PreviewStateId, () => ReactNode> = {
   "boot-loading": () => (
     <div className="gf-boot" role="status">
-      {APP_LOADING}
+      {i18n.t("app.loading")}
     </div>
   ),
   "boot-error": () => <AppStatusPage variant="error" />,

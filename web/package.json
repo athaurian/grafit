@@ -18,11 +18,14 @@
   "dependencies": {
     "@material/web": "2.5.0",
     "fuse.js": "^7.5.0",
+    "i18next": "^27.2.11",
     "react": "19.2.6",
-    "react-dom": "19.2.6"
+    "react-dom": "19.2.6",
+    "react-i18next": "^18.0.3"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@iconify-json/circle-flags": "^1.2.15",
     "@iconify-json/material-symbols": "^1.2.101",
     "@iconify-json/simple-icons": "^1.2.104",
     "@tailwindcss/vite": "4.1.17",
