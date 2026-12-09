@@ -49,7 +49,7 @@ ARCHIVE_TITLES = {
     "216151": "Combinational Logic Circuits",
     "216192": "Combinational Circuit Design",
     "216238": "Sequential Circuits",
-    "216265": "Registers and Counters",
+    "216265": "Registers and Register Transfers",
     "216282": "Registers and Register Transfers",
     "216314": "Memory Basics",
 }
@@ -78,6 +78,19 @@ LAB_WEEKS_BY_SOURCE_ID = {
     "216214": 6,
     "216261": 11,
     "216276": 12,
+    "216310": 13,
+    "216327": 14,
+}
+
+LAB_TITLES = {
+    1: "Lab I - Introduction to Logisim",
+    2: "Lab II - Combinational Logic Project",
+    3: "Lab III - Combinational Logic Project 2",
+    4: "Lab IV - Combinational Logic Project 3",
+    5: "Lab V - Sequential Circuit Project 1",
+    6: "Lab VI - Sequential Circuit Project 2",
+    7: "Lab VII - Register",
+    8: "Lab VIII - Counter",
 }
 
 SUPPORTING_KEYS_BY_WEEK: dict[int, tuple[str, ...]] = {
@@ -204,7 +217,7 @@ WEEK_META: tuple[tuple[int, str, str, str, tuple[str, ...], str | None], ...] = 
         "Sub-CPMK 3, 6, 7, 8, 9, and 10",
         "Microoperations, Shift Registers, and Counters",
         ("slide:216265",),
-        None,
+        "lab:216310",
     ),
     (
         14,
@@ -212,7 +225,7 @@ WEEK_META: tuple[tuple[int, str, str, str, tuple[str, ...], str | None], ...] = 
         "Sub-CPMK 3, 6, 7, 8, 9, and 10",
         "Counters, Register Cells, and Bus-Based Transfers",
         (),
-        None,
+        "lab:216327",
     ),
     (
         15,
@@ -223,6 +236,44 @@ WEEK_META: tuple[tuple[int, str, str, str, tuple[str, ...], str | None], ...] = 
         None,
     ),
 )
+
+# Indonesian labels follow the terminology in the SCELE lecture material.
+TOPIC_LABELS_ID = {
+    "psd-w01-digital-systems-and-information": (
+        "Sistem digital, informasi, dan sistem bilangan"
+    ),
+    "psd-w02-floating-point-numbers": "Bilangan floating-point",
+    "psd-w03-binary-logic-and-optimization": (
+        "Logika biner, aljabar Boolean, dan penyederhanaan rangkaian"
+    ),
+    "psd-w04-karnaugh-maps-and-additional-gates": (
+        "Peta Karnaugh dan gerbang logika tambahan"
+    ),
+    "psd-w05-combinational-design-and-decoders": (
+        "Perancangan rangkaian kombinasi dan decoder"
+    ),
+    "psd-w06-encoding-selection-and-arithmetic": (
+        "Pengodean, multiplexer, dan aritmatika biner"
+    ),
+    "psd-w07-arithmetic-functions-and-review": (
+        "Penjumlah biner, pengurang, dan fungsi aritmatika"
+    ),
+    "psd-w09-sequential-circuits-and-analysis": (
+        "Rangkaian sekuensial, latch, flip-flop, dan analisis"
+    ),
+    "psd-w10-sequential-analysis-and-design": (
+        "Analisis dan perancangan rangkaian sekuensial"
+    ),
+    "psd-w11-sequential-design-project": ("Proyek perancangan rangkaian sekuensial"),
+    "psd-w12-registers-and-register-transfers": ("Register dan transfer register"),
+    "psd-w13-microoperations-shift-registers-and-counters": (
+        "Mikrooperasi, register geser, dan counter"
+    ),
+    "psd-w14-counters-register-cells-and-buses": (
+        "Counter, sel register, dan transfer berbasis bus"
+    ),
+    "psd-w15-memory-basics": "Dasar-dasar memori",
+}
 
 VERIFIED_ON = "2026-11-30"
 MIT_17 = "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017"
@@ -354,6 +405,35 @@ BIBLIOGRAPHY = (
         "publisher": "Crash Course",
         "url": CRASH_COURSE,
         "publication_ready": True,
+    },
+    {
+        "id": "psd-mano-kime-martin",
+        "kind": "book",
+        "title": "Logic and Computer Design Fundamentals",
+        "authors": ["M. Morris Mano", "Charles R. Kime", "Tom Martin"],
+        "edition": "5th",
+        "year": 2015,
+        "publisher": "Pearson Education",
+        "publication_ready": False,
+    },
+    {
+        "id": "psd-tan-digital-logic",
+        "kind": "book",
+        "title": "Digital Logic Design",
+        "authors": ["Tan Tuck Choy, Aaron"],
+        "year": 2004,
+        "publisher": "McGraw-Hill",
+        "publication_ready": False,
+    },
+    {
+        "id": "psd-harris-digital-design",
+        "kind": "book",
+        "title": "Digital Design and Computer Architecture",
+        "authors": ["David M. Harris", "Sarah L. Harris"],
+        "edition": "2nd",
+        "year": 2013,
+        "publisher": "Elsevier",
+        "publication_ready": False,
     },
 )
 
@@ -1529,9 +1609,14 @@ def read_lab_materials(items: list[dict]) -> dict[str, dict[str, str]]:
         if not match:
             continue
         key = f"lab:{item['id']}"
+        number = int(match.group(1))
         materials[key] = {
             "key": key,
-            "title": f"Lab {int(match.group(1)):02d}",
+            "title": (
+                f"{LAB_TITLES[number]} (Lab {number})"
+                if number in LAB_TITLES
+                else f"Lab {number:02d}"
+            ),
             "kind": "lab",
         }
     if set(materials) != {f"lab:{source_id}" for source_id in LAB_WEEKS_BY_SOURCE_ID}:
@@ -1647,12 +1732,13 @@ def validate_study_content() -> None:
 
     bibliography = {entry["id"]: entry for entry in BIBLIOGRAPHY}
     if len(bibliography) < 3 or len(bibliography) != len(BIBLIOGRAPHY):
-        raise ValueError("the Study bibliography needs unique public sources")
+        raise ValueError("the Study bibliography needs unique sources")
     if not all(
-        entry["publication_ready"] and entry["url"].startswith("https://")
+        entry["publication_ready"] and (entry.get("url") or "").startswith("https://")
         for entry in BIBLIOGRAPHY
+        if entry["publication_ready"]
     ):
-        raise ValueError("a bibliography entry is not public and ready")
+        raise ValueError("a published bibliography entry is not public and ready")
 
     minimum_counts = {"readings": 2, "exercises": 2, "recommended": 1}
     seen_item_ids: set[str] = set()
@@ -1755,6 +1841,7 @@ def build() -> dict:
                 "week": week,
                 "sub_cpmk": sub_cpmk,
                 "title": title,
+                "display_title_id": TOPIC_LABELS_ID[topic_id],
                 "prerequisites": incoming[topic_id],
                 "reference": {
                     "availability": "present" if material_keys else "none",
@@ -1803,6 +1890,7 @@ def build() -> dict:
             "id": "psd",
             "code": code,
             "name": "Introduction to Digital Systems",
+            "name_id": "Pengantar Sistem Digital",
             "term": term,
             "reviewed_on": links["fetchedAt"][:10],
             "source_scope_label": SOURCE_SCOPE_LABEL,

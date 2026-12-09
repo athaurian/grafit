@@ -80,6 +80,8 @@ EXPECTED_LAB_KEYS = {
     "lab:216214",
     "lab:216261",
     "lab:216276",
+    "lab:216310",
+    "lab:216327",
 }
 EXPECTED_MATERIAL_KEYS = (
     EXPECTED_SLIDE_KEYS
@@ -121,7 +123,7 @@ def test_psd_source_inventory_contract():
     assert links["counts"]["hvp"] == 34
     assert links["counts"]["scorm"] == 17
     assert links["counts"]["quiz"] == 13
-    assert links["counts"]["assign"] == 15
+    assert links["counts"]["assign"] == 17
     assert links["counts"]["forum"] == 15
     assert links["counts"]["url"] == 12
 
@@ -163,6 +165,7 @@ def test_psd_course_metadata_and_weekly_order():
             "sub_cpmks",
             "title",
             "display_title",
+            "display_title_id",
             "prerequisites",
             "reference",
             "study",
@@ -295,13 +298,13 @@ def test_psd_material_keys_are_complete_unique_and_disjoint():
         key for node in raw["nodes"] for key in node["reference"]["material_keys"]
     ]
     unassigned = [material["key"] for material in raw["course"]["unassigned_materials"]]
-    assert len(assigned) == len(set(assigned)) == 29
+    assert len(assigned) == len(set(assigned)) == 31
     assert len(unassigned) == len(set(unassigned)) == 0
     assert set(assigned) | set(unassigned) == EXPECTED_MATERIAL_KEYS
     assert not set(assigned) & set(unassigned)
     assert sum(key.startswith("slide:") for key in assigned) == 22
     assert sum(key.startswith("material:") for key in assigned) == 1
-    assert sum(key.startswith("lab:") for key in assigned) == 6
+    assert sum(key.startswith("lab:") for key in assigned) == 8
     assert raw["course"]["unassigned_materials"] == []
 
 
@@ -348,7 +351,10 @@ def test_psd_weekly_material_mappings():
     ]
     assert references["psd-w13-microoperations-shift-registers-and-counters"][
         "material_keys"
-    ] == ["slide:216265"]
+    ] == ["slide:216265", "lab:216310"]
+    assert references["psd-w14-counters-register-cells-and-buses"]["material_keys"] == [
+        "lab:216327"
+    ]
 
 
 def test_psd_supporting_materials_are_explicit_and_runtime_safe():

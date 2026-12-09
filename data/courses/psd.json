@@ -4,6 +4,7 @@
     "id": "psd",
     "code": "CSCM601150",
     "name": "Introduction to Digital Systems",
+    "name_id": "Pengantar Sistem Digital",
     "term": "Odd Semester 2026/2027",
     "reviewed_on": "2026-11-27",
     "source_scope_label": "Local 2026/2027 syllabus, inventories, and session decks combined with legacy 2022/2023 chapter decks and mixed-term activity metadata.",
@@ -116,6 +117,44 @@
         "publisher": "Crash Course",
         "url": "https://www.youtube.com/@crashcourse",
         "publication_ready": true
+      },
+      {
+        "id": "psd-mano-kime-martin",
+        "kind": "book",
+        "title": "Logic and Computer Design Fundamentals",
+        "authors": [
+          "M. Morris Mano",
+          "Charles R. Kime",
+          "Tom Martin"
+        ],
+        "edition": "5th",
+        "year": 2015,
+        "publisher": "Pearson Education",
+        "publication_ready": false
+      },
+      {
+        "id": "psd-tan-digital-logic",
+        "kind": "book",
+        "title": "Digital Logic Design",
+        "authors": [
+          "Tan Tuck Choy, Aaron"
+        ],
+        "year": 2004,
+        "publisher": "McGraw-Hill",
+        "publication_ready": false
+      },
+      {
+        "id": "psd-harris-digital-design",
+        "kind": "book",
+        "title": "Digital Design and Computer Architecture",
+        "authors": [
+          "David M. Harris",
+          "Sarah L. Harris"
+        ],
+        "edition": "2nd",
+        "year": 2013,
+        "publisher": "Elsevier",
+        "publication_ready": false
       }
     ]
   },
@@ -129,6 +168,7 @@
       ],
       "title": "Digital Systems, Information, and Number Systems",
       "display_title": "Digital systems, information, and number systems",
+      "display_title_id": "Sistem digital, informasi, dan sistem bilangan",
       "prerequisites": [],
       "reference": {
         "availability": "present",
@@ -259,6 +299,7 @@
       ],
       "title": "Floating-Point Numbers",
       "display_title": "Floating-point numbers",
+      "display_title_id": "Bilangan floating-point",
       "prerequisites": [
         "psd-w01-digital-systems-and-information"
       ],
@@ -394,6 +435,7 @@
       ],
       "title": "Binary Logic, Boolean Algebra, and Circuit Optimization",
       "display_title": "Binary logic, Boolean algebra, and circuit optimization",
+      "display_title_id": "Logika biner, aljabar Boolean, dan penyederhanaan rangkaian",
       "prerequisites": [
         "psd-w01-digital-systems-and-information",
         "psd-w02-floating-point-numbers"
@@ -407,7 +449,7 @@
           "Boolean Standard Forms and Optimization"
         ],
         "slide_numbers_by_key": {},
-        "lab_topic": "Lab 01",
+        "lab_topic": "Lab I - Introduction to Logisim (Lab 1)",
         "location_label": "Introduction to Digital Systems / Slides and Labs",
         "question_codes": [],
         "provenance": "Weekly syllabus outline mapped to local chapter decks, dated session decks, supporting PDFs, and lab activity metadata",
@@ -522,6 +564,7 @@
       ],
       "title": "Karnaugh Maps and Additional Logic Gates",
       "display_title": "Karnaugh maps and additional logic gates",
+      "display_title_id": "Peta Karnaugh dan gerbang logika tambahan",
       "prerequisites": [
         "psd-w03-binary-logic-and-optimization"
       ],
@@ -533,7 +576,7 @@
           "Karnaugh Map Review"
         ],
         "slide_numbers_by_key": {},
-        "lab_topic": "Lab 02",
+        "lab_topic": "Lab II - Combinational Logic Project (Lab 2)",
         "location_label": "Introduction to Digital Systems / Slides and Labs",
         "question_codes": [],
         "provenance": "Weekly syllabus outline mapped to local chapter decks, dated session decks, supporting PDFs, and lab activity metadata",
@@ -635,6 +678,7 @@
       ],
       "title": "Combinational Circuit Design and Decoders",
       "display_title": "Combinational circuit design and decoders",
+      "display_title_id": "Perancangan rangkaian kombinasi dan decoder",
       "prerequisites": [
         "psd-w03-binary-logic-and-optimization",
         "psd-w04-karnaugh-maps-and-additional-gates"
@@ -648,7 +692,7 @@
           "Decoders, Encoders, and Multiplexers"
         ],
         "slide_numbers_by_key": {},
-        "lab_topic": "Lab 03",
+        "lab_topic": "Lab III - Combinational Logic Project 2 (Lab 3)",
         "location_label": "Introduction to Digital Systems / Slides and Labs",
         "question_codes": [],
         "provenance": "Weekly syllabus outline mapped to local chapter decks, dated session decks, supporting PDFs, and lab activity metadata",
@@ -772,6 +816,7 @@
       ],
       "title": "Encoding, Multiplexers, and Binary Arithmetic",
       "display_title": "Encoding, multiplexers, and binary arithmetic",
+      "display_title_id": "Pengodean, multiplexer, dan aritmatika biner",
       "prerequisites": [
         "psd-w01-digital-systems-and-information",
         "psd-w03-binary-logic-and-optimization",
@@ -785,7 +830,7 @@
           "Binary Adders and Subtractors"
         ],
         "slide_numbers_by_key": {},
-        "lab_topic": "Lab 04",
+        "lab_topic": "Lab IV - Combinational Logic Project 3 (Lab 4)",
         "location_label": "Introduction to Digital Systems / Slides and Labs",
         "question_codes": [],
         "provenance": "Weekly syllabus outline mapped to local chapter decks, dated session decks, supporting PDFs, and lab activity metadata",
@@ -923,6 +968,7 @@
       ],
       "title": "Binary Adders, Subtractors, and Arithmetic Functions",
       "display_title": "Binary adders, subtractors, and arithmetic functions",
+      "display_title_id": "Penjumlah biner, pengurang, dan fungsi aritmatika",
       "prerequisites": [
         "psd-w03-binary-logic-and-optimization",
         "psd-w05-combinational-design-and-decoders",
@@ -1054,6 +1100,7 @@
       ],
       "title": "Sequential Circuits, Latches, Flip-Flops, and Analysis",
       "display_title": "Sequential circuits, latches, flip-flops, and analysis",
+      "display_title_id": "Rangkaian sekuensial, latch, flip-flop, dan analisis",
       "prerequisites": [
         "psd-w04-karnaugh-maps-and-additional-gates",
         "psd-w07-arithmetic-functions-and-review"
@@ -1174,6 +1221,7 @@
       ],
       "title": "Sequential Circuit Analysis and Design",
       "display_title": "Sequential circuit analysis and design",
+      "display_title_id": "Analisis dan perancangan rangkaian sekuensial",
       "prerequisites": [
         "psd-w09-sequential-circuits-and-analysis"
       ],
@@ -1275,6 +1323,7 @@
       ],
       "title": "Sequential Circuit Design and Project",
       "display_title": "Sequential circuit design project",
+      "display_title_id": "Proyek perancangan rangkaian sekuensial",
       "prerequisites": [
         "psd-w09-sequential-circuits-and-analysis",
         "psd-w10-sequential-analysis-and-design"
@@ -1284,7 +1333,7 @@
         "audit_status": "Not Audited",
         "slide_file_titles": [],
         "slide_numbers_by_key": {},
-        "lab_topic": "Lab 05",
+        "lab_topic": "Lab V - Sequential Circuit Project 1 (Lab 5)",
         "location_label": "Introduction to Digital Systems / Labs",
         "question_codes": [],
         "provenance": "Weekly syllabus outline mapped to local chapter decks, dated session decks, supporting PDFs, and lab activity metadata",
@@ -1384,6 +1433,7 @@
       ],
       "title": "Registers and Register Transfers",
       "display_title": "Registers and register transfers",
+      "display_title_id": "Register dan transfer register",
       "prerequisites": [
         "psd-w09-sequential-circuits-and-analysis",
         "psd-w10-sequential-analysis-and-design",
@@ -1396,7 +1446,7 @@
           "Registers and Register Transfers"
         ],
         "slide_numbers_by_key": {},
-        "lab_topic": "Lab 06",
+        "lab_topic": "Lab VI - Sequential Circuit Project 2 (Lab 6)",
         "location_label": "Introduction to Digital Systems / Slides and Labs",
         "question_codes": [],
         "provenance": "Weekly syllabus outline mapped to local chapter decks, dated session decks, supporting PDFs, and lab activity metadata",
@@ -1510,6 +1560,7 @@
       ],
       "title": "Microoperations, Shift Registers, and Counters",
       "display_title": "Microoperations, shift registers, and counters",
+      "display_title_id": "Mikrooperasi, register geser, dan counter",
       "prerequisites": [
         "psd-w12-registers-and-register-transfers"
       ],
@@ -1517,16 +1568,17 @@
         "availability": "present",
         "audit_status": "Not Audited",
         "slide_file_titles": [
-          "Registers and Counters"
+          "Registers and Register Transfers"
         ],
         "slide_numbers_by_key": {},
-        "lab_topic": null,
-        "location_label": "Introduction to Digital Systems / Slides",
+        "lab_topic": "Lab VII - Register (Lab 7)",
+        "location_label": "Introduction to Digital Systems / Slides and Labs",
         "question_codes": [],
         "provenance": "Weekly syllabus outline mapped to local chapter decks, dated session decks, supporting PDFs, and lab activity metadata",
         "publication_ready": false,
         "material_keys": [
-          "slide:216265"
+          "slide:216265",
+          "lab:216310"
         ],
         "supporting_materials": []
       },
@@ -1622,6 +1674,10 @@
           {
             "key": "slide:216265",
             "publication_ready": false
+          },
+          {
+            "key": "lab:216310",
+            "publication_ready": false
           }
         ]
       }
@@ -1639,21 +1695,24 @@
       ],
       "title": "Counters, Register Cells, and Bus-Based Transfers",
       "display_title": "Counters, register cells, and bus-based transfers",
+      "display_title_id": "Counter, sel register, dan transfer berbasis bus",
       "prerequisites": [
         "psd-w12-registers-and-register-transfers",
         "psd-w13-microoperations-shift-registers-and-counters"
       ],
       "reference": {
-        "availability": "none",
+        "availability": "present",
         "audit_status": "Not Audited",
         "slide_file_titles": [],
         "slide_numbers_by_key": {},
-        "lab_topic": null,
-        "location_label": null,
+        "lab_topic": "Lab VIII - Counter (Lab 8)",
+        "location_label": "Introduction to Digital Systems / Labs",
         "question_codes": [],
         "provenance": "Weekly syllabus outline mapped to local chapter decks, dated session decks, supporting PDFs, and lab activity metadata",
         "publication_ready": false,
-        "material_keys": [],
+        "material_keys": [
+          "lab:216327"
+        ],
         "supporting_materials": []
       },
       "study": {
@@ -1734,7 +1793,12 @@
             "publication_ready": true
           }
         ],
-        "materials": []
+        "materials": [
+          {
+            "key": "lab:216327",
+            "publication_ready": false
+          }
+        ]
       }
     },
     {
@@ -1750,6 +1814,7 @@
       ],
       "title": "Memory Basics",
       "display_title": "Memory basics",
+      "display_title_id": "Dasar-dasar memori",
       "prerequisites": [
         "psd-w05-combinational-design-and-decoders",
         "psd-w12-registers-and-register-transfers",
