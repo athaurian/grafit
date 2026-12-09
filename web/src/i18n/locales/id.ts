@@ -181,6 +181,7 @@ const id: DeepPartial<typeof en> = {
     emptyBibliography: "Belum ada sumber yang dipublikasikan untuk mata kuliah ini.",
     deckSlide_other: "Slide {{numbers}}",
     edition: "edisi {{edition}}",
+    indonesian: "Bahasa Indonesia",
   },
   quick: {
     search: "Cari",

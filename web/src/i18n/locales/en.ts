@@ -181,6 +181,7 @@ const en = {
     deckSlide_one: "Deck slide {{numbers}}",
     deckSlide_other: "Deck slides {{numbers}}",
     edition: "{{edition}} edition",
+    indonesian: "Indonesian",
   },
   quick: {
     search: "Search",

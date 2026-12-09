@@ -115,10 +115,16 @@ function RowMeta({
   text: string;
   language?: "en" | "id";
 }) {
+  const { t } = useTranslation();
   if (!kind && !text && language !== "id") return null;
   return (
     <span className="gf-study-row-meta">
-      {language === "id" ? <span className="gf-language-pill">ID</span> : null}
+      {language === "id" ? (
+        <>
+          <span className="gf-language-flag" aria-hidden="true" />
+          <span className="gf-sr-only">{t("study.indonesian")}</span>
+        </>
+      ) : null}
       {kind && label ? <SourcePill kind={kind} label={label} /> : null}
       {kind && text ? " " : null}
       {text}

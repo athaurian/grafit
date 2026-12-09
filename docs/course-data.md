@@ -42,7 +42,7 @@ All archive references remain unaudited. Every dataset uses `pending_confirmatio
 - English stays canonical. `course.name_id` and `node.display_title_id` are optional Indonesian labels, and the frontend uses them only while the interface locale is Indonesian, falling back to the English value when absent
 - `language` marks the language of a source on bibliography entries, Study items, and material pointers. It accepts `en` or `id`, and an absent value means `en`
 - Only Indonesian-language sources are tagged explicitly, so English sources stay untagged. A Study item inherits its bibliography entry's language when it has no tag of its own
-- The interface shows an `ID` pill beside tagged sources in Study
+- The interface shows a circular Indonesian flag beside tagged sources in Study
 - The API returns both label variants (`name` and `name_id`, `display_title` and `display_title_id`, `topic_labels` and `topic_labels_id`) and never resolves a locale on the server
 
 ### Shared enums

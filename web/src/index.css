@@ -2392,19 +2392,16 @@ a.gf-study-row:focus-visible {
   margin-right: var(--gf-space-4);
   vertical-align: -2px;
 }
-.gf-language-pill {
-  display: inline;
+.gf-language-flag {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
   margin-right: var(--gf-space-4);
-  padding: 3px var(--gf-space-6);
-  border-radius: var(--md-sys-shape-corner-full);
-  background: color-mix(in srgb, var(--md-sys-color-primary) 12%, transparent);
-  color: var(--md-sys-color-primary);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  line-height: 20px;
-  vertical-align: baseline;
-  white-space: nowrap;
+  border-radius: 50%;
+  background: linear-gradient(to bottom, #e00000 50%, #ffffff 50%);
+  box-shadow: inset 0 0 0 1px
+    color-mix(in srgb, var(--md-sys-color-outline) 45%, transparent);
+  vertical-align: -1px;
 }
 .gf-source-pill.is-book {
   --gf-source-color: var(--gf-pill-book);
