@@ -4,6 +4,7 @@
     "id": "dm1",
     "code": "CSGE601010",
     "name": "Discrete Mathematics 1",
+    "name_id": "Matematika Diskret 1",
     "term": "Odd Semester 2026/2027",
     "reviewed_on": "2026-11-27",
     "source_scope_label": "Authorized 2026/2027 lecture plan, curriculum outcomes, reviewed slide sidecars, and current practice inventory.",
@@ -111,6 +112,26 @@
         "publisher": "Richard Hammack",
         "url": "https://richardhammack.github.io/BookOfProof/",
         "publication_ready": true
+      },
+      {
+        "id": "rosen-dm-8e",
+        "kind": "book",
+        "title": "Discrete Mathematics and Its Applications",
+        "authors": [
+          "Kenneth H. Rosen"
+        ],
+        "edition": "8th",
+        "year": 2019,
+        "publisher": "McGraw Hill",
+        "publication_ready": false
+      },
+      {
+        "id": "tum-resolution-notes",
+        "kind": "course_notes",
+        "title": "Resolution in Propositional Logic",
+        "publisher": "Technische Universität München",
+        "url": "https://www21.in.tum.de/teaching/logic/SS22/assets/resolution-prop.pdf",
+        "publication_ready": true
       }
     ],
     "unassigned_materials": []
@@ -124,6 +145,7 @@
       ],
       "title": "Propositions, Logical Operators, and Truth Tables",
       "display_title": "Propositions, logical operators, and truth tables",
+      "display_title_id": "Proposisi, operator logika, dan tabel kebenaran",
       "prerequisites": [],
       "reference": {
         "availability": "present",
@@ -287,6 +309,7 @@
       ],
       "title": "Applications of Propositional Logic",
       "display_title": "Applications of propositional logic",
+      "display_title_id": "Aplikasi logika proposisi",
       "prerequisites": [
         "dm1-w01-propositional-logic"
       ],
@@ -395,6 +418,7 @@
       ],
       "title": "Satisfiability and Logical Equivalence",
       "display_title": "Satisfiability and logical equivalence",
+      "display_title_id": "Satisfiability dan ekuivalensi logika",
       "prerequisites": [
         "dm1-w01-propositional-logic"
       ],
@@ -521,6 +545,7 @@
       ],
       "title": "Predicates and Quantifiers",
       "display_title": "Predicates and quantifiers",
+      "display_title_id": "Predikat dan kuantor",
       "prerequisites": [
         "dm1-w02-satisfiability-and-equivalence"
       ],
@@ -673,6 +698,7 @@
       ],
       "title": "Predicate Equivalence, Negation, and Translation",
       "display_title": "Predicate equivalence, negation, and translation",
+      "display_title_id": "Ekuivalensi predikat, negasi, dan translasi",
       "prerequisites": [
         "dm1-w02-satisfiability-and-equivalence"
       ],
@@ -801,6 +827,7 @@
       ],
       "title": "Nested Quantifiers and Translation",
       "display_title": "Nested quantifiers and translation",
+      "display_title_id": "Kuantor bersarang dan translasi",
       "prerequisites": [
         "dm1-w03-predicates-and-quantifiers",
         "dm1-w03-predicate-equivalence-and-translation"
@@ -955,6 +982,7 @@
       ],
       "title": "Rules of Inference",
       "display_title": "Rules of inference",
+      "display_title_id": "Aturan inferensi",
       "prerequisites": [
         "dm1-w04-nested-quantifiers"
       ],
@@ -1036,6 +1064,15 @@
             "url": "https://forallx.openlogicproject.org/html/Ch17.html",
             "note": "Learn introduction and elimination rules with subproofs",
             "publication_ready": true
+          },
+          {
+            "id": "dm1-w05-read-resolution",
+            "title": "Resolution and refutation",
+            "bibliography_id": "tum-resolution-notes",
+            "locator": "Resolution rule, resolvents, and proofs",
+            "url": "https://www21.in.tum.de/teaching/logic/SS22/assets/resolution-prop.pdf",
+            "note": "Derive the empty clause to refute an unsatisfiable set of clauses",
+            "publication_ready": true
           }
         ],
         "exercises": [
@@ -1057,6 +1094,16 @@
             "locator": "Chapter 17, Practice exercises A-C",
             "url": "https://forallx.openlogicproject.org/html/Ch17.html#Sx1",
             "note": "Repair incomplete proofs and cite each inference rule",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w05-ex-forallx-invalid-arguments",
+            "title": "Distinguish valid arguments from fallacies",
+            "kind": "practice_set",
+            "bibliography_id": "forallx-calgary",
+            "locator": "Chapter 2, Practice exercises A-B",
+            "url": "https://forallx.openlogicproject.org/html/Ch2.html",
+            "note": "Classify each argument as valid or invalid and justify the verdict with a counterexample",
             "publication_ready": true
           }
         ],
@@ -1106,6 +1153,7 @@
       ],
       "title": "Direct and Indirect Proof Methods",
       "display_title": "Direct and indirect proof methods",
+      "display_title_id": "Metode pembuktian langsung dan tak langsung",
       "prerequisites": [
         "dm1-w02-satisfiability-and-equivalence",
         "dm1-w05-rules-of-inference"
@@ -1265,6 +1313,7 @@
       ],
       "title": "Biconditional Proofs, Proof by Cases, and Counterexamples",
       "display_title": "Biconditional proofs, proof by cases, and counterexamples",
+      "display_title_id": "Pembuktian bikondisional, proof by cases, dan counterexample",
       "prerequisites": [
         "dm1-w04-nested-quantifiers",
         "dm1-w06-direct-and-indirect-proofs"
@@ -1438,6 +1487,7 @@
       ],
       "title": "Sets and Set Operations",
       "display_title": "Sets and set operations",
+      "display_title_id": "Himpunan dan operasi himpunan",
       "prerequisites": [
         "dm1-w03-predicate-equivalence-and-translation",
         "dm1-w07-proof-strategies"
@@ -1585,6 +1635,7 @@
       ],
       "title": "Sets: Continued",
       "display_title": "Sets: continued",
+      "display_title_id": "Himpunan (lanjutan)",
       "prerequisites": [
         "dm1-w07-proof-strategies",
         "dm1-w09-sets"
@@ -1695,6 +1746,7 @@
       ],
       "title": "Relations and Functions",
       "display_title": "Relations and functions",
+      "display_title_id": "Relasi dan fungsi",
       "prerequisites": [
         "dm1-w04-nested-quantifiers",
         "dm1-w09-sets"
@@ -1836,6 +1888,7 @@
       ],
       "title": "Sequences, Recurrences, and Summations",
       "display_title": "Sequences, recurrences, and summations",
+      "display_title_id": "Barisan, relasi rekurensi, dan penjumlahan",
       "prerequisites": [
         "dm1-w09-sets"
       ],
@@ -1964,6 +2017,7 @@
       ],
       "title": "Countability of Infinite Sets",
       "display_title": "Countability of infinite sets",
+      "display_title_id": "Countability himpunan tak berhingga",
       "prerequisites": [
         "dm1-w09-sets",
         "dm1-w10-relations-and-functions"
@@ -2075,6 +2129,7 @@
       ],
       "title": "Mathematical Induction",
       "display_title": "Mathematical induction",
+      "display_title_id": "Induksi matematika",
       "prerequisites": [
         "dm1-w07-proof-strategies",
         "dm1-w10-sequences-and-summations"
@@ -2207,6 +2262,7 @@
       ],
       "title": "Mathematical Induction Continuation and Strong Induction",
       "display_title": "Mathematical induction continued and strong induction",
+      "display_title_id": "Induksi matematika lanjutan dan strong induction",
       "prerequisites": [
         "dm1-w10-sequences-and-summations",
         "dm1-w11-mathematical-induction"
@@ -2386,6 +2442,7 @@
       ],
       "title": "Basic Counting Rules",
       "display_title": "Basic counting rules",
+      "display_title_id": "Aturan dasar berhitung",
       "prerequisites": [
         "dm1-w09-sets",
         "dm1-w10-relations-and-functions",
@@ -2446,6 +2503,24 @@
             "url": "https://discrete.openmathbooks.org/dmoi4/sec_counting-combine-outcomes.html",
             "note": "Model independent and disjoint choices explicitly",
             "publication_ready": true
+          },
+          {
+            "id": "dm1-w13-count-read-mit-division",
+            "title": "The division rule",
+            "bibliography_id": "mit-6-042j-f10",
+            "locator": "Chapter 11, section 11.4",
+            "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/fd14182dfb1a679eda5cbd38c48c8bb5_MIT6_042JF10_chap11.pdf",
+            "note": "Count a set by counting a k-to-1 image and dividing by k",
+            "publication_ready": true
+          },
+          {
+            "id": "dm1-w13-count-read-mit-inclusion-exclusion",
+            "title": "Inclusion-exclusion",
+            "bibliography_id": "mit-6-042j-f10",
+            "locator": "Chapter 11, section 11.8",
+            "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/fd14182dfb1a679eda5cbd38c48c8bb5_MIT6_042JF10_chap11.pdf",
+            "note": "Correct overcounted unions of overlapping sets",
+            "publication_ready": true
           }
         ],
         "exercises": [
@@ -2504,6 +2579,7 @@
       ],
       "title": "Pigeonhole Principle",
       "display_title": "Pigeonhole principle",
+      "display_title_id": "Prinsip sarang merpati",
       "prerequisites": [
         "dm1-w11-countability"
       ],
@@ -2617,6 +2693,7 @@
       ],
       "title": "Permutations and Combinations",
       "display_title": "Permutations and combinations",
+      "display_title_id": "Permutasi dan kombinasi",
       "prerequisites": [
         "dm1-w10-sequences-and-summations",
         "dm1-w13-basic-counting-rules"
@@ -2753,6 +2830,7 @@
       ],
       "title": "Permutation and Combination Variants and Binomial Coefficients",
       "display_title": "Permutation and combination variants and binomial coefficients",
+      "display_title_id": "Variasi permutasi dan kombinasi serta koefisien binomial",
       "prerequisites": [
         "dm1-w11-mathematical-induction",
         "dm1-w13-basic-counting-rules",

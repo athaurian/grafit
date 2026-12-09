@@ -241,6 +241,40 @@ WEEK_META: tuple[tuple[int, str, str, str, tuple[str, ...]], ...] = (
     ),
 )
 
+# Indonesian labels follow the terminology in the SCELE lecture material.
+TOPIC_LABELS_ID = {
+    "dm1-w01-propositional-logic": ("Proposisi, operator logika, dan tabel kebenaran"),
+    "dm1-w02-propositional-logic-applications": "Aplikasi logika proposisi",
+    "dm1-w02-satisfiability-and-equivalence": ("Satisfiability dan ekuivalensi logika"),
+    "dm1-w03-predicates-and-quantifiers": "Predikat dan kuantor",
+    "dm1-w03-predicate-equivalence-and-translation": (
+        "Ekuivalensi predikat, negasi, dan translasi"
+    ),
+    "dm1-w04-nested-quantifiers": "Kuantor bersarang dan translasi",
+    "dm1-w05-rules-of-inference": "Aturan inferensi",
+    "dm1-w06-direct-and-indirect-proofs": (
+        "Metode pembuktian langsung dan tak langsung"
+    ),
+    "dm1-w07-proof-strategies": (
+        "Pembuktian bikondisional, proof by cases, dan counterexample"
+    ),
+    "dm1-w09-sets": "Himpunan dan operasi himpunan",
+    "dm1-w10-sets-continued": "Himpunan (lanjutan)",
+    "dm1-w10-relations-and-functions": "Relasi dan fungsi",
+    "dm1-w10-sequences-and-summations": ("Barisan, relasi rekurensi, dan penjumlahan"),
+    "dm1-w11-countability": "Countability himpunan tak berhingga",
+    "dm1-w11-mathematical-induction": "Induksi matematika",
+    "dm1-w12-induction-continuation-and-strong-induction": (
+        "Induksi matematika lanjutan dan strong induction"
+    ),
+    "dm1-w13-basic-counting-rules": "Aturan dasar berhitung",
+    "dm1-w13-pigeonhole-principle": "Prinsip sarang merpati",
+    "dm1-w14-permutations-and-combinations": "Permutasi dan kombinasi",
+    "dm1-w15-combinatorial-variants-and-binomial-coefficients": (
+        "Variasi permutasi dan kombinasi serta koefisien binomial"
+    ),
+}
+
 # Curated concept links always move from an earlier teaching week to a later one.
 PREREQUISITE_LINKS: tuple[tuple[str, str], ...] = (
     (
@@ -443,6 +477,9 @@ OLP_HILBERTS_HOTEL = (
 LEVIN_DMOI4 = "https://discrete.openmathbooks.org/dmoi4"
 YOUTUBE = "https://www.youtube.com/watch?v="
 BOOK_OF_PROOF = "https://richardhammack.github.io/BookOfProof/Main.pdf"
+TUM_RESOLUTION = (
+    "https://www21.in.tum.de/teaching/logic/SS22/assets/resolution-prop.pdf"
+)
 
 BIBLIOGRAPHY = (
     {
@@ -528,6 +565,24 @@ BIBLIOGRAPHY = (
         "year": 2018,
         "publisher": "Richard Hammack",
         "url": "https://richardhammack.github.io/BookOfProof/",
+        "publication_ready": True,
+    },
+    {
+        "id": "rosen-dm-8e",
+        "kind": "book",
+        "title": "Discrete Mathematics and Its Applications",
+        "authors": ["Kenneth H. Rosen"],
+        "edition": "8th",
+        "year": 2019,
+        "publisher": "McGraw Hill",
+        "publication_ready": False,
+    },
+    {
+        "id": "tum-resolution-notes",
+        "kind": "course_notes",
+        "title": "Resolution in Propositional Logic",
+        "publisher": "Technische Universität München",
+        "url": TUM_RESOLUTION,
         "publication_ready": True,
     },
 )
@@ -881,6 +936,14 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 f"{FORALLX_HTML}/Ch17.html",
                 "Learn introduction and elimination rules with subproofs",
             ),
+            reading(
+                "dm1-w05-read-resolution",
+                "Resolution and refutation",
+                "tum-resolution-notes",
+                "Resolution rule, resolvents, and proofs",
+                TUM_RESOLUTION,
+                "Derive the empty clause to refute an unsatisfiable set of clauses",
+            ),
         ],
         "exercises": [
             exercise(
@@ -898,6 +961,14 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "Chapter 17, Practice exercises A-C",
                 f"{FORALLX_HTML}/Ch17.html#Sx1",
                 "Repair incomplete proofs and cite each inference rule",
+            ),
+            exercise(
+                "dm1-w05-ex-forallx-invalid-arguments",
+                "Distinguish valid arguments from fallacies",
+                "forallx-calgary",
+                "Chapter 2, Practice exercises A-B",
+                f"{FORALLX_HTML}/Ch2.html",
+                "Classify each argument as valid or invalid and justify the verdict with a counterexample",
             ),
         ],
         "recommended": [
@@ -1492,6 +1563,22 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 f"{LEVIN_DMOI4}/sec_counting-combine-outcomes.html",
                 "Model independent and disjoint choices explicitly",
             ),
+            reading(
+                "dm1-w13-count-read-mit-division",
+                "The division rule",
+                "mit-6-042j-f10",
+                "Chapter 11, section 11.4",
+                MIT_CHAPTERS["11"],
+                "Count a set by counting a k-to-1 image and dividing by k",
+            ),
+            reading(
+                "dm1-w13-count-read-mit-inclusion-exclusion",
+                "Inclusion-exclusion",
+                "mit-6-042j-f10",
+                "Chapter 11, section 11.8",
+                MIT_CHAPTERS["11"],
+                "Correct overcounted unions of overlapping sets",
+            ),
         ],
         "exercises": [
             exercise(
@@ -1873,6 +1960,7 @@ def build() -> dict:
                 "week": week,
                 "sub_cpmk": sub_cpmk,
                 "title": title,
+                "display_title_id": TOPIC_LABELS_ID[topic_id],
                 "prerequisites": prerequisites[topic_id],
                 "reference": {
                     "availability": "present" if material_keys else "none",
@@ -1919,6 +2007,7 @@ def build() -> dict:
             "id": "dm1",
             "code": "CSGE601010",
             "name": "Discrete Mathematics 1",
+            "name_id": "Matematika Diskret 1",
             "term": "Odd Semester 2026/2027",
             "reviewed_on": REVIEWED_ON,
             "source_scope_label": (
