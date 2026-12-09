@@ -116,6 +116,21 @@ describe("Ribbon width sync", () => {
     }
   });
 
+  test("reserves every locale label so the rail width stays stable", async () => {
+    const runtime = await renderRibbon(false, 82);
+    try {
+      const labels = Array.from(
+        runtime.container.querySelectorAll(".gf-rail-label > span"),
+      ).map((node) => node.textContent);
+      expect(labels).toContain("Overview");
+      expect(labels).toContain("Ringkasan");
+      expect(labels).toContain("Courses");
+      expect(labels).toContain("Matkul");
+    } finally {
+      await runtime.cleanup();
+    }
+  });
+
   test("keeps the rail minimum independent from the measured width", () => {
     const css = readFileSync(new URL("../src/index.css", import.meta.url), "utf8");
     const rail = css.match(/\.gf-rail \{([\s\S]*?)\n\}/)?.[1] ?? "";

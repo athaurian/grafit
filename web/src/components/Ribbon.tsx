@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
+import { SUPPORTED_LOCALES, currentLocale } from "../i18n";
 import { Icon } from "./Icon";
 
 interface Props {
@@ -15,10 +16,13 @@ interface Props {
   onToggleHelp: () => void;
 }
 
+type RailLabelKey =
+  "ribbon.courses" | "app.overview" | "ribbon.search" | "ribbon.details" | "help.aria";
+
 function RailItem({
   id,
   icon,
-  label,
+  labelKey,
   active,
   controls,
   disabled,
@@ -26,12 +30,15 @@ function RailItem({
 }: {
   id?: string;
   icon: React.ReactNode;
-  label: string;
+  labelKey: RailLabelKey;
   active?: boolean;
   controls?: string;
   disabled?: boolean;
   onClick: () => void;
 }) {
+  const { t } = useTranslation();
+  const activeLocale = currentLocale();
+  const label = t(labelKey);
   return (
     <button
       id={id}
@@ -45,7 +52,16 @@ function RailItem({
       disabled={disabled}
     >
       <span className="gf-rail-icon">{icon}</span>
-      <span className="gf-rail-label">{label}</span>
+      <span className="gf-rail-label" aria-hidden="true">
+        {SUPPORTED_LOCALES.map((locale) => (
+          <span
+            key={locale}
+            className={locale === activeLocale ? undefined : "is-reserve"}
+          >
+            {t(labelKey, { lng: locale })}
+          </span>
+        ))}
+      </span>
     </button>
   );
 }
@@ -109,20 +125,20 @@ export function Ribbon({
         icon={
           <Icon name={sidebarOpen ? "left-panel-close" : "left-panel-open"} size={24} />
         }
-        label={t("ribbon.courses")}
+        labelKey="ribbon.courses"
         controls="course-sidebar"
         active={sidebarOpen}
         onClick={onToggleSidebar}
       />
       <RailItem
         icon={<Icon name="dashboard" size={24} />}
-        label={t("app.overview")}
+        labelKey="app.overview"
         active={overviewOpen}
         onClick={onToggleOverview}
       />
       <RailItem
         icon={<Icon name="search" size={24} />}
-        label={t("ribbon.search")}
+        labelKey="ribbon.search"
         onClick={onOpenSwitcher}
       />
       <RailItem
@@ -133,7 +149,7 @@ export function Ribbon({
             size={24}
           />
         }
-        label={t("ribbon.details")}
+        labelKey="ribbon.details"
         controls="detail-panel"
         active={detailOpen}
         disabled={helpOpen || aboutOpen || overviewOpen}
@@ -141,7 +157,7 @@ export function Ribbon({
       />
       <RailItem
         icon={<Icon name="description" size={24} />}
-        label={t("help.aria")}
+        labelKey="help.aria"
         active={helpOpen}
         onClick={onToggleHelp}
       />
