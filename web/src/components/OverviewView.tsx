@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { MdDialog } from "@material/web/dialog/dialog.js";
-import { courseIcon } from "../courseCategories";
 import { statusLabel } from "../i18n/labels";
 import { api } from "../lib/api";
 import { getDialogCloseAnimation, getDialogOpenAnimation } from "../theme/dialogMotion";
@@ -207,7 +206,7 @@ export function OverviewView({
                   onClick={() => onOpenCourse(item.id)}
                 >
                   <Icon
-                    name={courseIcon(item)}
+                    name="menu-book"
                     size={20}
                     className="gf-course-progress-open"
                   />

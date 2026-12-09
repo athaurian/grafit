@@ -1,6 +1,5 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { courseIcon } from "../courseCategories";
 import { courseName } from "../i18n/content";
 import type { CourseMeta } from "../types";
 import { Icon } from "./Icon";
@@ -50,7 +49,7 @@ export function CourseSidebar({ courses, activeId, onSelect }: Props) {
             title={courseName(course)}
           >
             <span className="gf-side-leading" aria-hidden="true">
-              <Icon name={courseIcon(course)} size={18} />
+              <Icon name="menu-book" size={18} />
             </span>
             <span className="gf-side-row-copy">
               <span className="gf-side-name">{courseName(course)}</span>

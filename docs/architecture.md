@@ -253,9 +253,9 @@ Overview is a rail destination that presents browser-local progress across every
 
 ### Course cards
 
-- Each card uses a two-column grid with identity and counts on the left, the subject icon and percentage on the right, and the meter across the bottom
-- `web/src/courseCategories.ts` maps course codes to subject categories and Material icons for course cards and the courses drawer, with `menu-book` as the fallback
-- The subject icon uses primary color for the current course, which also keeps a primary border and exposes `aria-current`
+- Each card uses a two-column grid with identity and counts on the left, the course icon and percentage on the right, and the meter across the bottom
+- Course cards and the courses drawer use the default `menu-book` icon for every course
+- The course icon uses primary color for the current course, which also keeps a primary border and exposes `aria-current`
 - Card counts keep icons and values while hiding repeated status labels, and each count retains an accessible name and tooltip
 - Below 360px, cards use 12px padding and an 8px column gap
 - Course cards omit the course code and Current pill

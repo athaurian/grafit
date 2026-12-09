@@ -60,8 +60,9 @@ describe("OverviewView portfolio", () => {
     expect(markup).toContain('id="progress-overall-title"');
     expect(markup).toContain("Overall coverage");
     expect(markup).toContain('class="gf-course-progress-grid"');
-    expect(markup).toContain(ICONS.code.body);
-    expect(markup).toContain(ICONS.calculate.body);
+    expect(markup).toContain(ICONS["menu-book"].body);
+    expect(markup).not.toContain(ICONS.code.body);
+    expect(markup).not.toContain(ICONS.calculate.body);
     expect(markup).toContain("3 of 4 topics covered");
     expect(markup).toContain(
       '<span class="gf-progress-number">75<span>%</span></span>',
@@ -216,7 +217,7 @@ describe("OverviewView portfolio", () => {
     expect(markup).toContain("Import JSON");
     expect(markup).toContain("Reset all progress");
     expect(markup).toContain(
-      "Progress is stored in this browser. The API computes views from statuses without storing them.",
+      "Progress is stored only in this browser. Export JSON as a backup. Clearing site data will reset progress.",
     );
     expect(markup).toContain('id="progress-confirm-dialog"');
   });
