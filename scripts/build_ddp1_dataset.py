@@ -72,6 +72,31 @@ TOPIC_TITLE_OVERRIDES = {
     "ddp1-w13-gui": "Graphical User Interface (GUI)",
 }
 
+TOPIC_LABELS_ID = {
+    "ddp1-w01-introduction": "Pengenalan pemrograman dan sistem komputer",
+    "ddp1-w02-variables": "Variabel, tipe data, dan sistem bilangan",
+    "ddp1-w03-control": "Mekanisme kontrol selection dan repetition",
+    "ddp1-w04-strings": "Rangkaian karakter (strings)",
+    "ddp1-w05-text-files": "Teks sederhana (text files) dan exceptions",
+    "ddp1-w06-functions": "Functions, parameter passing, dan type hints",
+    "ddp1-w07-collections": "Lists, tuples, dan mutability",
+    "ddp1-w10-sets-dictionaries": "Sets, dictionaries, dan randomness",
+    "ddp1-w11-recursion": "Rekursi",
+    "ddp1-w12-oop-classes": "Pengenalan OOP, classes, dan namespaces",
+    "ddp1-w13-oop-design": "Desain classes dan modules",
+    "ddp1-w13-gui": "Antarmuka pengguna grafis (GUI)",
+    "ddp1-w14-inheritance": "Inheritance, duck typing, dan polymorphism",
+    "ddp1-w15-advanced": "Binary files dan exceptions lanjutan",
+    "ddp1-w15-functional": "Lambda, iterator, generator, dan decorator",
+    "ddp1-w16-advanced-topics": "Topik lanjutan",
+}
+
+INDONESIAN_STUDY_ITEM_IDS = {
+    "ddp1-w01-rec-mooc",
+    "ddp1-w12-ex-classes-practice",
+    "ddp1-w12-rec-mooc",
+}
+
 LAB_KEYS_BY_WEEK: dict[int, str] = {
     1: "lab:222440",
     2: "lab:223006",
@@ -82,6 +107,7 @@ LAB_KEYS_BY_WEEK: dict[int, str] = {
     10: "lab:225661",
     11: "lab:226542",
     12: "lab:227314",
+    14: "lab:227860",
 }
 
 LAB_KEYS_BY_TOPIC = {
@@ -143,9 +169,29 @@ BIBLIOGRAPHY = (
         "title": "Think Python",
         "authors": ["Allen B. Downey"],
         "edition": "3rd",
+        "year": 2023,
         "publisher": "Green Tea Press",
         "url": "https://allendowney.github.io/ThinkPython/",
         "publication_ready": True,
+    },
+    {
+        "id": "practice-of-computing-3e",
+        "kind": "book",
+        "title": "The Practice of Computing Using Python",
+        "authors": ["William F. Punch", "Richard Enbody"],
+        "edition": "3rd",
+        "year": 2016,
+        "publisher": "Pearson",
+        "publication_ready": False,
+    },
+    {
+        "id": "python-crash-course-3e",
+        "kind": "book",
+        "title": "Python Crash Course",
+        "authors": ["Eric Matthes"],
+        "edition": "3rd",
+        "publisher": "O'Reilly",
+        "publication_ready": False,
     },
     {
         "id": "python-tutorial",
@@ -177,6 +223,7 @@ BIBLIOGRAPHY = (
         "id": "ddp1-mooc",
         "kind": "video",
         "title": "DDP 1 MOOC UI video course",
+        "language": "id",
         "authors": ["Fariz Darari"],
         "publisher": "YouTube",
         "url": (
@@ -188,6 +235,7 @@ BIBLIOGRAPHY = (
         "id": "ddp1-classes-practice",
         "kind": "tool",
         "title": "DDP 1 Classes and Objects practice",
+        "language": "id",
         "authors": ["ilma-mannix"],
         "publisher": "Hugging Face",
         "url": ("https://huggingface.co/spaces/ilma-mannix/latihan-object-classes"),
@@ -310,6 +358,22 @@ BIBLIOGRAPHY = (
 reading = partial(_reading, style="compact")
 exercise = partial(_exercise, style="compact")
 recommended = partial(_recommended, style="compact")
+
+
+def tag_indonesian(items: list[dict]) -> list[dict]:
+    """Mark study items whose source is Indonesian, right after the title."""
+    tagged = []
+    for item in items:
+        if item["id"] not in INDONESIAN_STUDY_ITEM_IDS:
+            tagged.append(item)
+            continue
+        ordered: dict = {}
+        for key, value in item.items():
+            ordered[key] = value
+            if key == "title":
+                ordered["language"] = "id"
+        tagged.append(ordered)
+    return tagged
 
 
 STUDY_BY_TOPIC: dict[str, dict] = {
@@ -1484,9 +1548,9 @@ def build() -> dict:
         }
         study_content = STUDY_BY_TOPIC.get(topic_id, {})
         study = {
-            "readings": study_content.get("readings", []),
-            "exercises": study_content.get("exercises", []),
-            "recommended": study_content.get("recommended", []),
+            "readings": tag_indonesian(study_content.get("readings", [])),
+            "exercises": tag_indonesian(study_content.get("exercises", [])),
+            "recommended": tag_indonesian(study_content.get("recommended", [])),
             "materials": [
                 {"key": key, "publication_ready": True} for key in material_keys
             ],
@@ -1496,6 +1560,7 @@ def build() -> dict:
             "week": week,
             "sub_cpmk": sub_cpmk,
             "title": topic_title,
+            "display_title_id": TOPIC_LABELS_ID[topic_id],
             "prerequisites": prerequisites.get(topic_id, []),
             "reference": reference,
         }
@@ -1519,6 +1584,7 @@ def build() -> dict:
             "id": "ddp1",
             "code": "CSGE601020",
             "name": "Fundamentals of Programming 1",
+            "name_id": "Dasar-Dasar Pemrograman 1",
             "term": "Odd Semester 2026/2027",
             "reviewed_on": deck["fetchedOn"],
             "source_scope_label": (

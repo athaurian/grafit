@@ -4,6 +4,7 @@
     "id": "ddp1",
     "code": "CSGE601020",
     "name": "Fundamentals of Programming 1",
+    "name_id": "Dasar-Dasar Pemrograman 1",
     "term": "Odd Semester 2026/2027",
     "reviewed_on": "2026-11-22",
     "source_scope_label": "SCELE DDP 1 inventory, DDP1_101 deck metadata, and authored Study sources.",
@@ -26,9 +27,34 @@
           "Allen B. Downey"
         ],
         "edition": "3rd",
+        "year": 2023,
         "publisher": "Green Tea Press",
         "url": "https://allendowney.github.io/ThinkPython/",
         "publication_ready": true
+      },
+      {
+        "id": "practice-of-computing-3e",
+        "kind": "book",
+        "title": "The Practice of Computing Using Python",
+        "authors": [
+          "William F. Punch",
+          "Richard Enbody"
+        ],
+        "edition": "3rd",
+        "year": 2016,
+        "publisher": "Pearson",
+        "publication_ready": false
+      },
+      {
+        "id": "python-crash-course-3e",
+        "kind": "book",
+        "title": "Python Crash Course",
+        "authors": [
+          "Eric Matthes"
+        ],
+        "edition": "3rd",
+        "publisher": "O'Reilly",
+        "publication_ready": false
       },
       {
         "id": "python-tutorial",
@@ -64,6 +90,7 @@
         "id": "ddp1-mooc",
         "kind": "video",
         "title": "DDP 1 MOOC UI video course",
+        "language": "id",
         "authors": [
           "Fariz Darari"
         ],
@@ -75,6 +102,7 @@
         "id": "ddp1-classes-practice",
         "kind": "tool",
         "title": "DDP 1 Classes and Objects practice",
+        "language": "id",
         "authors": [
           "ilma-mannix"
         ],
@@ -212,6 +240,7 @@
       ],
       "title": "Intro. to Programming & Computer Systems",
       "display_title": "Introduction to programming and computer systems",
+      "display_title_id": "Pengenalan pemrograman dan sistem komputer",
       "prerequisites": [],
       "reference": {
         "availability": "present",
@@ -273,6 +302,7 @@
           {
             "id": "ddp1-w01-rec-mooc",
             "title": "Watch the course overview",
+            "language": "id",
             "publication_ready": true,
             "bibliography_id": "ddp1-mooc",
             "note": "Orient to the course sequence through Fariz Darari's videos."
@@ -314,6 +344,7 @@
       ],
       "title": "Variables; Data types; Number systems",
       "display_title": "Variables, data types, and number systems",
+      "display_title_id": "Variabel, tipe data, dan sistem bilangan",
       "prerequisites": [
         "ddp1-w01-introduction"
       ],
@@ -421,6 +452,7 @@
       ],
       "title": "Control Mechanisms: Selection & Repetitions",
       "display_title": "Control mechanisms: selection and repetition",
+      "display_title_id": "Mekanisme kontrol selection dan repetition",
       "prerequisites": [
         "ddp1-w02-variables"
       ],
@@ -541,6 +573,7 @@
       ],
       "title": "Strings",
       "display_title": "Strings",
+      "display_title_id": "Rangkaian karakter (strings)",
       "prerequisites": [
         "ddp1-w03-control"
       ],
@@ -644,6 +677,7 @@
       ],
       "title": "Text files & Exceptions",
       "display_title": "Text files and exceptions",
+      "display_title_id": "Teks sederhana (text files) dan exceptions",
       "prerequisites": [
         "ddp1-w04-strings"
       ],
@@ -762,6 +796,7 @@
       ],
       "title": "Functions & Parameter Passings & Type Hints",
       "display_title": "Functions, parameter passing, and type hints",
+      "display_title_id": "Functions, parameter passing, dan type hints",
       "prerequisites": [
         "ddp1-w02-variables",
         "ddp1-w03-control"
@@ -888,6 +923,7 @@
       ],
       "title": "Lists, Tuples, Mutability",
       "display_title": "Lists, tuples, and mutability",
+      "display_title_id": "Lists, tuples, dan mutability",
       "prerequisites": [
         "ddp1-w06-functions"
       ],
@@ -994,6 +1030,7 @@
       ],
       "title": "Sets, Dictionaries, Randomness",
       "display_title": "Sets, dictionaries, and randomness",
+      "display_title_id": "Sets, dictionaries, dan randomness",
       "prerequisites": [
         "ddp1-w07-collections"
       ],
@@ -1108,6 +1145,7 @@
       ],
       "title": "Recursions",
       "display_title": "Recursion",
+      "display_title_id": "Rekursi",
       "prerequisites": [
         "ddp1-w06-functions"
       ],
@@ -1209,6 +1247,7 @@
       ],
       "title": "Intro to OO; classes; namespaces",
       "display_title": "Introduction to object-oriented programming, classes, and namespaces",
+      "display_title_id": "Pengenalan OOP, classes, dan namespaces",
       "prerequisites": [
         "ddp1-w10-sets-dictionaries"
       ],
@@ -1270,6 +1309,7 @@
           {
             "id": "ddp1-w12-ex-classes-practice",
             "title": "Classes and objects practice",
+            "language": "id",
             "kind": "practice_set",
             "bibliography_id": "ddp1-classes-practice",
             "locator": "Interactive space",
@@ -1289,6 +1329,7 @@
           {
             "id": "ddp1-w12-rec-mooc",
             "title": "Review the OOP video lessons",
+            "language": "id",
             "publication_ready": true,
             "bibliography_id": "ddp1-mooc",
             "note": "Reinforce class and object terminology through instructor demonstrations."
@@ -1326,6 +1367,7 @@
       ],
       "title": "Design of Classes; Modules; GUI*",
       "display_title": "Design of classes and modules",
+      "display_title_id": "Desain classes dan modules",
       "prerequisites": [
         "ddp1-w12-oop-classes"
       ],
@@ -1431,6 +1473,7 @@
       ],
       "title": "Graphical User Interface (GUI)",
       "display_title": "Graphical user interface (GUI)",
+      "display_title_id": "Antarmuka pengguna grafis (GUI)",
       "prerequisites": [
         "ddp1-w12-oop-classes"
       ],
@@ -1529,6 +1572,7 @@
       ],
       "title": "Inheritance, Duck Typing, Polymorphisms",
       "display_title": "Inheritance, duck typing, and polymorphism",
+      "display_title_id": "Inheritance, duck typing, dan polymorphism",
       "prerequisites": [
         "ddp1-w13-oop-design"
       ],
@@ -1540,14 +1584,15 @@
           "OOP (Inheritance & Polymorphism)"
         ],
         "slide_numbers_by_key": {},
-        "lab_topic": null,
-        "location_label": "SCELE DDP 1 / Slides",
+        "lab_topic": "Lab 10",
+        "location_label": "SCELE DDP 1 / Slides and Assignments",
         "question_codes": [],
         "provenance": "explicit inventory keys plus deck title index",
         "publication_ready": false,
         "material_keys": [
           "slide:226790",
-          "slide:226793"
+          "slide:226793",
+          "lab:227860"
         ]
       },
       "study": {
@@ -1623,6 +1668,10 @@
           {
             "key": "slide:226793",
             "publication_ready": true
+          },
+          {
+            "key": "lab:227860",
+            "publication_ready": true
           }
         ]
       }
@@ -1635,6 +1684,7 @@
       ],
       "title": "Binary Files; More on exceptions",
       "display_title": "Binary files and further exception handling",
+      "display_title_id": "Binary files dan exceptions lanjutan",
       "prerequisites": [
         "ddp1-w05-text-files"
       ],
@@ -1726,6 +1776,7 @@
       ],
       "title": "Lambda; iterator; generator; decorator",
       "display_title": "Lambdas, iterators, generators, and decorators",
+      "display_title_id": "Lambda, iterator, generator, dan decorator",
       "prerequisites": [
         "ddp1-w06-functions",
         "ddp1-w07-collections"
@@ -1825,6 +1876,7 @@
       ],
       "title": "Advanced Topics",
       "display_title": "Advanced topics",
+      "display_title_id": "Topik lanjutan",
       "prerequisites": [
         "ddp1-w15-advanced",
         "ddp1-w15-functional"

@@ -233,7 +233,7 @@ def test_lab_references_are_normalized():
     assert labs["ddp1-w12-oop-classes"] == "Lab 08"
     assert labs["ddp1-w13-oop-design"] == "Lab 09"
     assert labs["ddp1-w13-gui"] is None
-    assert labs["ddp1-w14-inheritance"] is None
+    assert labs["ddp1-w14-inheritance"] == "Lab 10"
     assert all(
         value is None or re.fullmatch(r"Lab \d{2}", value) for value in labs.values()
     )

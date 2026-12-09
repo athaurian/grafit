@@ -105,8 +105,8 @@ def test_all_numbered_labs_are_normalized_and_assigned_once():
         if key.startswith("lab:")
     ]
 
-    assert lab_topics == [f"Lab {number:02d}" for number in range(10)]
-    assert len(lab_keys) == len(set(lab_keys)) == 10
+    assert lab_topics == [f"Lab {number:02d}" for number in range(11)]
+    assert len(lab_keys) == len(set(lab_keys)) == 11
 
 
 def test_slide_indices_use_the_reviewed_deck_bindings():
