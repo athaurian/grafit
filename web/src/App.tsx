@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { api } from "./lib/api";
 import { parseRoute, serializeRoute, type Route } from "./lib/route";
 import { withViewTransition } from "./lib/viewTransition";
-import { courseName } from "./i18n/content";
+import { courseDisplayName, courseName } from "./i18n/content";
 import { AboutPage } from "./components/AboutPage";
 import { AppStatusPage } from "./components/AppStatusPage";
 import { CourseSidebar } from "./components/CourseSidebar";
@@ -911,7 +911,9 @@ export default function App() {
                       ? t("help.aria")
                       : overviewOpen
                         ? t("app.overview")
-                        : (selectedCourse?.name ?? t("app.loading"))}
+                        : selectedCourse
+                          ? courseDisplayName(selectedCourse)
+                          : t("app.loading")}
                 </h1>
                 {!aboutOpen && (helpOpen || selectedCourse) && (
                   <div className="gf-course-meta">

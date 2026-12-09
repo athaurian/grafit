@@ -889,6 +889,7 @@ md-tabs.gf-tabs md-primary-tab {
   color: var(--md-sys-color-on-surface);
   font: var(--gf-type-page-title);
   letter-spacing: -0.4px;
+  text-wrap: balance;
 }
 .gf-course-meta {
   display: flex;
