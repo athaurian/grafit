@@ -9,6 +9,11 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 const FLAG_NAMES = ["gb", "id"];
 
+// Circle Flags draw the circular mask tangent to the viewBox, so the
+// anti-aliased rim is clipped by the SVG viewport at fractional sizes. Inset
+// the mask so the rim stays inside.
+const FLAG_MASK_RADIUS = 240;
+
 const ICON_NAMES = [
   "account-tree",
   "ads-click",
@@ -112,8 +117,15 @@ for (const name of FLAG_NAMES) {
   if (!flag) throw new Error(`Unknown Circle Flags icon: ${name}`);
   const width = flag.width ?? flagCollection.width ?? 24;
   const height = flag.height ?? flagCollection.height ?? 24;
+  const body = flag.body.replace(
+    /(<circle cx="256" cy="256" r=")256(")/,
+    `$1${FLAG_MASK_RADIUS}$2`,
+  );
+  if (body === flag.body) {
+    throw new Error(`Unexpected Circle Flags artwork for: ${name}`);
+  }
   entries.push(
-    `  "flag-${name}": { width: ${width}, height: ${height}, body: ${JSON.stringify(flag.body)} },`,
+    `  "flag-${name}": { width: ${width}, height: ${height}, body: ${JSON.stringify(body)} },`,
   );
 }
 
