@@ -4,6 +4,7 @@
     "id": "manbis",
     "code": "CSIM601190",
     "name": "Business Management",
+    "name_id": "Manajemen Bisnis",
     "term": "Odd Semester 2026/2027",
     "reviewed_on": "2026-12-03",
     "source_scope_label": "BRP and 2026/2027 lecture schedule, supplied slides, textbook excerpts, and practice inventory. Some decks carry 2025/2026 labels. Public Study links come from publisher pages. Cross-competency edges follow the BRP week order with one week 3 exception. Within-competency edges are editorial. No edge is an official prerequisite.",
@@ -391,6 +392,7 @@
       ],
       "title": "Taking Risks and Making Profits in the Dynamic Business Environment",
       "display_title": "Taking risks and making profits in the dynamic business environment",
+      "display_title_id": "Mengambil risiko dan meraih laba dalam lingkungan bisnis yang dinamis",
       "prerequisites": [],
       "reference": {
         "availability": "present",
@@ -532,6 +534,7 @@
       ],
       "title": "Economics, Ethics and Social Responsibility",
       "display_title": "Economics, ethics, and social responsibility",
+      "display_title_id": "Ekonomi, etika, dan tanggung jawab sosial",
       "prerequisites": [
         "manbis-w01-business-environment"
       ],
@@ -626,6 +629,7 @@
           {
             "id": "manbis-w02-economics-and-ethics-ex-1",
             "title": "Topic 2 Exercise",
+            "language": "id",
             "kind": "practice_set",
             "source": "Business Management course materials",
             "publication_ready": false
@@ -697,6 +701,7 @@
       ],
       "title": "Business Ownership and Entrepreneurship",
       "display_title": "Business ownership and entrepreneurship",
+      "display_title_id": "Kepemilikan bisnis dan kewirausahaan",
       "prerequisites": [
         "manbis-w01-business-environment"
       ],
@@ -852,6 +857,7 @@
       ],
       "title": "Business Model Design and Testing",
       "display_title": "Business model design and testing",
+      "display_title_id": "Perancangan dan pengujian model bisnis",
       "prerequisites": [
         "manbis-w01-business-environment"
       ],
@@ -985,6 +991,7 @@
       ],
       "title": "Marketing, Product Development and Pricing",
       "display_title": "Marketing, product development, and pricing",
+      "display_title_id": "Pemasaran, pengembangan produk, dan penetapan harga",
       "prerequisites": [
         "manbis-w03-business-ownership"
       ],
@@ -1182,6 +1189,7 @@
       ],
       "title": "Distribution and Effective Promotion",
       "display_title": "Distribution and effective promotion",
+      "display_title_id": "Distribusi dan promosi yang efektif",
       "prerequisites": [
         "manbis-w04-marketing-pricing"
       ],
@@ -1366,6 +1374,7 @@
       ],
       "title": "Accounting and Financial Information",
       "display_title": "Accounting and financial information",
+      "display_title_id": "Akuntansi dan informasi keuangan",
       "prerequisites": [
         "manbis-w03-business-ownership"
       ],
@@ -1536,6 +1545,7 @@
       ],
       "title": "Financial Management",
       "display_title": "Financial management",
+      "display_title_id": "Manajemen keuangan",
       "prerequisites": [
         "manbis-w03-business-ownership"
       ],
@@ -1679,6 +1689,7 @@
       ],
       "title": "Financial Management Continuation and Personal Finance",
       "display_title": "Financial management continued and personal finance",
+      "display_title_id": "Lanjutan manajemen keuangan dan keuangan pribadi",
       "prerequisites": [
         "manbis-w06-financial-management",
         "manbis-w06-accounting"
@@ -1801,6 +1812,7 @@
       ],
       "title": "Managers in the Workplace and Decision Making",
       "display_title": "Managers in the workplace and decision making",
+      "display_title_id": "Manajer di tempat kerja dan pengambilan keputusan",
       "prerequisites": [
         "manbis-w01-business-environment"
       ],
@@ -1984,6 +1996,7 @@
       ],
       "title": "Managerial Constraints, Managing Change and Global Management",
       "display_title": "Managerial constraints, managing change, and global management",
+      "display_title_id": "Kendala manajerial, pengelolaan perubahan, dan manajemen global",
       "prerequisites": [
         "manbis-w10-managers-decisions"
       ],
@@ -2101,6 +2114,7 @@
           {
             "id": "manbis-w11-managerial-challenges-ex-1",
             "title": "Topic 8 Change Management Case",
+            "language": "id",
             "kind": "practice_set",
             "source": "Business Management course materials",
             "publication_ready": false
@@ -2172,6 +2186,7 @@
       ],
       "title": "Planning, Goal Setting and Strategy",
       "display_title": "Planning, goal setting, and strategy",
+      "display_title_id": "Perencanaan, penetapan tujuan, dan strategi",
       "prerequisites": [
         "manbis-w11-managerial-challenges"
       ],
@@ -2348,6 +2363,7 @@
       ],
       "title": "Organizational Structure, Groups, Teams and Human Resources",
       "display_title": "Organizational structure, groups, teams, and human resources",
+      "display_title_id": "Struktur organisasi, kelompok, tim, dan sumber daya manusia",
       "prerequisites": [
         "manbis-w12-planning-strategy"
       ],
@@ -2412,6 +2428,7 @@
           {
             "id": "manbis-w13-organizing-ex-1",
             "title": "Organization Design Exercise",
+            "language": "id",
             "kind": "practice_set",
             "source": "Business Management course materials",
             "publication_ready": false
@@ -2419,6 +2436,7 @@
           {
             "id": "manbis-w13-organizing-ex-2",
             "title": "Organizing Jigsaw Activity",
+            "language": "id",
             "kind": "practice_set",
             "source": "Business Management course materials",
             "publication_ready": false
@@ -2482,6 +2500,7 @@
       ],
       "title": "Business Model Canvas Application",
       "display_title": "Business model canvas application",
+      "display_title_id": "Penerapan Business Model Canvas",
       "prerequisites": [
         "manbis-w03-business-model",
         "manbis-w05-distribution-promotion",
@@ -2600,6 +2619,7 @@
       ],
       "title": "Individual Behavior, Leadership and Motivation",
       "display_title": "Individual behavior, leadership, and motivation",
+      "display_title_id": "Perilaku individu, kepemimpinan, dan motivasi",
       "prerequisites": [
         "manbis-w12-planning-strategy"
       ],
@@ -2626,12 +2646,12 @@
           },
           {
             "key": "material:manbis-robbins-ch16",
-            "title": "Motivation",
+            "title": "Leadership",
             "kind": "material"
           },
           {
             "key": "material:manbis-robbins-ch17",
-            "title": "Leadership",
+            "title": "Motivation",
             "kind": "material"
           }
         ]
@@ -2650,7 +2670,7 @@
             "id": "manbis-w14-leading-read-2",
             "title": "Motivation",
             "bibliography_id": "robbins",
-            "locator": "Chapter 16",
+            "locator": "Chapter 17",
             "publication_ready": false,
             "note": "Private course excerpt. Check the chapter and edition against the assigned BRP edition before publication."
           },
@@ -2658,7 +2678,7 @@
             "id": "manbis-w14-leading-read-3",
             "title": "Leadership",
             "bibliography_id": "robbins",
-            "locator": "Chapter 17",
+            "locator": "Chapter 16",
             "publication_ready": false,
             "note": "Private course excerpt. Check the chapter and edition against the assigned BRP edition before publication."
           },
@@ -2762,6 +2782,7 @@
       ],
       "title": "Monitoring and Controlling",
       "display_title": "Monitoring and controlling",
+      "display_title_id": "Pemantauan dan pengendalian",
       "prerequisites": [
         "manbis-w13-organizing"
       ],
@@ -2880,6 +2901,7 @@
       ],
       "title": "Management Problems and Case Study Presentation",
       "display_title": "Management problems and case study presentation",
+      "display_title_id": "Permasalahan manajemen dan presentasi studi kasus",
       "prerequisites": [
         "manbis-w14-controlling"
       ],

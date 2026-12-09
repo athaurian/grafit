@@ -22,6 +22,7 @@ COURSE = {
     "id": "manbis",
     "code": "CSIM601190",
     "name": "Business Management",
+    "name_id": "Manajemen Bisnis",
     "term": "Odd Semester 2026/2027",
     "reviewed_on": "2026-12-03",
     "source_scope_label": "BRP and 2026/2027 lecture schedule, supplied "
@@ -343,6 +344,7 @@ TOPICS = [
         "week": 1,
         "sub_cpmk": "Sub-CPMK 1",
         "title": "Taking Risks and Making Profits in the Dynamic Business Environment",
+        "display_title_id": "Mengambil risiko dan meraih laba dalam lingkungan bisnis yang dinamis",
         "prerequisites": [],
         "reference": {
             "availability": "present",
@@ -477,6 +479,7 @@ TOPICS = [
         "week": 2,
         "sub_cpmk": "Sub-CPMK 1",
         "title": "Economics, Ethics and Social Responsibility",
+        "display_title_id": "Ekonomi, etika, dan tanggung jawab sosial",
         "prerequisites": ["manbis-w01-business-environment"],
         "reference": {
             "availability": "present",
@@ -568,6 +571,7 @@ TOPICS = [
                 {
                     "id": "manbis-w02-economics-and-ethics-ex-1",
                     "title": "Topic 2 Exercise",
+                    "language": "id",
                     "kind": "practice_set",
                     "source": "Business Management course materials",
                     "publication_ready": False,
@@ -630,6 +634,7 @@ TOPICS = [
         "week": 3,
         "sub_cpmk": "Sub-CPMK 2",
         "title": "Business Ownership and Entrepreneurship",
+        "display_title_id": "Kepemilikan bisnis dan kewirausahaan",
         "prerequisites": ["manbis-w01-business-environment"],
         "reference": {
             "availability": "present",
@@ -782,6 +787,7 @@ TOPICS = [
         "week": 3,
         "sub_cpmk": "Sub-CPMK 3",
         "title": "Business Model Design and Testing",
+        "display_title_id": "Perancangan dan pengujian model bisnis",
         "prerequisites": ["manbis-w01-business-environment"],
         "reference": {
             "availability": "present",
@@ -895,6 +901,7 @@ TOPICS = [
         "week": 4,
         "sub_cpmk": "Sub-CPMK 4",
         "title": "Marketing, Product Development and Pricing",
+        "display_title_id": "Pemasaran, pengembangan produk, dan penetapan harga",
         "prerequisites": ["manbis-w03-business-ownership"],
         "reference": {
             "availability": "present",
@@ -1083,6 +1090,7 @@ TOPICS = [
         "week": 5,
         "sub_cpmk": "Sub-CPMK 4",
         "title": "Distribution and Effective Promotion",
+        "display_title_id": "Distribusi dan promosi yang efektif",
         "prerequisites": ["manbis-w04-marketing-pricing"],
         "reference": {
             "availability": "present",
@@ -1258,6 +1266,7 @@ TOPICS = [
         "week": 6,
         "sub_cpmk": "Sub-CPMK 5",
         "title": "Accounting and Financial Information",
+        "display_title_id": "Akuntansi dan informasi keuangan",
         "prerequisites": ["manbis-w03-business-ownership"],
         "reference": {
             "availability": "present",
@@ -1418,6 +1427,7 @@ TOPICS = [
         "week": 6,
         "sub_cpmk": "Sub-CPMK 5",
         "title": "Financial Management",
+        "display_title_id": "Manajemen keuangan",
         "prerequisites": ["manbis-w03-business-ownership"],
         "reference": {
             "availability": "present",
@@ -1553,6 +1563,7 @@ TOPICS = [
         "week": 7,
         "sub_cpmk": "Sub-CPMK 5",
         "title": "Financial Management Continuation and Personal Finance",
+        "display_title_id": "Lanjutan manajemen keuangan dan keuangan pribadi",
         "prerequisites": ["manbis-w06-financial-management", "manbis-w06-accounting"],
         "reference": {
             "availability": "present",
@@ -1666,6 +1677,7 @@ TOPICS = [
         "week": 10,
         "sub_cpmk": "Sub-CPMK 7",
         "title": "Managers in the Workplace and Decision Making",
+        "display_title_id": "Manajer di tempat kerja dan pengambilan keputusan",
         "prerequisites": ["manbis-w01-business-environment"],
         "reference": {
             "availability": "present",
@@ -1841,6 +1853,7 @@ TOPICS = [
         "week": 11,
         "sub_cpmk": "Sub-CPMK 8",
         "title": "Managerial Constraints, Managing Change and Global Management",
+        "display_title_id": "Kendala manajerial, pengelolaan perubahan, dan manajemen global",
         "prerequisites": ["manbis-w10-managers-decisions"],
         "reference": {
             "availability": "present",
@@ -1962,6 +1975,7 @@ TOPICS = [
                 {
                     "id": "manbis-w11-managerial-challenges-ex-1",
                     "title": "Topic 8 Change Management Case",
+                    "language": "id",
                     "kind": "practice_set",
                     "source": "Business Management course materials",
                     "publication_ready": False,
@@ -2024,6 +2038,7 @@ TOPICS = [
         "week": 12,
         "sub_cpmk": "Sub-CPMK 9",
         "title": "Planning, Goal Setting and Strategy",
+        "display_title_id": "Perencanaan, penetapan tujuan, dan strategi",
         "prerequisites": ["manbis-w11-managerial-challenges"],
         "reference": {
             "availability": "present",
@@ -2193,6 +2208,7 @@ TOPICS = [
         "week": 13,
         "sub_cpmk": "Sub-CPMK 10",
         "title": "Organizational Structure, Groups, Teams and Human Resources",
+        "display_title_id": "Struktur organisasi, kelompok, tim, dan sumber daya manusia",
         "prerequisites": ["manbis-w12-planning-strategy"],
         "reference": {
             "availability": "present",
@@ -2256,6 +2272,7 @@ TOPICS = [
                 {
                     "id": "manbis-w13-organizing-ex-1",
                     "title": "Organization Design Exercise",
+                    "language": "id",
                     "kind": "practice_set",
                     "source": "Business Management course materials",
                     "publication_ready": False,
@@ -2263,6 +2280,7 @@ TOPICS = [
                 {
                     "id": "manbis-w13-organizing-ex-2",
                     "title": "Organizing Jigsaw Activity",
+                    "language": "id",
                     "kind": "practice_set",
                     "source": "Business Management course materials",
                     "publication_ready": False,
@@ -2317,6 +2335,7 @@ TOPICS = [
         "week": 13,
         "sub_cpmk": "Sub-CPMK 6",
         "title": "Business Model Canvas Application",
+        "display_title_id": "Penerapan Business Model Canvas",
         "prerequisites": [
             "manbis-w03-business-model",
             "manbis-w05-distribution-promotion",
@@ -2419,6 +2438,7 @@ TOPICS = [
         "week": 14,
         "sub_cpmk": "Sub-CPMK 11",
         "title": "Individual Behavior, Leadership and Motivation",
+        "display_title_id": "Perilaku individu, kepemimpinan, dan motivasi",
         "prerequisites": ["manbis-w12-planning-strategy"],
         "reference": {
             "availability": "present",
@@ -2445,12 +2465,12 @@ TOPICS = [
                 },
                 {
                     "key": "material:manbis-robbins-ch16",
-                    "title": "Motivation",
+                    "title": "Leadership",
                     "kind": "material",
                 },
                 {
                     "key": "material:manbis-robbins-ch17",
-                    "title": "Leadership",
+                    "title": "Motivation",
                     "kind": "material",
                 },
             ],
@@ -2471,7 +2491,7 @@ TOPICS = [
                     "id": "manbis-w14-leading-read-2",
                     "title": "Motivation",
                     "bibliography_id": "robbins",
-                    "locator": "Chapter 16",
+                    "locator": "Chapter 17",
                     "publication_ready": False,
                     "note": "Private course excerpt. Check the chapter and edition "
                     "against the assigned BRP edition before "
@@ -2481,7 +2501,7 @@ TOPICS = [
                     "id": "manbis-w14-leading-read-3",
                     "title": "Leadership",
                     "bibliography_id": "robbins",
-                    "locator": "Chapter 17",
+                    "locator": "Chapter 16",
                     "publication_ready": False,
                     "note": "Private course excerpt. Check the chapter and edition "
                     "against the assigned BRP edition before "
@@ -2576,6 +2596,7 @@ TOPICS = [
         "week": 14,
         "sub_cpmk": "Sub-CPMK 12",
         "title": "Monitoring and Controlling",
+        "display_title_id": "Pemantauan dan pengendalian",
         "prerequisites": ["manbis-w13-organizing"],
         "reference": {
             "availability": "present",
@@ -2689,6 +2710,7 @@ TOPICS = [
         "week": 15,
         "sub_cpmk": "Sub-CPMK 13",
         "title": "Management Problems and Case Study Presentation",
+        "display_title_id": "Permasalahan manajemen dan presentasi studi kasus",
         "prerequisites": ["manbis-w14-controlling"],
         "reference": {
             "availability": "present",
