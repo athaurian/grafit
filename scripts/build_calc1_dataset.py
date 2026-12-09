@@ -240,6 +240,40 @@ TOPIC_META: tuple[tuple[int, str, str, tuple[str, ...], tuple[str, ...]], ...] =
     ),
 )
 
+TOPIC_LABELS_ID = {
+    "calc1-w01-real-number-system-and-functions": "Sistem bilangan dan fungsi",
+    "calc1-w02-function-algebra-and-inverses": "Aljabar fungsi dan fungsi invers",
+    "calc1-w02-limit-definitions-and-theorems": "Definisi dan teorema limit",
+    "calc1-w03-continuity-and-transcendental-limits": (
+        "Kekontinuan dan limit fungsi transenden"
+    ),
+    "calc1-w04-infinite-limits-and-asymptotes": "Limit tak hingga dan asimtot",
+    "calc1-w05-derivative-fundamentals": "Dasar turunan dan aturan turunan",
+    "calc1-w06-advanced-derivative-techniques": "Teknik turunan lanjutan",
+    "calc1-w07-applications-of-derivatives": "Aplikasi turunan",
+    "calc1-w09-indefinite-integrals": "Integral tak tentu",
+    "calc1-w10-integration-techniques-basic": (
+        "Teknik pengintegralan: substitusi, integral parsial, dan integral trigonometri"
+    ),
+    "calc1-w11-integration-techniques-advanced": (
+        "Teknik pengintegralan: substitusi trigonometri dan pecahan parsial"
+    ),
+    "calc1-w12-definite-integrals": "Integral tentu dan teorema dasar kalkulus",
+    "calc1-w13-integral-average-value-and-improper-integrals": (
+        "Nilai rata-rata dan integral tak wajar"
+    ),
+    "calc1-w13-integral-applications-area-and-volume": (
+        "Aplikasi integral: luas dan volume"
+    ),
+    "calc1-w14-curve-length-and-surface-area": (
+        "Panjang kurva dan luas permukaan benda putar"
+    ),
+}
+
+OPTIONAL_TOPIC_IDS = frozenset(
+    {"calc1-w13-integral-average-value-and-improper-integrals"}
+)
+
 ILLUSTRATIVE_EDGES = (
     (
         "calc1-w01-real-number-system-and-functions",
@@ -330,6 +364,43 @@ MIT_18_01 = "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-200
 MIT_18_01SC = "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010"
 
 BIBLIOGRAPHY = (
+    {
+        "id": "calc1-varberg-purcell-rigdon-calculus",
+        "kind": "book",
+        "title": "Calculus",
+        "authors": ["Dale Varberg", "Edwin J. Purcell", "Steven E. Rigdon"],
+        "edition": "9th Edition",
+        "publisher": "Prentice Hall, Inc.",
+        "publication_ready": False,
+    },
+    {
+        "id": "calc1-briggs-cochran-gillett-calculus",
+        "kind": "book",
+        "title": "Calculus",
+        "authors": ["William Briggs", "Lyle Cochran", "Bernard Gillett"],
+        "year": 2011,
+        "publisher": "Pearson",
+        "publication_ready": False,
+    },
+    {
+        "id": "calc1-edwards-penney-calculus-analytic-geometry",
+        "kind": "book",
+        "title": "Calculus with Analytic Geometry",
+        "authors": ["Henry C. Edwards", "Davis E. Penney"],
+        "edition": "5th Edition",
+        "year": 1998,
+        "publisher": "Prentice Hall, Upper Saddle River, NJ",
+        "publication_ready": False,
+    },
+    {
+        "id": "calc1-finney-weir-giordano-thomas-calculus",
+        "kind": "book",
+        "title": "Thomas' Calculus",
+        "authors": ["Ross L. Finney", "Maurice D. Weir", "Frank R. Giordano"],
+        "year": 2001,
+        "publisher": "Addison Wesley Publ. Co.",
+        "publication_ready": False,
+    },
     {
         "id": "calc1-openstax-calculus-volume-1",
         "kind": "open_textbook",
@@ -815,6 +886,14 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 f"{OPENSTAX}/3-9-derivatives-of-exponential-and-logarithmic-functions",
                 "Apply logarithmic differentiation and derivative rules for general bases",
             ),
+            reading(
+                "calc1-w08-read-related-rates",
+                "Related rates",
+                "calc1-openstax-calculus-volume-1",
+                "Section 4.1",
+                f"{OPENSTAX}/4-1-related-rates",
+                "Model changing quantities with implicit equations and differentiate with respect to time",
+            ),
         ],
         "exercises": [
             exercise(
@@ -844,6 +923,15 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "part-b-implicit-differentiation-and-inverse-functions/problem-set-2/",
                 "Mix chain-rule, implicit, exponential, and logarithmic differentiation in one set",
             ),
+            exercise(
+                "calc1-w08-ex-mit-related-rates",
+                "MIT related rates practice",
+                "calc1-mit-18-01sc-fall-2010",
+                "Section 2E, exercises 2, 3, 5, and 7",
+                f"{MIT_18_01SC}/pages/unit-2-applications-of-differentiation/"
+                "part-b-optimization-related-rates-and-newtons-method/problem-set-4/",
+                "Differentiate geometric and physical models and interpret the resulting rates",
+            ),
         ],
         "recommended": [
             recommended(
@@ -862,18 +950,17 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "https://www.youtube.com/watch?v=YG15m2VwSjA",
                 "See a visual explanation of what the product rule and chain rule mean and why they are true",
             ),
+            recommended(
+                "calc1-w08-rec-related-rates-video",
+                "Lecture 12: Related Rates",
+                "calc1-mit-18-01-fall-2006",
+                f"{MIT_18_01}/resources/lecture-12-related-rates/",
+                "Watch the full modeling workflow from a geometric relationship to a rate equation",
+            ),
         ],
     },
     "calc1-w07-applications-of-derivatives": {
         "readings": [
-            reading(
-                "calc1-w08-read-related-rates",
-                "Related rates",
-                "calc1-openstax-calculus-volume-1",
-                "Section 4.1",
-                f"{OPENSTAX}/4-1-related-rates",
-                "Model changing quantities with implicit equations and differentiate with respect to time",
-            ),
             reading(
                 "calc1-w08-read-maxima-minima",
                 "Maxima and minima",
@@ -892,15 +979,6 @@ STUDY_BY_TOPIC: dict[str, dict] = {
             ),
         ],
         "exercises": [
-            exercise(
-                "calc1-w08-ex-mit-related-rates",
-                "MIT related rates practice",
-                "calc1-mit-18-01sc-fall-2010",
-                "Section 2E, exercises 2, 3, 5, and 7",
-                f"{MIT_18_01SC}/pages/unit-2-applications-of-differentiation/"
-                "part-b-optimization-related-rates-and-newtons-method/problem-set-4/",
-                "Differentiate geometric and physical models and interpret the resulting rates",
-            ),
             exercise(
                 "calc1-w08-ex-mit-max-min",
                 "MIT max-min practice",
@@ -921,13 +999,6 @@ STUDY_BY_TOPIC: dict[str, dict] = {
             ),
         ],
         "recommended": [
-            recommended(
-                "calc1-w08-rec-related-rates-video",
-                "Lecture 12: Related Rates",
-                "calc1-mit-18-01-fall-2006",
-                f"{MIT_18_01}/resources/lecture-12-related-rates/",
-                "Watch the full modeling workflow from a geometric relationship to a rate equation",
-            ),
             recommended(
                 "calc1-w08-rec-optimization-video",
                 "Session 29: Optimization Problems",
@@ -1591,9 +1662,11 @@ def validate_study_content() -> None:
     if len(bibliography) != len(BIBLIOGRAPHY) or len(bibliography) < 3:
         raise ValueError("Study requires at least three unique bibliography entries")
     for entry in bibliography.values():
-        if not entry["publication_ready"] or not entry["url"].startswith("https://"):
+        if entry["publication_ready"] and not entry.get("url", "").startswith(
+            "https://"
+        ):
             raise ValueError(
-                f"unpublished or non-HTTPS bibliography entry: {entry['id']}"
+                f"published bibliography entry lacks an HTTPS URL: {entry['id']}"
             )
 
     seen_ids: set[str] = set()
@@ -1649,7 +1722,7 @@ def location_label(
 
 
 @normalize_course
-def build() -> dict:
+def _build_normalized() -> dict:
     """Return the complete course dataset with verified public Study content."""
     validate_syllabus()
     rows, materials = read_inventory()
@@ -1673,6 +1746,7 @@ def build() -> dict:
                     f"Sub-CPMK {number}" for number in SUB_CPMKS_BY_TOPIC[topic_id]
                 ],
                 "title": title,
+                "display_title_id": TOPIC_LABELS_ID[topic_id],
                 "prerequisites": prerequisites.get(topic_id, []),
                 "reference": {
                     "availability": "present" if material_keys else "none",
@@ -1714,6 +1788,7 @@ def build() -> dict:
             "id": "calc1",
             "code": "CSGE601012",
             "name": "Calculus 1",
+            "name_id": "Kalkulus 1",
             "term": "Odd Semester 2026/2027",
             "reviewed_on": REVIEWED_ON,
             "source_scope_label": (
@@ -1744,6 +1819,16 @@ def build() -> dict:
             for source, target in ILLUSTRATIVE_EDGES
         ],
     }
+
+
+def build() -> dict:
+    """Return the dataset with syllabus-optional topics marked in display labels."""
+    dataset = _build_normalized()
+    for node in dataset["nodes"]:
+        if node["id"] in OPTIONAL_TOPIC_IDS:
+            node["display_title"] = f"Optional: {node['display_title']}"
+            node["display_title_id"] = f"Optional: {node['display_title_id']}"
+    return dataset
 
 
 def main() -> None:

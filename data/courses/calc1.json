@@ -4,6 +4,7 @@
     "id": "calc1",
     "code": "CSGE601012",
     "name": "Calculus 1",
+    "name_id": "Kalkulus 1",
     "term": "Odd Semester 2026/2027",
     "reviewed_on": "2026-11-28",
     "source_scope_label": "Local Calculus 1 syllabus, inventories, and 44-document archive. Topic and material mappings are drafts.",
@@ -33,6 +34,58 @@
       }
     ],
     "bibliography": [
+      {
+        "id": "calc1-varberg-purcell-rigdon-calculus",
+        "kind": "book",
+        "title": "Calculus",
+        "authors": [
+          "Dale Varberg",
+          "Edwin J. Purcell",
+          "Steven E. Rigdon"
+        ],
+        "edition": "9th Edition",
+        "publisher": "Prentice Hall, Inc.",
+        "publication_ready": false
+      },
+      {
+        "id": "calc1-briggs-cochran-gillett-calculus",
+        "kind": "book",
+        "title": "Calculus",
+        "authors": [
+          "William Briggs",
+          "Lyle Cochran",
+          "Bernard Gillett"
+        ],
+        "year": 2011,
+        "publisher": "Pearson",
+        "publication_ready": false
+      },
+      {
+        "id": "calc1-edwards-penney-calculus-analytic-geometry",
+        "kind": "book",
+        "title": "Calculus with Analytic Geometry",
+        "authors": [
+          "Henry C. Edwards",
+          "Davis E. Penney"
+        ],
+        "edition": "5th Edition",
+        "year": 1998,
+        "publisher": "Prentice Hall, Upper Saddle River, NJ",
+        "publication_ready": false
+      },
+      {
+        "id": "calc1-finney-weir-giordano-thomas-calculus",
+        "kind": "book",
+        "title": "Thomas' Calculus",
+        "authors": [
+          "Ross L. Finney",
+          "Maurice D. Weir",
+          "Frank R. Giordano"
+        ],
+        "year": 2001,
+        "publisher": "Addison Wesley Publ. Co.",
+        "publication_ready": false
+      },
       {
         "id": "calc1-openstax-calculus-volume-1",
         "kind": "open_textbook",
@@ -146,6 +199,7 @@
       ],
       "title": "Real Number System and Functions",
       "display_title": "Real number system and functions",
+      "display_title_id": "Sistem bilangan dan fungsi",
       "prerequisites": [],
       "reference": {
         "availability": "present",
@@ -253,6 +307,7 @@
       ],
       "title": "Function Algebra and Inverse Functions",
       "display_title": "Function algebra and inverse functions",
+      "display_title_id": "Aljabar fungsi dan fungsi invers",
       "prerequisites": [
         "calc1-w01-real-number-system-and-functions"
       ],
@@ -351,6 +406,7 @@
       ],
       "title": "Limit Definitions and Theorems",
       "display_title": "Limit definitions and theorems",
+      "display_title_id": "Definisi dan teorema limit",
       "prerequisites": [
         "calc1-w01-real-number-system-and-functions"
       ],
@@ -472,6 +528,7 @@
       ],
       "title": "Continuity and Limits of Transcendental Functions",
       "display_title": "Continuity and limits of transcendental functions",
+      "display_title_id": "Kekontinuan dan limit fungsi transenden",
       "prerequisites": [
         "calc1-w02-function-algebra-and-inverses",
         "calc1-w02-limit-definitions-and-theorems"
@@ -582,6 +639,7 @@
       ],
       "title": "Infinite Limits and Asymptotes",
       "display_title": "Infinite limits and asymptotes",
+      "display_title_id": "Limit tak hingga dan asimtot",
       "prerequisites": [
         "calc1-w03-continuity-and-transcendental-limits"
       ],
@@ -685,6 +743,7 @@
       ],
       "title": "Derivative Fundamentals and Differentiation Rules",
       "display_title": "Derivative fundamentals and differentiation rules",
+      "display_title_id": "Dasar turunan dan aturan turunan",
       "prerequisites": [
         "calc1-w02-limit-definitions-and-theorems",
         "calc1-w03-continuity-and-transcendental-limits"
@@ -805,6 +864,7 @@
       ],
       "title": "Advanced Derivative Techniques",
       "display_title": "Advanced derivative techniques",
+      "display_title_id": "Teknik turunan lanjutan",
       "prerequisites": [
         "calc1-w05-derivative-fundamentals"
       ],
@@ -899,6 +959,15 @@
             "url": "https://openstax.org/books/calculus-volume-1/pages/3-9-derivatives-of-exponential-and-logarithmic-functions",
             "note": "Apply logarithmic differentiation and derivative rules for general bases",
             "publication_ready": true
+          },
+          {
+            "id": "calc1-w08-read-related-rates",
+            "title": "Related rates",
+            "bibliography_id": "calc1-openstax-calculus-volume-1",
+            "locator": "Section 4.1",
+            "url": "https://openstax.org/books/calculus-volume-1/pages/4-1-related-rates",
+            "note": "Model changing quantities with implicit equations and differentiate with respect to time",
+            "publication_ready": true
           }
         ],
         "exercises": [
@@ -931,6 +1000,16 @@
             "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/1.-differentiation/part-b-implicit-differentiation-and-inverse-functions/problem-set-2/",
             "note": "Mix chain-rule, implicit, exponential, and logarithmic differentiation in one set",
             "publication_ready": true
+          },
+          {
+            "id": "calc1-w08-ex-mit-related-rates",
+            "title": "MIT related rates practice",
+            "kind": "practice_set",
+            "bibliography_id": "calc1-mit-18-01sc-fall-2010",
+            "locator": "Section 2E, exercises 2, 3, 5, and 7",
+            "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-2-applications-of-differentiation/part-b-optimization-related-rates-and-newtons-method/problem-set-4/",
+            "note": "Differentiate geometric and physical models and interpret the resulting rates",
+            "publication_ready": true
           }
         ],
         "recommended": [
@@ -948,6 +1027,14 @@
             "bibliography_id": "calc1-3blue1brown",
             "url": "https://www.youtube.com/watch?v=YG15m2VwSjA",
             "note": "See a visual explanation of what the product rule and chain rule mean and why they are true",
+            "publication_ready": true
+          },
+          {
+            "id": "calc1-w08-rec-related-rates-video",
+            "title": "Lecture 12: Related Rates",
+            "bibliography_id": "calc1-mit-18-01-fall-2006",
+            "url": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lecture-12-related-rates/",
+            "note": "Watch the full modeling workflow from a geometric relationship to a rate equation",
             "publication_ready": true
           }
         ],
@@ -993,6 +1080,7 @@
       ],
       "title": "Applications of Derivatives",
       "display_title": "Applications of derivatives",
+      "display_title_id": "Aplikasi turunan",
       "prerequisites": [
         "calc1-w06-advanced-derivative-techniques"
       ],
@@ -1031,15 +1119,6 @@
       "study": {
         "readings": [
           {
-            "id": "calc1-w08-read-related-rates",
-            "title": "Related rates",
-            "bibliography_id": "calc1-openstax-calculus-volume-1",
-            "locator": "Section 4.1",
-            "url": "https://openstax.org/books/calculus-volume-1/pages/4-1-related-rates",
-            "note": "Model changing quantities with implicit equations and differentiate with respect to time",
-            "publication_ready": true
-          },
-          {
             "id": "calc1-w08-read-maxima-minima",
             "title": "Maxima and minima",
             "bibliography_id": "calc1-openstax-calculus-volume-1",
@@ -1059,16 +1138,6 @@
           }
         ],
         "exercises": [
-          {
-            "id": "calc1-w08-ex-mit-related-rates",
-            "title": "MIT related rates practice",
-            "kind": "practice_set",
-            "bibliography_id": "calc1-mit-18-01sc-fall-2010",
-            "locator": "Section 2E, exercises 2, 3, 5, and 7",
-            "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-2-applications-of-differentiation/part-b-optimization-related-rates-and-newtons-method/problem-set-4/",
-            "note": "Differentiate geometric and physical models and interpret the resulting rates",
-            "publication_ready": true
-          },
           {
             "id": "calc1-w08-ex-mit-max-min",
             "title": "MIT max-min practice",
@@ -1091,14 +1160,6 @@
           }
         ],
         "recommended": [
-          {
-            "id": "calc1-w08-rec-related-rates-video",
-            "title": "Lecture 12: Related Rates",
-            "bibliography_id": "calc1-mit-18-01-fall-2006",
-            "url": "https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lecture-12-related-rates/",
-            "note": "Watch the full modeling workflow from a geometric relationship to a rate equation",
-            "publication_ready": true
-          },
           {
             "id": "calc1-w08-rec-optimization-video",
             "title": "Session 29: Optimization Problems",
@@ -1145,6 +1206,7 @@
       ],
       "title": "Indefinite Integrals",
       "display_title": "Indefinite integrals",
+      "display_title_id": "Integral tak tentu",
       "prerequisites": [
         "calc1-w05-derivative-fundamentals"
       ],
@@ -1244,6 +1306,7 @@
       ],
       "title": "Integration Techniques: Substitution, Parts, and Trigonometric Integrals",
       "display_title": "Integration techniques: substitution, integration by parts, and trigonometric integrals",
+      "display_title_id": "Teknik pengintegralan: substitusi, integral parsial, dan integral trigonometri",
       "prerequisites": [
         "calc1-w09-indefinite-integrals"
       ],
@@ -1391,6 +1454,7 @@
       ],
       "title": "Integration Techniques: Trigonometric Substitution and Partial Fractions",
       "display_title": "Integration techniques: trigonometric substitution and partial fractions",
+      "display_title_id": "Teknik pengintegralan: substitusi trigonometri dan pecahan parsial",
       "prerequisites": [
         "calc1-w10-integration-techniques-basic"
       ],
@@ -1500,6 +1564,7 @@
       ],
       "title": "Definite Integrals and the Fundamental Theorem of Calculus",
       "display_title": "Definite integrals and the fundamental theorem of calculus",
+      "display_title_id": "Integral tentu dan teorema dasar kalkulus",
       "prerequisites": [
         "calc1-w09-indefinite-integrals",
         "calc1-w10-integration-techniques-basic",
@@ -1636,7 +1701,8 @@
         "Sub-CPMK 18"
       ],
       "title": "Average Value and Improper Integrals",
-      "display_title": "Average value and improper integrals",
+      "display_title": "Optional: Average value and improper integrals",
+      "display_title_id": "Optional: Nilai rata-rata dan integral tak wajar",
       "prerequisites": [
         "calc1-w12-definite-integrals"
       ],
@@ -1743,6 +1809,7 @@
       ],
       "title": "Integral Applications: Area and Volume",
       "display_title": "Integral applications: area and volume",
+      "display_title_id": "Aplikasi integral: luas dan volume",
       "prerequisites": [
         "calc1-w12-definite-integrals",
         "calc1-w07-applications-of-derivatives"
@@ -1891,6 +1958,7 @@
       ],
       "title": "Curve Length and Surface Area of Revolution",
       "display_title": "Curve length and surface area of revolution",
+      "display_title_id": "Panjang kurva dan luas permukaan benda putar",
       "prerequisites": [
         "calc1-w12-definite-integrals",
         "calc1-w13-integral-applications-area-and-volume"
