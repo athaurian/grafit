@@ -628,6 +628,9 @@ describe("App routes", () => {
       expect(runtime.window.location.hash).toBe("#/help");
 
       await click(runtime, runtime.query("button[aria-label='Help']"));
+      await waitFor(runtime, () =>
+        runtime.query(".gf-main").classList.contains("is-matrix"),
+      );
       expect(runtime.window.location.hash).toBe(courseHash);
       expect(runtime.query(".gf-main").classList.contains("is-matrix")).toBe(true);
     } finally {
@@ -664,7 +667,7 @@ describe("App routes", () => {
     }
   });
 
-  test("replaces the previous destination when About opens from Help", async () => {
+  test("keeps Help in history when About opens from Help", async () => {
     const runtime = await renderApp(1340);
 
     try {
@@ -678,8 +681,8 @@ describe("App routes", () => {
       });
       await settle(runtime);
 
-      expect(runtime.query(".gf-main").classList.contains("is-matrix")).toBe(true);
-      expect(runtime.query(".gf-main").classList.contains("is-help")).toBe(false);
+      expect(runtime.query(".gf-main").classList.contains("is-help")).toBe(true);
+      expect(runtime.query(".gf-main").classList.contains("is-matrix")).toBe(false);
     } finally {
       await runtime.cleanup();
     }
@@ -714,6 +717,28 @@ describe("App routes", () => {
       await click(runtime, runtime.query("button[aria-label='Overview']"));
       expect(runtime.query(".gf-main").classList.contains("is-matrix")).toBe(true);
       expect(runtime.window.location.hash).toBe("#/courses/test-course/matrix/one");
+    } finally {
+      await runtime.cleanup();
+    }
+  });
+
+  test("unwinds one destination at a time", async () => {
+    const runtime = await renderApp(1340);
+
+    try {
+      await click(runtime, runtime.query("button[aria-label='Overview']"));
+      await click(runtime, runtime.query("button[aria-label='Help']"));
+      expect(runtime.query(".gf-main").classList.contains("is-help")).toBe(true);
+
+      await click(runtime, runtime.query("button[aria-label='Help']"));
+      await waitFor(runtime, () =>
+        runtime.query(".gf-main").classList.contains("is-overview"),
+      );
+
+      await click(runtime, runtime.query("button[aria-label='Overview']"));
+      await waitFor(runtime, () =>
+        runtime.query(".gf-main").classList.contains("is-matrix"),
+      );
     } finally {
       await runtime.cleanup();
     }
@@ -1151,10 +1176,13 @@ describe("App dismissal layers", () => {
       expect(runtime.query(".gf-main").classList.contains("is-about")).toBe(true);
 
       await escape(runtime);
+      await waitFor(runtime, () =>
+        runtime.query(".gf-main").classList.contains("is-help"),
+      );
 
       expect(runtime.query(".gf-main").classList.contains("is-about")).toBe(false);
       expect(runtime.window.document.activeElement).toBe(
-        runtime.query("button[aria-label='Help']"),
+        runtime.query(".gf-help-about"),
       );
     } finally {
       await runtime.cleanup();
@@ -1340,6 +1368,9 @@ describe("App information navigation", () => {
       );
 
       await click(runtime, runtime.query("button[aria-label='Help']"));
+      await waitFor(runtime, () =>
+        runtime.query(".gf-main").classList.contains("is-matrix"),
+      );
       expect(runtime.query(".gf-main").classList.contains("is-matrix")).toBe(true);
       expect(runtime.query(".gf-workspace").classList.contains("has-view-bar")).toBe(
         true,
@@ -1389,15 +1420,17 @@ describe("App information navigation", () => {
       expect(aboutStatus!.querySelector("svg")).toBeNull();
 
       await click(runtime, runtime.query(".gf-about-back"));
-      expect(runtime.query(".gf-main").classList.contains("is-matrix")).toBe(true);
+      await waitFor(runtime, () =>
+        runtime.query(".gf-main").classList.contains("is-help"),
+      );
+      expect(runtime.query(".gf-main").classList.contains("is-matrix")).toBe(false);
       expect(runtime.container.querySelector(".gf-course-head h1")?.textContent).toBe(
-        "Test course",
+        "Help",
       );
       expect(runtime.window.document.activeElement).toBe(
-        runtime.query("button[aria-label='Help']"),
+        runtime.query(".gf-help-about"),
       );
 
-      await click(runtime, runtime.query("button[aria-label='Help']"));
       await click(runtime, runtime.query(".gf-help-about"));
       await click(runtime, runtime.query("button[aria-label='Help']"));
       expect(runtime.query(".gf-main").classList.contains("is-help")).toBe(true);
@@ -1407,7 +1440,7 @@ describe("App information navigation", () => {
     }
   });
 
-  test("restores Help focus after leaving About with browser Back", async () => {
+  test("restores the About link focus after browser Back to Help", async () => {
     const runtime = await renderApp(1340);
 
     try {
@@ -1424,9 +1457,9 @@ describe("App information navigation", () => {
       });
       await settle(runtime);
 
-      expect(runtime.query(".gf-main").classList.contains("is-matrix")).toBe(true);
+      expect(runtime.query(".gf-main").classList.contains("is-help")).toBe(true);
       expect(runtime.window.document.activeElement).toBe(
-        runtime.query("button[aria-label='Help']"),
+        runtime.query(".gf-help-about"),
       );
     } finally {
       await runtime.cleanup();
@@ -1510,6 +1543,9 @@ describe("App information navigation", () => {
         );
       });
 
+      await waitFor(runtime, () =>
+        runtime.query(".gf-main").classList.contains("is-matrix"),
+      );
       expect(runtime.query(".gf-main").classList.contains("is-matrix")).toBe(true);
       expect(runtime.container.querySelector(".gf-help-page")).toBeNull();
       expect(runtime.container.querySelector("md-tabs.gf-tabs")).not.toBeNull();
@@ -1842,7 +1878,15 @@ describe("App panel state restoration", () => {
       await settle(runtime);
       expect(detailDock.classList.contains("is-open")).toBe(false);
       await click(runtime, runtime.query(".gf-about-back"));
-      await settle(runtime);
+      await waitFor(runtime, () =>
+        runtime.query(".gf-main").classList.contains("is-help"),
+      );
+      expect(detailDock.classList.contains("is-open")).toBe(false);
+
+      await click(runtime, help);
+      await waitFor(runtime, () =>
+        runtime.query(".gf-main").classList.contains("is-matrix"),
+      );
       expect(detailDock.classList.contains("is-open")).toBe(true);
     } finally {
       await runtime.cleanup();

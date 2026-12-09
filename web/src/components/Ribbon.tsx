@@ -156,6 +156,7 @@ export function Ribbon({
         onClick={onToggleDetail}
       />
       <RailItem
+        id="ribbon-help-toggle"
         icon={<Icon name="description" size={24} />}
         labelKey="help.aria"
         active={helpOpen}

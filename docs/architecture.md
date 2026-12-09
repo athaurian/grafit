@@ -49,7 +49,7 @@ Pydantic models in `grafit_server/schema.py` define request and response contrac
 
 - React and TypeScript render the application shell and study views
 - The course tabs order Matrix, Graph, and Study, and the tab strip scrolls horizontally when the tabs do not fit
-- Overview and Help are rail destinations outside the course tabs, and About opens from Help and returns through Back to app
+- Overview and Help are rail destinations outside the course tabs. About opens from Help, and Back to app moves back one destination at a time
 - The root route opens Overview, and course routes open directly into the course shell without an entry prompt
 - Study centers the selected topic and shows its published content, with a collapsible bibliography
 - Keyboard shortcuts open quick search, cycle the three course views, and close transient panels
@@ -74,9 +74,9 @@ Pydantic models in `grafit_server/schema.py` define request and response contrac
 | :-------------------------------------------------- | :------ |
 | Course, view, or topic change from a course         | Push    |
 | Open a destination from a course                    | Push    |
-| Switch between destinations                         | Replace |
+| Switch between destinations                         | Push    |
 | Select a course or search result from Help or About | Replace |
-| Close a destination                                 | Replace |
+| Close a destination                                 | Pop     |
 | Default topic selection or invalid route            | Replace |
 
 ### Internationalization

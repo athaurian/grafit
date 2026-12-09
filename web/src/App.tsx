@@ -93,6 +93,11 @@ function historyReturnTo(): string | undefined {
   return typeof state?.returnTo === "string" ? state.returnTo : undefined;
 }
 
+function historyDepth(): number {
+  const state = window.history.state as { depth?: unknown } | null;
+  return typeof state?.depth === "number" ? state.depth : 0;
+}
+
 export default function App() {
   const { t } = useTranslation();
   const isLarge = useMediaQuery(SIDEBAR_DOCK_QUERY);
@@ -144,6 +149,7 @@ export default function App() {
 
   const viewRequest = useRef(0);
   const previousAboutOpen = useRef(aboutOpen);
+  const previousDestinationOpen = useRef(destinationOpen);
   const routeRef = useRef(route);
   const courseIdRef = useRef(courseId);
   const activeTopicIdRef = useRef("");
@@ -165,10 +171,16 @@ export default function App() {
   detailOpenRef.current = detailOpen;
 
   const navigate = useCallback(
-    (next: Route, options: { replace?: boolean; returnTo?: string } = {}) => {
+    (
+      next: Route,
+      options: { replace?: boolean; returnTo?: string; depth?: number } = {},
+    ) => {
       const hash = serializeRoute(next);
-      const state: { grafit: true; returnTo?: string } = { grafit: true };
+      const state: { grafit: true; returnTo?: string; depth?: number } = {
+        grafit: true,
+      };
       if (options.returnTo) state.returnTo = options.returnTo;
+      if (options.depth) state.depth = options.depth;
       if (options.replace || hash === serializeRoute(routeRef.current)) {
         window.history.replaceState(state, "", hash);
       } else {
@@ -224,9 +236,7 @@ export default function App() {
   changeViewModeRef.current = changeViewMode;
 
   function openDestination(name: "overview" | "help" | "about") {
-    const returnTo =
-      route.name === "course" ? serializeRoute(route) : historyReturnTo();
-    navigate({ name }, { replace: route.name !== "course", returnTo });
+    navigate({ name }, { returnTo: serializeRoute(route), depth: historyDepth() + 1 });
     applyDetailOpen(false);
   }
 
@@ -238,6 +248,10 @@ export default function App() {
   function closeDestination() {
     const returnTo = historyReturnTo();
     const next = validReturnRoute(returnTo ? parseRoute(returnTo) : null);
+    if (next && historyDepth() > 0) {
+      window.history.back();
+      return;
+    }
     if (next) {
       navigate(next, { replace: true });
       return;
@@ -284,14 +298,22 @@ export default function App() {
   }, [detailMode, overviewOpen, helpOpen, aboutOpen]);
 
   useLayoutEffect(() => {
+    const wasOpen = previousDestinationOpen.current;
+    previousDestinationOpen.current = destinationOpen;
+    if (!wasOpen || destinationOpen) return;
+    applyDetailOpen(desiredDetailOpen(viewModeRef.current));
+  }, [destinationOpen, desiredDetailOpen]);
+
+  useLayoutEffect(() => {
     const wasOpen = previousAboutOpen.current;
     previousAboutOpen.current = aboutOpen;
     if (!wasOpen || aboutOpen) return;
-    const help = document.querySelector<HTMLButtonElement>("button[aria-label='Help']");
     const target =
-      help && !help.disabled ? help : document.querySelector<HTMLElement>(".gf-main");
-    target?.focus();
-  }, [aboutOpen]);
+      route.name === "help"
+        ? document.querySelector<HTMLButtonElement>(".gf-help-about")
+        : document.querySelector<HTMLButtonElement>("#ribbon-help-toggle");
+    (target ?? document.querySelector<HTMLElement>(".gf-main"))?.focus();
+  }, [aboutOpen, route.name]);
 
   useEffect(() => {
     if (!tabsElement) return;
@@ -732,7 +754,6 @@ export default function App() {
   function handleToggleOverview() {
     if (overviewOpen) {
       closeDestination();
-      applyDetailOpen(desiredDetailOpen(viewModeRef.current));
       return;
     }
     openDestination("overview");
@@ -741,7 +762,6 @@ export default function App() {
   function handleToggleHelp() {
     if (helpOpen) {
       closeDestination();
-      applyDetailOpen(desiredDetailOpen(viewModeRef.current));
       return;
     }
     openDestination("help");
@@ -749,12 +769,10 @@ export default function App() {
 
   function handleCloseOverview() {
     closeDestination();
-    applyDetailOpen(desiredDetailOpen(viewModeRef.current));
   }
 
   function handleCloseHelp() {
     closeDestination();
-    applyDetailOpen(desiredDetailOpen(viewModeRef.current));
   }
 
   function handleOpenAbout() {
@@ -764,7 +782,6 @@ export default function App() {
 
   function handleCloseAbout() {
     closeDestination();
-    applyDetailOpen(desiredDetailOpen(viewModeRef.current));
   }
 
   function handleToggleSidebar() {
