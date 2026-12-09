@@ -1,4 +1,4 @@
-import { REQUEST_TIMED_OUT, requestFailed } from "../strings";
+import i18n from "../i18n";
 import type {
   Course,
   CourseMeta,
@@ -26,13 +26,13 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
       const detail =
         payload && typeof payload.detail === "string"
           ? payload.detail
-          : requestFailed(response.status);
+          : i18n.t("common.requestFailed", { status: response.status });
       throw new Error(detail);
     }
     return (await response.json()) as T;
   } catch (error) {
     if (error instanceof Error && error.name === "TimeoutError") {
-      throw new Error(REQUEST_TIMED_OUT, { cause: error });
+      throw new Error(i18n.t("common.requestTimedOut"), { cause: error });
     }
     throw error;
   }
