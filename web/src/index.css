@@ -397,10 +397,23 @@ select:focus-visible,
 .gf-disclosure > .gf-disclosure-inner {
   min-height: 0;
   overflow: hidden;
+  opacity: 0;
+  transition: opacity var(--md-sys-motion-duration-short4)
+    var(--md-sys-motion-easing-standard);
+}
+.gf-disclosure.is-open > .gf-disclosure-inner {
+  opacity: 1;
+}
+@starting-style {
+  .gf-disclosure.is-open:not(.is-initial) > .gf-disclosure-inner {
+    opacity: 0;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .gf-disclosure,
-  .gf-disclosure.is-open {
+  .gf-disclosure.is-open,
+  .gf-disclosure > .gf-disclosure-inner,
+  .gf-disclosure.is-open > .gf-disclosure-inner {
     transition: none;
   }
 }
