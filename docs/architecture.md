@@ -10,9 +10,9 @@ This document describes the current runtime.
 | `grafit_server` | FastAPI HTTP layer that translates domain results into Pydantic responses and serves the built UI                 |
 | `web/src`       | React and TypeScript client with a weekly matrix, prerequisite graph, Study view, Overview page, and detail panel |
 | `web/dist`      | Generated self-contained frontend pages served by FastAPI                                                         |
-| `data/courses`  | Course JSON files and the authoritative JSON Schema                                                               |
+| `data/courses`  | Course JSON files and their JSON Schema                                                                           |
 
-## Request and response flow
+## Request lifecycle
 
 | Stage                | Operation                                                    | Result                                                                              |
 | :------------------- | :----------------------------------------------------------- | :---------------------------------------------------------------------------------- |
@@ -65,7 +65,7 @@ Pydantic models in `grafit_server/schema.py` define request and response contrac
 - `#/courses/{id}/{matrix|graph|study}` selects a course view, and an optional topic segment selects a topic
 - A course route without a topic replaces the address with the first topic, and an unknown course shows the shared not-found page
 - An unknown topic also canonicalizes to the first topic, while the course remains visible
-- Theme, panel state, and progress stay out of the URL, so a shared link never carries personal progress. The interface language is the exception and is carried by `?lang=`
+- Theme, panel state, and progress stay out of the URL, so a shared link never carries personal progress. The interface language is the exception, and `?lang=` carries it
 - `document.title` follows the active route
 
 #### History
@@ -81,6 +81,8 @@ Pydantic models in `grafit_server/schema.py` define request and response contrac
 
 ### Internationalization
 
+#### Locale runtime
+
 - Interface copy is English or Indonesian through i18next and react-i18next
 - Catalogs are in `web/src/i18n/locales/en.ts` and `id.ts`, and `web/src/i18n/index.ts` initializes the runtime
 - Language selection follows a fixed order:
@@ -92,9 +94,12 @@ Pydantic models in `grafit_server/schema.py` define request and response contrac
 - The navigation rail reserves the widest label across `SUPPORTED_LOCALES`, which keeps its width stable during a language switch
 - Course names use balanced wrapping, and a trailing number stays bound to the previous word in narrow columns
 - Dates and plurals use the active locale through `Intl`
+
+#### Content language
+
 - Enum values such as `Covered`, `Partial`, and `Missing` stay canonical in data and are translated only for display
 - Course content remains English, but curated Indonesian labels (`name_id`, `display_title_id`) are shown while the interface locale is Indonesian, with English as the fallback. Bibliography titles and locators remain English
-- Sources tagged `language: id` show an `ID` pill in Study, and English stays the untagged default
+- Sources tagged `language: id` show a circular Indonesian flag in Study, and English stays the untagged default
 - Server error prose also remains English
 - Static `noscript` copy stays English because it renders without JavaScript
 - Indonesian occurs in the interface catalogs and the curated data labels, the documented exception to the English-only repository rule. English stays the default for every other data value, including source titles and locators
@@ -155,10 +160,10 @@ The shell uses the Material 3 breakpoint scale.
 
 ### Matrix header
 
-- The matrix card header holds the compact Weekly matrix title and a status selection hint
+- The matrix card header contains the compact Weekly matrix title and a status selection hint
 - Table header cells use inherited letter spacing, and week numbers use Adwaita Sans with tabular numerals and center alignment
 - Each status cell shows only a centered status icon with an accessible label, selected rows use the primary-container fill and on-primary-container text, and row hover uses the shared 8% on-surface state layer
-- Course progress is not shown in the matrix. The Overview page holds combined and per-course coverage
+- Course progress is not shown in the matrix. The Overview page shows combined and per-course coverage
 - Mobile keeps the title and hint header with compact gutters
 - Selecting a matrix row updates the selected topic and opens Details only when the pane is docked. Below 840px the row stays selected and the Details drawer opens from the rail
 - Coverage warnings render inside the matrix card below the header and above the table
@@ -189,7 +194,7 @@ The shell uses the Material 3 breakpoint scale.
 
 - `layoutNetwork` assigns each topic a column by breadth-first distance from a foundation, then orders topics inside each column with barycenter sweeps to reduce crossings. `depth` records the column, while teaching weeks remain metadata
 - Every canvas node represents a topic, including the first BFS root. The graph has no course caption or progress banner
-- Every topic uses its schema `display_title` in Matrix, Graph, Study, Details, search, and summary banners. Source `title` values remain available for provenance and search aliases, and graph labels use measured Adwaita Sans widths
+- Every topic uses its schema `display_title` in Matrix, Graph, Study, Details, search, and summary banners. Source `title` values remain available for source attribution and search aliases, and graph labels use measured Adwaita Sans widths
 - Wrapping uses a 140px limit and three lines. Ellipses appear only after the final line overflows, and accessibility metadata uses the same display labels
 - All labels sit left of their dots except leaves in the final column, which sit right into the canvas margin
 - Column gutters use the widest left-facing label at each depth. The canvas crops to the measured node, label, and edge bounds
@@ -254,7 +259,7 @@ The Study tab uses the `menu-book` icon. It centers the selected topic and shows
 - Metadata and citations use commas, and the pill replaces the type word in the meta line
 - External links open in a new tab, and items without a public URL expose an accessible `No public link` state without repeated visible text
 - Empty sections state that no published content exists for the topic
-- The course bibliography is collapsed by default and lists every published source with its citation
+- The course bibliography starts collapsed and lists every published source with its citation
 - The API removes unready entries and items before they reach the browser
 - Every topic has at least two published readings, two published exercises, and one published recommendation
 - Public study sources are link-only. Archive materials stay unpublished except DDP 1 slide and lab titles
@@ -309,14 +314,14 @@ Overview is a rail destination that presents browser-local progress across every
 - Progress controls are in the always-expanded Overview data section
 - Material pointers and unassigned materials are not shown in Details. Published materials are shown in Study
 - Transparency rows share one label column sized for the widest label, and Public archive uses a neutral publish icon with a `Yes` or `No` value
-- Source provenance remains a separate footnote
+- Source attribution remains a separate footnote
 - The UI displays the schema value `Not Audited` as `Not audited` without changing course data
 
 ## Progress and persistence
 
 - The client sends the complete status map on each view request, and the server normalizes missing topic identifiers to `Missing`
 - The server stores no accounts, sessions, or progress records
-- The browser persists progress in local storage under a separate key for each course, and course summaries include authoritative topic ids so Overview ignores stale local status entries
+- The browser persists progress in local storage under a separate key for each course, and course summaries include canonical topic ids so Overview ignores stale local status entries
 - Each local storage value uses the `2.0` document shape with a `courses` map, and the reader also accepts legacy local values
 - Export and import use a `2.0` document with a `courses` map and a status map for each course
 - Export writes every discovered course and topic, defaulting absent statuses to `Missing`
@@ -325,17 +330,10 @@ Overview is a rail destination that presents browser-local progress across every
 
 ## Build and serving
 
-- `bun run build` regenerates icon data, runs TypeScript checking, and runs the Vite production build
 - `vite-plugin-singlefile` inlines the compiled application into each HTML entry
 - The production output is `web/dist/index.html` for the app, `web/dist/404.html` for the not-found page, and `web/dist/error.html` for the error preview
 - FastAPI serves the app file at `/`, the error preview at `/error.html`, and the not-found file for unmatched non-API paths with HTTP 404
 - Vite has no development proxy for `/api`
-
-## Runtime constraints
-
-- `grafit_server.app` calls `discover_courses()` at import time and caches the result in `COURSES`, so adding, renaming, or editing a course JSON file requires an API restart
-- Course publication metadata and reference audit flags do not control runtime behavior, while Study `publication_ready` flags control which bibliography entries and items the API returns
-- The [course schema](../data/courses/course.schema.json) remains the authoritative data definition
 
 ## Related documentation
 

@@ -28,7 +28,7 @@ systemctl --user daemon-reload
 systemctl --user enable --now grafit-api
 ```
 
-Restart the service after changing Python source or course JSON. Course discovery runs during process import.
+Restart the service after changing Python source or course JSON.
 
 ```bash
 systemctl --user restart grafit-api

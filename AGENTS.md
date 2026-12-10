@@ -30,10 +30,11 @@ Use `uv run` for every Python command so the locked environment is used. Use `bu
 - FastAPI serves `index.html` at `/`, `error.html` at `/error.html`, and `404.html` with HTTP 404 for unmatched non-API paths
 - Extra JavaScript or CSS asset files do not match the serving model
 
-## English only
+## Language policy
 
 - All user facing text, data values, and comments are English
-- Do not reintroduce Indonesian text
+- Interface copy may be Indonesian in the bilingual UI catalogs (`web/src/i18n/locales/id.ts`), and `README-id.md` mirrors `README.md` in Indonesian. Curated Indonesian data labels (`name_id`, `display_title_id`) are also allowed
+- Do not reintroduce Indonesian text anywhere else
 
 ## Frontend conventions
 
@@ -61,7 +62,7 @@ Use `uv run` for every Python command so the locked environment is used. Use `bu
 
 ## Data and schema
 
-`data/courses/course.schema.json` is the single authoritative definition of a course JSON file. Update it in the same change as any structural edit to a course file. Validate a course against it before committing a new course.
+`data/courses/course.schema.json` is the single canonical definition of a course JSON file. Update it in the same change as any structural edit to a course file. Validate a course against it before committing a new course.
 
 | File     | Top level keys                               |
 | :------- | :------------------------------------------- |
@@ -73,15 +74,13 @@ Use `uv run` for every Python command so the locked environment is used. Use `bu
 - Progress documents use version 2.0 with per-course `statuses` maps, and version 1.0 per-course imports are rejected
 - Edge endpoints are topic ids
 - Authored learning edges are illustrative and unaudited unless `audit_status` says otherwise
-- Progress is client side and the server is stateless
-- Topic statuses arrive on each `/view` request and are never stored on the server
+- Progress is client side and the server is stateless, so topic statuses arrive on each `/view` request and are never stored on the server
 - Do not add accounts, sessions, or server side progress storage without a new requirement and an impact check
 
 ## Course discovery
 
-- `grafit_server.app` calls `discover_courses()` at import time and caches the result in `COURSES`
-- The loader reads every `*.json` file in `data/courses` except files ending in `.schema.json`, so a new course file requires no code change
-- Adding, renaming, or editing a course JSON file requires a process restart before the API shows it
+- `grafit_server.app` calls `discover_courses()` at import time and caches the result in `COURSES`, so adding, renaming, or editing a course JSON file requires a process restart
+- The loader reads every `*.json` file in `data/courses` except files ending in `.schema.json`, which means a new course file requires no code change
 - Status is client progress state only
 - The loader ignores course publication metadata and reference audit flags for runtime behavior
 

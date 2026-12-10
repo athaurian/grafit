@@ -6,11 +6,11 @@ This guide covers local setup and common setup failures.
 
 | Tool                               | Requirement           |
 | :--------------------------------- | :-------------------- |
-| Python                             | Version 3.11 or newer |
+| Python                             | Version 3.11 or later |
 | [`uv`](https://docs.astral.sh/uv/) | Current release       |
 | [`bun`](https://bun.sh/)           | Current release       |
 
-## Install and build
+## Installation and build
 
 Run these commands from the repository root:
 
@@ -27,7 +27,7 @@ cd ..
 
 The build writes self-contained HTML entries at `web/dist/index.html`, `web/dist/404.html`, and `web/dist/error.html`.
 
-## Start the API
+## API startup
 
 Run the API from the repository root:
 
@@ -35,14 +35,12 @@ Run the API from the repository root:
 uv run uvicorn grafit_server.app:app --reload --host 127.0.0.1 --port 8000
 ```
 
-Open <http://127.0.0.1:8000/>. FastAPI serves `web/dist/index.html` at `/` and `web/dist/404.html` with HTTP 404 for unmatched non-API paths. Unknown `api/` paths return 404. If `web/dist/index.html` is absent, the server returns a diagnostic page that asks for a frontend build.
+Open <http://127.0.0.1:8000/>. FastAPI serves the built app. If `web/dist/index.html` is absent, the server returns a diagnostic page that asks for a frontend build.
 
 ## Local development loop
 
 - Rebuild the frontend after changes under `web/src`
 - Uvicorn reloads after Python source changes
-- Restart the API after adding, renaming, or editing a course JSON file
-- Use the FastAPI-served build for full-stack development because Vite has no API proxy
 
 ## Troubleshooting
 

@@ -2,7 +2,7 @@
 
 This guide covers the course data structure and curation workflow.
 
-## Authoritative schema
+## Course schema
 
 [`data/courses/course.schema.json`](../data/courses/course.schema.json) defines the course JSON structure with JSON Schema draft 2020-12. Update the schema in the same change as any structural course edit. Validate each new course against the schema before use.
 
@@ -59,7 +59,7 @@ All archive references remain unaudited. Every dataset uses `pending_confirmatio
 
 ### Study content
 
-- `course.bibliography` holds course-level sources cited by Study, and `node.study` holds the published sections
+- `course.bibliography` contains course-level sources cited by Study, and `node.study` contains the published sections
 - Every bibliography entry and study item has its own `publication_ready` flag, and the API returns only published entries and items
 - A reading or exercise resolves its source and URL from `bibliography_id`, and a recommendation requires `bibliography_id` or `url`
 - `study.materials` references keys declared by `reference.material_keys`, and published materials inherit their title and kind from the archive reference
@@ -75,9 +75,8 @@ All archive references remain unaudited. Every dataset uses `pending_confirmatio
 
 ## Discovery and loading
 
-- The loader reads every `*.json` file in `data/courses` except files ending in `.schema.json`, and `grafit_server.app` caches discovery in `COURSES` at import time
-- Adding, renaming, or editing a course file requires an API restart
-- Edge endpoints are topic identifiers, and progress arrives with each `/view` request and is never stored on the server
+- The loader reads every `*.json` file in `data/courses` except files ending in `.schema.json`, and `grafit_server.app` caches discovery in `COURSES` at import time, so adding, renaming, or editing a course file requires an API restart
+- Edge endpoints are topic identifiers
 - The loader validates every course against the schema with format checking, but does not read `publication_status`, `data_tier`, or per-reference `audit_status` for runtime behavior
 
 ## Offline curation pipeline
@@ -132,14 +131,14 @@ The DDP 1, Calculus 1, and PSD builders read local inputs at build time. The Dis
 
 ## Provenance and licensing
 
-- `research/` is gitignored and holds local source material
+- `research/` is gitignored and keeps local source material
 - Raw SCELE files, downloaded archives, and file-level inventories must never be committed or redistributed
 - Curated English topic titles, normalized material titles, and opaque material keys are permitted for publication without SCELE URLs or copied course content
 - Public SCELE references are link-only and never include the research archive or ZIP attachments
 
-## Add or edit a course
+## Adding or editing a course
 
-1. Update the authoritative schema when the data structure changes
+1. Update the schema when the data structure changes
 2. Update the corresponding builder and regenerate the JSON for an existing builder-backed dataset
 3. Create the JSON directly under `data/courses` for a new standalone course
 4. Validate the file with `uv run python -m jsonschema -i data/courses/<course>.json data/courses/course.schema.json` and run the engine tests

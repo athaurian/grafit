@@ -14,11 +14,11 @@ Course material is spread across different places:
 
 A student must reconstruct the weekly order, guess the prerequisite relationships, and track progress in a separate place. The cost is duplicated search, missed prerequisites, and progress that is hard to compare across courses.
 
-## Who it is for
+## Audience
 
 The primary user is a first-year Fasilkom UI student who takes more than one course. The secondary user is a teammate or reviewer who checks whether the course data and learning order are accurate.
 
-## How Grafit responds
+## Grafit's response
 
 Grafit combines the weekly plan with the learning dependencies. It adds the published study content and browser-local progress. The four views answer four questions.
 
@@ -33,7 +33,6 @@ Grafit combines the weekly plan with the learning dependencies. It adds the publ
 
 - Prerequisite edges are team proposals, not official curriculum requirements
 - Recommendations are not official academic guidance
-- Progress is stored in the browser. The API receives the current statuses to compute views and does not persist them
 - Course data is curated from public sources and the team's local course records
 - The project does not replace SCELE or the official course plan
 
