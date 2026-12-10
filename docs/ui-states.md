@@ -53,7 +53,7 @@ Loading surfaces and the status bar pending label appear only after the work sta
 | ID                            | Trigger                                                            | Visible surface                                                                                                                                                         | Preview                                       |
 | :---------------------------- | :----------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------- |
 | `content-error`               | Course detail or first view request fails with no usable content   | Full pane error with warning icon, raw error, and `Retry`. Status bar also shows the error and can show pending at the same time. Details shows its loading placeholder | `web/states/content-error.html`               |
-| `content-error-compact`       | Content error below 600px                                          | Floating warning banner with raw error and `Retry` over the content error pane                                                                                          | `web/states/content-error-compact.html`       |
+| `content-error-compact`       | Content error below 600px                                          | Compact content error pane with the raw error and `Retry`, without the floating banner                                                                                  | `web/states/content-error-compact.html`       |
 | `content-error-stale`         | A later view refresh fails while a previous view remains rendered  | Old Matrix content remains. Desktop status bar shows the raw error and `Retry`                                                                                          | `web/states/content-error-stale.html`         |
 | `content-error-stale-compact` | Stale content error below 600px                                    | Floating warning banner over stale content                                                                                                                              | `web/states/content-error-stale-compact.html` |
 | `storage-error`               | `localStorage.setItem` fails during a progress save                | Status bar warning `Progress is not saved in this browser` with no retry                                                                                                | `web/states/storage-error.html`               |
@@ -116,26 +116,26 @@ These responses are JSON or plain text. A client request surfaces them through o
 
 | Response                     | Status        | Copy                                     | Client surface                                 |
 | :--------------------------- | :------------ | :--------------------------------------- | :--------------------------------------------- |
-| Unknown API route            | 404 JSON      | `Unknown API route`                      | Not currently called                           |
+| Unknown API route            | 404 JSON      | `Unknown API route`                      | No client surface                              |
 | Unknown course               | 404 JSON      | `Unknown course: <id>`                   | `content-error` or `content-error-stale`       |
 | View validation              | 422 JSON      | Pydantic detail array                    | `Request failed (422)`                         |
 | Export and import validation | 422 JSON      | String detail or a Pydantic detail array | `overview-data-error`                          |
-| Method not allowed           | 405 JSON      | `Method Not Allowed`                     | Not currently called                           |
+| Method not allowed           | 405 JSON      | `Method Not Allowed`                     | No client surface                              |
 | Unhandled server error       | 500 text      | `Internal Server Error`                  | Raw text or network error, depending on origin |
 | CORS rejection               | Network error | No readable body                         | Boot, content, or Overview error               |
 
 ## Known gaps and unreachable states
 
-| Finding                                                                      | Consequence                                                                                  | Location                         |
-| :--------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------- | :------------------------------- |
-| Zero-topic courses cannot start a view request                               | The shell can remain on the loading skeleton indefinitely                                    | `App.tsx`                        |
-| Matrix and graph have no zero-topic empty state                              | A zero-topic course shows an empty table or canvas with no message                           | `Matrix.tsx` and `DagView.tsx`   |
-| No React error boundary exists                                               | An uncaught render error has no in-app fallback page                                         | React root                       |
-| No request cancel action exists                                              | Requests abort after 10s but cannot be cancelled early                                       | `web/src/lib/api.ts`             |
-| Overview import and export have no busy indicator                            | Action buttons remain enabled while requests run                                             | `OverviewView.tsx`               |
-| Graph measurement error does not reach the shell                             | The status bar and mobile banner do not show the graph error                                 | `DagView.tsx`                    |
-| Storage error has no retry and is masked by content error on compact layouts | The banner shows the content error first                                                     | `App.tsx`                        |
-| Warnings are only visible in Matrix                                          | Status changes made in Graph, Study, or Details can create warnings that are not shown there | `Matrix.tsx`                     |
-| Overview empty state is unreachable in the app                               | Overview requires a selected course before it renders                                        | `App.tsx` and `OverviewView.tsx` |
-| The singular warning summary branch is unreachable                           | The summary is used only when warning count is greater than one                              | `SummaryAlerts.tsx`              |
-| About attribution images have no error fallback                              | A failed remote image shows the browser broken-image state                                   | `AboutPage.tsx`                  |
+| Finding                                            | Consequence                                                                                  | Location                         |
+| :------------------------------------------------- | :------------------------------------------------------------------------------------------- | :------------------------------- |
+| Zero-topic courses cannot start a view request     | The shell can remain on the loading skeleton indefinitely                                    | `App.tsx`                        |
+| Matrix and graph have no zero-topic empty state    | A zero-topic course shows an empty table or canvas with no message                           | `Matrix.tsx` and `DagView.tsx`   |
+| No React error boundary exists                     | An uncaught render error has no in-app fallback page                                         | React root                       |
+| No request cancel action exists                    | Requests abort after 10s but cannot be cancelled early                                       | `web/src/lib/api.ts`             |
+| Overview import and export have no busy indicator  | Action buttons remain enabled while requests run                                             | `OverviewView.tsx`               |
+| Graph measurement error does not reach the shell   | The status bar and mobile banner do not show the graph error                                 | `DagView.tsx`                    |
+| Storage error has no retry                         | The banner shows the storage warning with no retry action                                    | `App.tsx`                        |
+| Warnings are only visible in Matrix                | Status changes made in Graph, Study, or Details can create warnings that are not shown there | `Matrix.tsx`                     |
+| Overview empty state is unreachable in the app     | Overview requires a selected course before it renders                                        | `App.tsx` and `OverviewView.tsx` |
+| The singular warning summary branch is unreachable | The summary is used only when warning count is greater than one                              | `SummaryAlerts.tsx`              |
+| About attribution images have no error fallback    | A failed remote image shows the browser broken-image state                                   | `AboutPage.tsx`                  |

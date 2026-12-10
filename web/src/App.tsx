@@ -980,20 +980,9 @@ export default function App() {
               </div>
             )}
 
-            {!aboutOpen &&
-              !helpOpen &&
-              (storageError || (!overviewOpen && contentError)) && (
-                <CompactAlert
-                  message={
-                    overviewOpen
-                      ? t("statusBar.notSaved")
-                      : (contentError ?? t("statusBar.notSaved"))
-                  }
-                  onRetry={
-                    !overviewOpen && contentError ? handleContentRetry : undefined
-                  }
-                />
-              )}
+            {!aboutOpen && !helpOpen && storageError && (
+              <CompactAlert message={t("statusBar.notSaved")} />
+            )}
 
             {!aboutOpen && helpOpen ? (
               <HelpPage

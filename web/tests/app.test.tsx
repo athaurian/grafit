@@ -1296,16 +1296,15 @@ describe("App error actions", () => {
     }
   });
 
-  test("uses a link-styled retry action in the compact error banner", async () => {
+  test("keeps the compact content error in the pane without a banner", async () => {
     const runtime = await renderApp(390, { failView: true });
 
     try {
+      expect(runtime.container.querySelector(".gf-mobile-alert")).toBeNull();
       const action = runtime.query<HTMLButtonElement>(
-        ".gf-mobile-alert .gf-mobile-alert-retry",
+        ".gf-view-loading.is-error .gf-view-retry",
       );
       expect(action.tagName).toBe("BUTTON");
-      expect(action.classList.contains("gf-text-link")).toBe(true);
-      expect(action.querySelector("svg")).not.toBeNull();
     } finally {
       await runtime.cleanup();
     }

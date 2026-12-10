@@ -93,9 +93,9 @@ export const REACT_PREVIEWS = [
     id: "content-error-compact",
     compact: true,
     group: "Error",
-    title: "Content error banner",
+    title: "Content error, compact",
     description:
-      "The compact floating content error banner with Retry over the content error pane.",
+      "The compact layout of the content error pane with a pending status bar.",
   },
   {
     id: "content-error-stale",

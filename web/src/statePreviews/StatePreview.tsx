@@ -295,14 +295,11 @@ function GraphPreview() {
   );
 }
 
-function ContentErrorPreview({ compact = false }: { compact?: boolean }) {
+function ContentErrorPreview() {
   const message = "Unknown course: preview-course";
   return (
     <PreviewShell
       detail={<DetailLoading />}
-      mobileAlert={
-        compact ? <CompactAlert message={message} onRetry={() => {}} /> : undefined
-      }
       statusBar={{ pending: true, error: message }}
     >
       <ErrorPane message={message} onRetry={() => {}} />
@@ -428,7 +425,7 @@ const RENDERERS: Record<PreviewStateId, () => ReactNode> = {
   ),
   "graph-measuring": () => <GraphPreview />,
   "content-error": () => <ContentErrorPreview />,
-  "content-error-compact": () => <ContentErrorPreview compact />,
+  "content-error-compact": () => <ContentErrorPreview />,
   "content-error-stale": () => <StaleContentErrorPreview />,
   "content-error-stale-compact": () => <StaleContentErrorPreview compact />,
   "storage-error": () => <StorageErrorPreview />,
