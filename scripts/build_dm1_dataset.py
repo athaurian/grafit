@@ -23,7 +23,8 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "data" / "courses" / "dm1.json"
 REVIEWED_ON = "2026-11-27"
 
-# Keys stay stable when the local inventory changes. Key 026 duplicated 023 and is omitted.
+# Keys stay stable when the local inventory changes. Key 026 duplicated 023
+# and is omitted.
 SLIDE_MATERIALS = (
     ("slide:md1-001", "Propositional Logic: Propositions", 4),
     ("slide:md1-002", "Propositional Logic: Logical Operators, Part 1", 6),
@@ -644,7 +645,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "Watch truth tables built connective by connective",
                 "trevtutor",
                 f"{YOUTUBE}UiGu57JzLkE",
-                "See each connective's table constructed before they are combined into a formula",
+                "See each connective's table constructed before they are combined into "
+                "a formula",
             ),
         ],
     },
@@ -914,7 +916,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "Work through nested quantifiers and their negations",
                 "kimberly-brehm",
                 f"{YOUTUBE}Jth7m3j8uGA",
-                "Translate statements with several quantifiers and negate them in order",
+                "Translate statements with several quantifiers and negate them in "
+                "order",
             ),
         ],
     },
@@ -968,7 +971,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "forallx-calgary",
                 "Chapter 2, Practice exercises A-B",
                 f"{FORALLX_HTML}/Ch2.html",
-                "Classify each argument as valid or invalid and justify the verdict with a counterexample",
+                "Classify each argument as valid or invalid and justify the verdict "
+                "with a counterexample",
             ),
         ],
         "recommended": [
@@ -1184,7 +1188,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "dm1-w10-set-cont-read-olp-products",
                 "Subsets, power sets, and Cartesian products",
                 "open-logic-sfr",
-                "Sets, sections Subsets and Power Sets and Pairs, Tuples, Cartesian Products",
+                "Sets, sections Subsets and Power Sets and Pairs, Tuples, Cartesian "
+                "Products",
                 OLP_SETS,
                 "Develop precise notation for families of sets and ordered pairs",
             ),
@@ -1322,7 +1327,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "dm1-w10-seq-read-levin-descriptions",
                 "Describing sequences and partial sums",
                 "levin-dmoi4",
-                "Section 4.1, Sequences and Formulas through Partial Sums and Differences",
+                "Section 4.1, Sequences and Formulas through Partial Sums and "
+                "Differences",
                 f"{LEVIN_DMOI4}/sec_seq_intro.html",
                 "Move fluently between recursive and closed-form descriptions",
             ),
@@ -1419,7 +1425,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "Watch countable and uncountable sets distinguished",
                 "trevtutor",
                 f"{YOUTUBE}Z_Rr4d-3fFY",
-                "See explicit enumerations followed by a diagonal uncountability argument",
+                "See explicit enumerations followed by a diagonal uncountability "
+                "argument",
             ),
         ],
     },
@@ -1559,7 +1566,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "dm1-w13-count-read-levin-outcomes",
                 "The sum and product principles",
                 "levin-dmoi4",
-                "Section 3.2, The Sum and Product Principles through Combining Principles",
+                "Section 3.2, The Sum and Product Principles through Combining "
+                "Principles",
                 f"{LEVIN_DMOI4}/sec_counting-combine-outcomes.html",
                 "Model independent and disjoint choices explicitly",
             ),
@@ -1744,7 +1752,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "dm1-w15-binom-read-levin-multisets",
                 "Counting multisets",
                 "levin-dmoi4",
-                "Section 3.5, Have Some Cookies through Representing Multisets with Bit Strings",
+                "Section 3.5, Have Some Cookies through Representing Multisets with "
+                "Bit Strings",
                 f"{LEVIN_DMOI4}/sec_counting-multisets.html",
                 "Use stars-and-bars models for indistinguishable objects",
             ),

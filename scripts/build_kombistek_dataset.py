@@ -477,14 +477,16 @@ STUDY = {
                 "Communication context and professional responsibilities",
                 "Chapter 1, Sections 1.3-1.4",
                 CH1,
-                "Compare communication contexts and the responsibilities of a communicator.",
+                "Compare communication contexts and the responsibilities of a "
+                "communicator.",
             ),
             reading(
                 "kombistek-w01-read-ai",
                 "Artificial intelligence in business communication",
                 "Case overview",
                 GSU_AI,
-                "Review how generative AI changes drafting, revision, and audience analysis.",
+                "Review how generative AI changes drafting, revision, and audience "
+                "analysis.",
                 bibliography_id="kombistek-ai-case",
             ),
         ],
@@ -1123,7 +1125,8 @@ STUDY = {
                     "job_search_letters/letters_concerning_employment/"
                     "thank_you_letters.html"
                 ),
-                "Thank references and placement contacts who helped with your job search.",
+                "Thank references and placement contacts who helped with your job "
+                "search.",
                 bibliography_id="purdue-owl",
             ),
         ],
@@ -1222,7 +1225,8 @@ STUDY = {
                 "kombistek-w14-rec-enhancing",
                 "Statistics 101 - Data Visualization",
                 "https://youtu.be/SKv7xUvJSpk",
-                "Review data visualization choices before designing the proposal slides.",
+                "Review data visualization choices before designing the proposal "
+                "slides.",
             ),
         ],
     },
@@ -1268,7 +1272,8 @@ STUDY = {
                     "the_writing_process/feedback/"
                     "giving%20feedback_peer%20review.html"
                 ),
-                "Use the peer review questions to make feedback specific and actionable.",
+                "Use the peer review questions to make feedback specific and "
+                "actionable.",
                 bibliography_id="purdue-owl",
             ),
         ],

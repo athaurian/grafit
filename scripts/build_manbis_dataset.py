@@ -344,7 +344,8 @@ TOPICS = [
         "week": 1,
         "sub_cpmk": "Sub-CPMK 1",
         "title": "Taking Risks and Making Profits in the Dynamic Business Environment",
-        "display_title_id": "Mengambil risiko dan meraih laba dalam lingkungan bisnis yang dinamis",
+        "display_title_id": "Mengambil risiko dan meraih laba dalam lingkungan bisnis "
+        "yang dinamis",
         "prerequisites": [],
         "reference": {
             "availability": "present",
@@ -464,7 +465,8 @@ TOPICS = [
                     "title": "PESTLE analysis of the business environment",
                     "bibliography_id": "manbis-tutor2u",
                     "url": "https://www.youtube.com/watch?v=sP2sDw5waEU",
-                    "note": "Walk through political, economic, social, technological, legal and environmental forces with examples.",
+                    "note": "Walk through political, economic, social, technological, "
+                    "legal and environmental forces with examples.",
                     "publication_ready": True,
                 },
             ],
@@ -611,7 +613,8 @@ TOPICS = [
                     "title": "A framework for ethical decision making",
                     "bibliography_id": "manbis-markkula-ethics",
                     "url": "https://www.scu.edu/ethics/ethics-resources/a-framework-for-ethical-decision-making/",
-                    "note": "Apply the utilitarian, rights, justice, virtue and common good approaches to a stakeholder decision.",
+                    "note": "Apply the utilitarian, rights, justice, virtue and common "
+                    "good approaches to a stakeholder decision.",
                     "publication_ready": True,
                 },
                 {
@@ -619,7 +622,8 @@ TOPICS = [
                     "title": "Elasticity of demand",
                     "bibliography_id": "manbis-mru",
                     "url": "https://www.youtube.com/watch?v=J82_xd5XxXg",
-                    "note": "See how elasticity changes the effect of a price change on quantity demanded.",
+                    "note": "See how elasticity changes the effect of a price change "
+                    "on quantity demanded.",
                     "publication_ready": True,
                 },
             ],
@@ -767,7 +771,8 @@ TOPICS = [
                     "title": "Business structure guide",
                     "bibliography_id": "manbis-sba",
                     "url": "https://www.sba.gov/business-guide/launch-your-business/choose-business-structure",
-                    "note": "Compare liability, taxation and control across the common ownership forms under US-specific rules.",
+                    "note": "Compare liability, taxation and control across the common "
+                    "ownership forms under US-specific rules.",
                     "publication_ready": True,
                 },
                 {
@@ -775,7 +780,8 @@ TOPICS = [
                     "title": "Legal basics and business entity formation",
                     "bibliography_id": "manbis-crashcourse",
                     "url": "https://www.youtube.com/watch?v=1-xiSOvgNvw",
-                    "note": "Follow the legal steps for registering an entity and limiting personal liability.",
+                    "note": "Follow the legal steps for registering an entity and "
+                    "limiting personal liability.",
                     "publication_ready": True,
                 },
             ],
@@ -878,7 +884,8 @@ TOPICS = [
                     "title": "Value Proposition Canvas walkthrough",
                     "bibliography_id": "manbis-strategyzer-videos",
                     "url": "https://www.youtube.com/watch?v=ReM1uqmVfP0",
-                    "note": "Map customer jobs, pains and gains to a proposed value proposition.",
+                    "note": "Map customer jobs, pains and gains to a proposed value "
+                    "proposition.",
                     "publication_ready": True,
                 },
                 {
@@ -886,7 +893,8 @@ TOPICS = [
                     "title": "Business Model Canvas walkthrough",
                     "bibliography_id": "manbis-strategyzer-videos",
                     "url": "https://www.youtube.com/watch?v=QoAOzMTLP5s",
-                    "note": "See the nine blocks filled in as a coherent one-page model.",
+                    "note": "See the nine blocks filled in as a coherent one-page "
+                    "model.",
                     "publication_ready": True,
                 },
             ],
@@ -1075,7 +1083,8 @@ TOPICS = [
                     "title": "MIT marketing management lecture notes",
                     "bibliography_id": "manbis-mit-ocw",
                     "url": "https://ocw.mit.edu/courses/15-810-marketing-management-fall-2010/pages/lecture-notes/",
-                    "note": "Use the session slides to connect segmentation, positioning, pricing and product decisions.",
+                    "note": "Use the session slides to connect segmentation, "
+                    "positioning, pricing and product decisions.",
                     "publication_ready": True,
                 },
             ],
@@ -1243,7 +1252,8 @@ TOPICS = [
                     "title": "Place in the marketing mix",
                     "bibliography_id": "manbis-professor-wolters",
                     "url": "https://www.youtube.com/watch?v=9yuGa0Dnya8",
-                    "note": "Trace how place decisions deliver the value proposition to the customer.",
+                    "note": "Trace how place decisions deliver the value proposition "
+                    "to the customer.",
                     "publication_ready": True,
                 },
                 {
@@ -1251,7 +1261,8 @@ TOPICS = [
                     "title": "How ideas spread",
                     "bibliography_id": "manbis-ted",
                     "url": "https://www.ted.com/talks/seth_godin_how_to_get_your_ideas_to_spread",
-                    "note": "Consider why attention depends on remarkability rather than ordinary advertising.",
+                    "note": "Consider why attention depends on remarkability rather "
+                    "than ordinary advertising.",
                     "publication_ready": True,
                 },
             ],
@@ -1352,7 +1363,9 @@ TOPICS = [
                 {
                     "id": "manbis-w06-accounting-read-open-2",
                     "title": "Financial statements",
-                    "bibliography_id": "manbis-openstax-principles-financial-accounting",
+                    "bibliography_id": (
+                        "manbis-openstax-principles-financial-accounting"
+                    ),
                     "url": "https://openstax.org/books/principles-financial-accounting/pages/2-1-describe-the-income-statement-statement-of-owners-equity-balance-sheet-and-statement-of-cash-flows-and-how-they-interrelate",
                     "note": "Distinguish income, equity, assets, liabilities and "
                     "cash flow.",
@@ -1380,7 +1393,9 @@ TOPICS = [
                 {
                     "id": "manbis-w06-accounting-ex-open-2",
                     "title": "Financial statement identification",
-                    "bibliography_id": "manbis-openstax-principles-financial-accounting",
+                    "bibliography_id": (
+                        "manbis-openstax-principles-financial-accounting"
+                    ),
                     "url": "https://openstax.org/books/principles-financial-accounting/pages/2-multiple-choice",
                     "note": "Classify accounts and statement components.",
                     "publication_ready": True,
@@ -1390,7 +1405,9 @@ TOPICS = [
                 {
                     "id": "manbis-w06-accounting-ex-open-3",
                     "title": "Accounting equation problems",
-                    "bibliography_id": "manbis-openstax-principles-financial-accounting",
+                    "bibliography_id": (
+                        "manbis-openstax-principles-financial-accounting"
+                    ),
                     "url": "https://openstax.org/books/principles-financial-accounting/pages/2-problem-set-a",
                     "note": "Compute missing assets, liabilities and equity.",
                     "publication_ready": True,
@@ -1402,7 +1419,9 @@ TOPICS = [
                 {
                     "id": "manbis-w06-accounting-rec-open-1",
                     "title": "Accounting recap",
-                    "bibliography_id": "manbis-openstax-principles-financial-accounting",
+                    "bibliography_id": (
+                        "manbis-openstax-principles-financial-accounting"
+                    ),
                     "url": "https://openstax.org/books/principles-financial-accounting/pages/2-summary",
                     "note": "Review the relationships between financial statements.",
                     "publication_ready": True,
@@ -1412,7 +1431,8 @@ TOPICS = [
                     "title": "Accounting equation for beginners",
                     "bibliography_id": "manbis-accounting-stuff",
                     "url": "https://www.youtube.com/watch?v=56xscQ4viWE",
-                    "note": "See how assets, liabilities and equity stay balanced in double-entry bookkeeping.",
+                    "note": "See how assets, liabilities and equity stay balanced in "
+                    "double-entry bookkeeping.",
                     "publication_ready": True,
                 },
             ],
@@ -1551,7 +1571,8 @@ TOPICS = [
                     "title": "MIT corporate finance lecture notes",
                     "bibliography_id": "manbis-mit-ocw",
                     "url": "https://ocw.mit.edu/courses/15-402-finance-theory-ii-spring-2003/pages/lecture-notes/",
-                    "note": "Review capital structure and valuation slides when comparing debt and equity financing.",
+                    "note": "Review capital structure and valuation slides when "
+                    "comparing debt and equity financing.",
                     "publication_ready": True,
                 },
             ],
@@ -1657,7 +1678,8 @@ TOPICS = [
                     "title": "Time value of money",
                     "bibliography_id": "manbis-khan-academy",
                     "url": "https://www.youtube.com/watch?v=733mgqrzNKs",
-                    "note": "Work through present value and compounding to compare cash flows over time.",
+                    "note": "Work through present value and compounding to compare "
+                    "cash flows over time.",
                     "publication_ready": True,
                 },
                 {
@@ -1665,7 +1687,8 @@ TOPICS = [
                     "title": "Compound interest calculator",
                     "bibliography_id": "manbis-investor-gov",
                     "url": "https://investor.gov/financial-tools-calculators/calculators/compound-interest-calculator",
-                    "note": "Check how contribution, rate and horizon change compound growth.",
+                    "note": "Check how contribution, rate and horizon change compound "
+                    "growth.",
                     "publication_ready": True,
                 },
             ],
@@ -1838,7 +1861,8 @@ TOPICS = [
                     "title": "Cognitive biases and heuristics",
                     "bibliography_id": "manbis-decision-lab",
                     "url": "https://thedecisionlab.com/biases",
-                    "note": "Look up a bias by name before critiquing a decision or a case.",
+                    "note": "Look up a bias by name before critiquing a decision or a "
+                    "case.",
                     "publication_ready": True,
                 },
             ],
@@ -1853,7 +1877,8 @@ TOPICS = [
         "week": 11,
         "sub_cpmk": "Sub-CPMK 8",
         "title": "Managerial Constraints, Managing Change and Global Management",
-        "display_title_id": "Kendala manajerial, pengelolaan perubahan, dan manajemen global",
+        "display_title_id": "Kendala manajerial, pengelolaan perubahan, dan manajemen "
+        "global",
         "prerequisites": ["manbis-w10-managers-decisions"],
         "reference": {
             "availability": "present",
@@ -2015,7 +2040,8 @@ TOPICS = [
                     "title": "Kotter 8-step change process",
                     "bibliography_id": "manbis-kotter",
                     "url": "https://kotterinc.com/methodology/8-steps/",
-                    "note": "Use the eight steps to diagnose why a change effort stalls.",
+                    "note": "Use the eight steps to diagnose why a change effort "
+                    "stalls.",
                     "publication_ready": True,
                 },
                 {
@@ -2023,7 +2049,8 @@ TOPICS = [
                     "title": "Hofstede 6 dimensions of national culture",
                     "bibliography_id": "manbis-hofstede",
                     "url": "https://geerthofstede.com/culture-geert-hofstede-gert-jan-hofstede/6d-model-of-national-culture/",
-                    "note": "Compare national culture dimensions before adapting a management practice.",
+                    "note": "Compare national culture dimensions before adapting a "
+                    "management practice.",
                     "publication_ready": True,
                 },
             ],
@@ -2188,7 +2215,8 @@ TOPICS = [
                     "title": "Goals that drive execution",
                     "bibliography_id": "manbis-ted",
                     "url": "https://www.ted.com/talks/john_doerr_why_the_secret_to_success_is_setting_the_right_goals",
-                    "note": "See how objectives and measurable key results keep goals actionable.",
+                    "note": "See how objectives and measurable key results keep goals "
+                    "actionable.",
                     "publication_ready": True,
                 },
                 {
@@ -2196,7 +2224,8 @@ TOPICS = [
                     "title": "MIT strategic management lecture notes",
                     "bibliography_id": "manbis-mit-ocw",
                     "url": "https://ocw.mit.edu/courses/15-902-strategic-management-i-fall-2006/pages/lecture-notes/",
-                    "note": "Use the Porter and resource-based view notes to compare strategy frameworks.",
+                    "note": "Use the Porter and resource-based view notes to compare "
+                    "strategy frameworks.",
                     "publication_ready": True,
                 },
             ],
@@ -2208,7 +2237,8 @@ TOPICS = [
         "week": 13,
         "sub_cpmk": "Sub-CPMK 10",
         "title": "Organizational Structure, Groups, Teams and Human Resources",
-        "display_title_id": "Struktur organisasi, kelompok, tim, dan sumber daya manusia",
+        "display_title_id": "Struktur organisasi, kelompok, tim, dan sumber daya "
+        "manusia",
         "prerequisites": ["manbis-w12-planning-strategy"],
         "reference": {
             "availability": "present",
@@ -2320,7 +2350,8 @@ TOPICS = [
                     "title": "What makes teams effective",
                     "bibliography_id": "manbis-google-rework",
                     "url": "https://rework.withgoogle.com/intl/en/guides/understand-team-effectiveness",
-                    "note": "Read the five team factors and the psychological safety definition before the jigsaw activity.",
+                    "note": "Read the five team factors and the psychological safety "
+                    "definition before the jigsaw activity.",
                     "publication_ready": True,
                 },
             ],
@@ -2426,7 +2457,8 @@ TOPICS = [
                     "title": "Business plan guide",
                     "bibliography_id": "manbis-sba",
                     "url": "https://www.sba.gov/business-guide/plan-your-business/write-your-business-plan",
-                    "note": "Check the canvas assumptions against the sections of a standard business plan.",
+                    "note": "Check the canvas assumptions against the sections of a "
+                    "standard business plan.",
                     "publication_ready": True,
                 },
             ],
@@ -2572,7 +2604,8 @@ TOPICS = [
                     "title": "The puzzle of motivation",
                     "bibliography_id": "manbis-ted",
                     "url": "https://www.ted.com/talks/dan_pink_the_puzzle_of_motivation",
-                    "note": "Contrast extrinsic rewards with autonomy, mastery and purpose.",
+                    "note": "Contrast extrinsic rewards with autonomy, mastery and "
+                    "purpose.",
                     "publication_ready": True,
                 },
                 {
@@ -2580,7 +2613,8 @@ TOPICS = [
                     "title": "How great leaders inspire action",
                     "bibliography_id": "manbis-ted",
                     "url": "https://www.ted.com/talks/simon_sinek_how_great_leaders_inspire_action",
-                    "note": "Use the golden circle to explain why a leadership message resonates.",
+                    "note": "Use the golden circle to explain why a leadership message "
+                    "resonates.",
                     "publication_ready": True,
                 },
             ],
@@ -2696,7 +2730,8 @@ TOPICS = [
                     "title": "Balanced scorecard primer",
                     "bibliography_id": "manbis-hbs",
                     "url": "https://online.hbs.edu/blog/post/balanced-scorecard",
-                    "note": "Connect financial, customer, internal process and learning measures.",
+                    "note": "Connect financial, customer, internal process and "
+                    "learning measures.",
                     "publication_ready": True,
                 },
             ],
@@ -2801,7 +2836,8 @@ TOPICS = [
                     "title": "The Harvard case method",
                     "bibliography_id": "manbis-hbs",
                     "url": "https://www.hbs.edu/mba/academic-experience/the-case-method",
-                    "note": "See how a case discussion moves from facts to a defensible recommendation.",
+                    "note": "See how a case discussion moves from facts to a "
+                    "defensible recommendation.",
                     "publication_ready": True,
                 },
             ],

@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+from collections.abc import Mapping
+
 from grafit_engine.course.model import STATUSES, Course
 
 
-def validate(course: Course, statuses: dict[str, str]) -> tuple[str, ...]:
+def validate(course: Course, statuses: Mapping[str, str]) -> tuple[str, ...]:
     """Return structural and status errors as short messages."""
     errors: list[str] = []
     ids = [topic.id for topic in course.topics]

@@ -6,6 +6,7 @@ request and are never stored on the server.
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
@@ -127,7 +128,11 @@ def view_course(course_id: str, payload: schema.ViewRequest) -> dict[str, Any]:
         for topic in course.topics
     }
     selected = payload.selected_topic
-    chain = ancestors(course, selected) if selected in statuses else {}
+    chain = (
+        ancestors(course, selected)
+        if selected is not None and selected in statuses
+        else {}
+    )
     recommendation = recommend(course, statuses)
     return {
         "labels": labels(course),
@@ -173,7 +178,7 @@ def export_app_progress(payload: schema.AllStatusesRequest) -> dict[str, Any]:
         )
 
     course_topics: dict[str, list[str]] = {}
-    statuses_by_course: dict[str, dict[str, str]] = {}
+    statuses_by_course: dict[str, Mapping[str, str]] = {}
     unknown_topics: set[str] = set()
     for course_id, entry in payload.courses.items():
         topic_ids = [topic.id for topic in COURSES[course_id].topics]

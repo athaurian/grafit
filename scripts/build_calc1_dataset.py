@@ -519,7 +519,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "calc1-openstax-calculus-volume-1",
                 "Section 1.1, Functions through Representing Functions",
                 f"{OPENSTAX}/1-1-review-of-functions",
-                "Review function notation, domain, range, intercepts, and the vertical line test",
+                "Review function notation, domain, range, intercepts, and the vertical "
+                "line test",
             ),
             reading(
                 "calc1-w01-read-function-classes",
@@ -527,7 +528,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "calc1-openstax-calculus-volume-1",
                 "Section 1.2",
                 f"{OPENSTAX}/1-2-basic-classes-of-functions",
-                "Recognize linear, polynomial, rational, piecewise, and absolute value functions",
+                "Recognize linear, polynomial, rational, piecewise, and absolute value "
+                "functions",
             ),
         ],
         "exercises": [
@@ -537,7 +539,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "calc1-openstax-calculus-volume-1",
                 "Section 1.1, Exercises 1-35",
                 f"{OPENSTAX}/1-1-review-of-functions",
-                "Determine domains and ranges, evaluate functions, and interpret graphs",
+                "Determine domains and ranges, evaluate functions, and interpret "
+                "graphs",
                 kind="textbook",
             ),
             exercise(
@@ -547,7 +550,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "Section 1A, exercises 1b, 2b, 3a, 3b, 3e, 6b, and 7b",
                 f"{MIT_18_01SC}/pages/1.-differentiation/"
                 "part-a-definition-and-basic-rules/problem-set-1/",
-                "Sketch graphs using translation, scaling, and symmetry, and read trigonometric amplitude and period",
+                "Sketch graphs using translation, scaling, and symmetry, and read "
+                "trigonometric amplitude and period",
             ),
         ],
         "recommended": [
@@ -556,14 +560,16 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "Graphing functions notes",
                 "calc1-mit-18-01-fall-2006",
                 f"{MIT_18_01}/resources/g_graphng_fnctns/",
-                "Use the supplement as a graphical checklist for translations, scaling, reflection, and even or odd symmetry",
+                "Use the supplement as a graphical checklist for translations, "
+                "scaling, reflection, and even or odd symmetry",
             ),
             recommended(
                 "calc1-w01-rec-domain-range-video",
                 "Domain and range from graphs",
                 "calc1-organic-chemistry-tutor",
                 "https://www.youtube.com/watch?v=KirGQOwjBVI",
-                "Practice reading domain and range in interval notation directly from graphs, including open and closed endpoints",
+                "Practice reading domain and range in interval notation directly from "
+                "graphs, including open and closed endpoints",
             ),
         ],
     },
@@ -575,15 +581,18 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "calc1-openstax-calculus-volume-1",
                 "Section 1.1, Combining Functions and Function Composition",
                 f"{OPENSTAX}/1-1-review-of-functions",
-                "Form sums, differences, products, quotients, and compositions with careful domain tracking",
+                "Form sums, differences, products, quotients, and compositions with "
+                "careful domain tracking",
             ),
             reading(
                 "calc1-w02-read-inverses",
                 "Inverse functions",
                 "calc1-openstax-calculus-volume-1",
-                "Section 1.4, Existence of an Inverse Function through Restricting Domains",
+                "Section 1.4, Existence of an Inverse Function through Restricting "
+                "Domains",
                 f"{OPENSTAX}/1-4-inverse-functions",
-                "Use one-to-one tests, solve for inverses, and interpret reflection across the line y equals x",
+                "Use one-to-one tests, solve for inverses, and interpret reflection "
+                "across the line y equals x",
             ),
         ],
         "exercises": [
@@ -593,7 +602,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "calc1-openstax-calculus-volume-1",
                 "Section 1.1, Exercises 36-48",
                 f"{OPENSTAX}/1-1-review-of-functions",
-                "Combine functions and compute compositions in both orders with their domains",
+                "Combine functions and compute compositions in both orders with their "
+                "domains",
                 kind="textbook",
             ),
             exercise(
@@ -602,7 +612,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "calc1-openstax-calculus-volume-1",
                 "Section 1.4, Exercises 183-206",
                 f"{OPENSTAX}/1-4-inverse-functions",
-                "Find inverses, restrict domains, and verify inverse pairs by composition",
+                "Find inverses, restrict domains, and verify inverse pairs by "
+                "composition",
                 kind="textbook",
             ),
         ],
@@ -614,14 +625,16 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 f"{MIT_18_01SC}/pages/1.-differentiation/"
                 "part-b-implicit-differentiation-and-inverse-functions/"
                 "session-15-implicit-differentiation-and-inverse-functions/",
-                "Connect inverse functions to reflected graphs and reciprocal derivatives before formal differentiation",
+                "Connect inverse functions to reflected graphs and reciprocal "
+                "derivatives before formal differentiation",
             ),
             recommended(
                 "calc1-w02-rec-inverse-notes",
                 "Inverse functions notes",
                 "calc1-pauls-online-math-notes",
                 "https://tutorial.math.lamar.edu/Classes/CalcI/InverseFunctions.aspx",
-                "Review one-to-one tests, domain restrictions, and the algebra for finding an inverse with worked examples",
+                "Review one-to-one tests, domain restrictions, and the algebra for "
+                "finding an inverse with worked examples",
             ),
         ],
     },
@@ -633,7 +646,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "calc1-openstax-calculus-volume-1",
                 "Section 2.2",
                 f"{OPENSTAX}/2-2-the-limit-of-a-function",
-                "Distinguish two-sided and one-sided limits and recognize when a limit does not exist",
+                "Distinguish two-sided and one-sided limits and recognize when a limit "
+                "does not exist",
             ),
             reading(
                 "calc1-w03-read-precise-limit",
@@ -641,7 +655,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "calc1-openstax-calculus-volume-1",
                 "Section 2.5",
                 f"{OPENSTAX}/2-5-the-precise-definition-of-a-limit",
-                "Translate epsilon-delta statements into graphical and algebraic proofs",
+                "Translate epsilon-delta statements into graphical and algebraic "
+                "proofs",
             ),
         ],
         "exercises": [
@@ -651,7 +666,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "calc1-openstax-calculus-volume-1",
                 "Section 2.3, Exercises",
                 f"{OPENSTAX}/2-3-the-limit-laws",
-                "Apply limit laws and the squeeze theorem to algebraic and trigonometric expressions",
+                "Apply limit laws and the squeeze theorem to algebraic and "
+                "trigonometric expressions",
                 kind="textbook",
             ),
             exercise(
@@ -661,7 +677,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "Section 1D, exercises 1a, 1c, 1d, 1f, 1g, 3a, 3c, 3d, 3e, 6a, and 8a",
                 f"{MIT_18_01SC}/pages/1.-differentiation/"
                 "part-a-definition-and-basic-rules/problem-set-1/",
-                "Compute one-sided limits, classify discontinuities, and determine constants for continuity",
+                "Compute one-sided limits, classify discontinuities, and determine "
+                "constants for continuity",
             ),
         ],
         "recommended": [
@@ -670,14 +687,16 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "Lecture 2: Limits",
                 "calc1-mit-18-01-fall-2006",
                 f"{MIT_18_01}/resources/lecture-2-limits/",
-                "Build numerical and geometric intuition for two-sided limits before formal proofs",
+                "Build numerical and geometric intuition for two-sided limits before "
+                "formal proofs",
             ),
             recommended(
                 "calc1-w03-rec-epsilon-delta-video",
                 "Limits and epsilon-delta, visually",
                 "calc1-3blue1brown",
                 "https://www.youtube.com/watch?v=kfF40MiS7zA",
-                "Build geometric intuition for the epsilon-delta definition before working formal limit proofs",
+                "Build geometric intuition for the epsilon-delta definition before "
+                "working formal limit proofs",
             ),
         ],
     },
@@ -689,7 +708,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "calc1-openstax-calculus-volume-1",
                 "Section 2.4",
                 f"{OPENSTAX}/2-4-continuity",
-                "Classify discontinuities and use continuity to extend functions and apply the intermediate value theorem",
+                "Classify discontinuities and use continuity to extend functions and "
+                "apply the intermediate value theorem",
             ),
             reading(
                 "calc1-w04-read-trig-limits",
@@ -698,7 +718,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "Session 8, video excerpts 1-2",
                 f"{MIT_18_01SC}/pages/1.-differentiation/"
                 "part-a-definition-and-basic-rules/session-8-limits-of-sine-and-cosine/",
-                "Derive the fundamental trigonometric limits from the unit circle and linear approximation",
+                "Derive the fundamental trigonometric limits from the unit circle and "
+                "linear approximation",
             ),
         ],
         "exercises": [
@@ -708,7 +729,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "calc1-openstax-calculus-volume-1",
                 "Section 2.4, Exercises",
                 f"{OPENSTAX}/2-4-continuity",
-                "Test continuity at a point, remove discontinuities, and reason with the intermediate value theorem",
+                "Test continuity at a point, remove discontinuities, and reason with "
+                "the intermediate value theorem",
                 kind="textbook",
             ),
             exercise(
@@ -718,7 +740,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "Section 1J, exercise 2",
                 f"{MIT_18_01SC}/pages/1.-differentiation/"
                 "part-a-definition-and-basic-rules/problem-set-1/",
-                "Derive a trigonometric limit by relating it to the derivative of cosine",
+                "Derive a trigonometric limit by relating it to the derivative of "
+                "cosine",
             ),
         ],
         "recommended": [
@@ -727,14 +750,16 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "The function sinc as a retrieval check",
                 "calc1-mit-18-01sc-fall-2010",
                 f"{MIT_18_01SC}/resources/mit18_01scf10_ex08prb/",
-                "Attempt the sinc problem, then check your sketch against the official solution linked from Session 8",
+                "Attempt the sinc problem, then check your sketch against the official "
+                "solution linked from Session 8",
             ),
             recommended(
                 "calc1-w04-rec-continuity-video",
                 "Continuity and discontinuity types",
                 "calc1-organic-chemistry-tutor",
                 "https://www.youtube.com/watch?v=joewRl1CTL8",
-                "Classify point, jump, and infinite discontinuities with worked piecewise and absolute value examples",
+                "Classify point, jump, and infinite discontinuities with worked "
+                "piecewise and absolute value examples",
             ),
         ],
     },
@@ -746,7 +771,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "calc1-openstax-calculus-volume-1",
                 "Section 4.6",
                 f"{OPENSTAX}/4-6-limits-at-infinity-and-asymptotes",
-                "Analyze end behavior and identify horizontal, vertical, and oblique asymptotes",
+                "Analyze end behavior and identify horizontal, vertical, and oblique "
+                "asymptotes",
             ),
             reading(
                 "calc1-w05-read-rational-graphs",
@@ -756,7 +782,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 f"{MIT_18_01SC}/pages/unit-2-applications-of-differentiation/"
                 "part-a-approximation-and-curve-sketching/"
                 "session-27-sketching-graphs-i-polynomials-and-rational-functions/",
-                "Use intercepts, sign charts, and vertical asymptotes to organize a rational graph",
+                "Use intercepts, sign charts, and vertical asymptotes to organize a "
+                "rational graph",
             ),
         ],
         "exercises": [
@@ -766,7 +793,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "calc1-openstax-calculus-volume-1",
                 "Section 4.6, Exercises 251-293",
                 f"{OPENSTAX}/4-6-limits-at-infinity-and-asymptotes",
-                "Evaluate limits at infinity and construct or identify vertical and horizontal asymptotes",
+                "Evaluate limits at infinity and construct or identify vertical and "
+                "horizontal asymptotes",
                 kind="textbook",
             ),
             exercise(
@@ -776,7 +804,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "Section 2B, exercises 2a, 2e, 2h, 4, 6a, 6b, 7a, and 7b",
                 f"{MIT_18_01SC}/pages/unit-2-applications-of-differentiation/"
                 "part-a-approximation-and-curve-sketching/problem-set-3/",
-                "Sketch curves from derivative signs, find inflection points, and connect derivatives to extrema and monotonicity",
+                "Sketch curves from derivative signs, find inflection points, and "
+                "connect derivatives to extrema and monotonicity",
             ),
         ],
         "recommended": [
@@ -785,14 +814,16 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "Lecture 10: Curve Sketching",
                 "calc1-mit-18-01-fall-2006",
                 f"{MIT_18_01}/resources/lecture-10-curve-sketching/",
-                "Watch a complete graph analysis to connect asymptotes with derivative sign information",
+                "Watch a complete graph analysis to connect asymptotes with derivative "
+                "sign information",
             ),
             recommended(
                 "calc1-w05-rec-infinite-limits-notes",
                 "Infinite limits and vertical asymptotes notes",
                 "calc1-pauls-online-math-notes",
                 "https://tutorial.math.lamar.edu/Classes/CalcI/InfiniteLimits.aspx",
-                "Connect one-sided infinite limits to vertical asymptotes and practice evaluating them algebraically",
+                "Connect one-sided infinite limits to vertical asymptotes and practice "
+                "evaluating them algebraically",
             ),
         ],
     },
@@ -804,7 +835,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "calc1-openstax-calculus-volume-1",
                 "Section 3.1",
                 f"{OPENSTAX}/3-1-defining-the-derivative",
-                "Move from average rate of change to the derivative as a limit and tangent-line slope",
+                "Move from average rate of change to the derivative as a limit and "
+                "tangent-line slope",
             ),
             reading(
                 "calc1-w06-read-differentiation-rules",
@@ -822,17 +854,20 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "calc1-openstax-calculus-volume-1",
                 "Section 3.1, Exercises",
                 f"{OPENSTAX}/3-1-defining-the-derivative",
-                "Compute derivatives from first principles and interpret tangent-line behavior",
+                "Compute derivatives from first principles and interpret tangent-line "
+                "behavior",
                 kind="textbook",
             ),
             exercise(
                 "calc1-w06-ex-mit-derivative-rules",
                 "MIT slope and differentiation practice",
                 "calc1-mit-18-01sc-fall-2010",
-                "Sections 1C and 1E, exercises 1C-1a, 1C-3a, 1C-3b, 1E-1a, 1E-1c, 1E-3, and 1E-4b",
+                "Sections 1C and 1E, exercises 1C-1a, 1C-3a, 1C-3b, 1E-1a, 1E-1c, "
+                "1E-3, and 1E-4b",
                 f"{MIT_18_01SC}/pages/1.-differentiation/"
                 "part-a-definition-and-basic-rules/problem-set-1/",
-                "Combine difference-quotient computations with polynomial derivatives and differentiability conditions",
+                "Combine difference-quotient computations with polynomial derivatives "
+                "and differentiability conditions",
             ),
         ],
         "recommended": [
@@ -841,14 +876,16 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "Lecture 3: Derivatives",
                 "calc1-mit-18-01-fall-2006",
                 f"{MIT_18_01}/resources/lecture-3-derivatives/",
-                "See secant lines become tangent lines and connect the limit definition to the power rule",
+                "See secant lines become tangent lines and connect the limit "
+                "definition to the power rule",
             ),
             recommended(
                 "calc1-w06-rec-derivative-paradox-video",
                 "The derivative as an instantaneous rate",
                 "calc1-3blue1brown",
                 "https://www.youtube.com/watch?v=9vKqVkMQHKk",
-                "Resolve the velocity paradox visually and connect the limit definition to tangent lines",
+                "Resolve the velocity paradox visually and connect the limit "
+                "definition to tangent lines",
             ),
         ],
     },
@@ -860,7 +897,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "calc1-openstax-calculus-volume-1",
                 "Section 3.6",
                 f"{OPENSTAX}/3-6-the-chain-rule",
-                "Differentiate nested functions and combine the chain rule with product and quotient rules",
+                "Differentiate nested functions and combine the chain rule with "
+                "product and quotient rules",
             ),
             reading(
                 "calc1-w07-read-inverse-derivatives",
@@ -868,7 +906,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "calc1-openstax-calculus-volume-1",
                 "Section 3.7",
                 f"{OPENSTAX}/3-7-derivatives-of-inverse-functions",
-                "Differentiate inverse trigonometric functions and use the reciprocal derivative relationship",
+                "Differentiate inverse trigonometric functions and use the reciprocal "
+                "derivative relationship",
             ),
             reading(
                 "calc1-w07-read-implicit-differentiation",
@@ -876,7 +915,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "calc1-openstax-calculus-volume-1",
                 "Section 3.8",
                 f"{OPENSTAX}/3-8-implicit-differentiation",
-                "Find tangent slopes for curves defined by equations rather than explicit functions",
+                "Find tangent slopes for curves defined by equations rather than "
+                "explicit functions",
             ),
             reading(
                 "calc1-w07-read-exponential-log-derivatives",
@@ -884,7 +924,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "calc1-openstax-calculus-volume-1",
                 "Section 3.9",
                 f"{OPENSTAX}/3-9-derivatives-of-exponential-and-logarithmic-functions",
-                "Apply logarithmic differentiation and derivative rules for general bases",
+                "Apply logarithmic differentiation and derivative rules for general "
+                "bases",
             ),
             reading(
                 "calc1-w08-read-related-rates",
@@ -892,7 +933,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "calc1-openstax-calculus-volume-1",
                 "Section 4.1",
                 f"{OPENSTAX}/4-1-related-rates",
-                "Model changing quantities with implicit equations and differentiate with respect to time",
+                "Model changing quantities with implicit equations and differentiate "
+                "with respect to time",
             ),
         ],
         "exercises": [
@@ -902,7 +944,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "calc1-openstax-calculus-volume-1",
                 "Section 3.6, Exercises",
                 f"{OPENSTAX}/3-6-the-chain-rule",
-                "Differentiate composite algebraic, trigonometric, exponential, and logarithmic functions",
+                "Differentiate composite algebraic, trigonometric, exponential, and "
+                "logarithmic functions",
                 kind="textbook",
             ),
             exercise(
@@ -918,10 +961,12 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "calc1-w07-ex-mit-advanced-derivatives",
                 "MIT advanced differentiation practice",
                 "calc1-mit-18-01sc-fall-2010",
-                "Sections 1F and 1I, exercises 1F-3, 1F-5, 1F-8a, 1F-8c, 1I-1c, 1I-1d, 1I-1e, 1I-1f, 1I-1m, and 1I-4a",
+                "Sections 1F and 1I, exercises 1F-3, 1F-5, 1F-8a, 1F-8c, 1I-1c, 1I-1d, "
+                "1I-1e, 1I-1f, 1I-1m, and 1I-4a",
                 f"{MIT_18_01SC}/pages/1.-differentiation/"
                 "part-b-implicit-differentiation-and-inverse-functions/problem-set-2/",
-                "Mix chain-rule, implicit, exponential, and logarithmic differentiation in one set",
+                "Mix chain-rule, implicit, exponential, and logarithmic "
+                "differentiation in one set",
             ),
             exercise(
                 "calc1-w08-ex-mit-related-rates",
@@ -930,7 +975,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "Section 2E, exercises 2, 3, 5, and 7",
                 f"{MIT_18_01SC}/pages/unit-2-applications-of-differentiation/"
                 "part-b-optimization-related-rates-and-newtons-method/problem-set-4/",
-                "Differentiate geometric and physical models and interpret the resulting rates",
+                "Differentiate geometric and physical models and interpret the "
+                "resulting rates",
             ),
         ],
         "recommended": [
@@ -941,21 +987,24 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 f"{MIT_18_01SC}/pages/1.-differentiation/"
                 "part-b-implicit-differentiation-and-inverse-functions/"
                 "session-13-implicit-differentiation/",
-                "Watch worked implicit-curve examples to choose dy/dx steps without solving for y",
+                "Watch worked implicit-curve examples to choose dy/dx steps without "
+                "solving for y",
             ),
             recommended(
                 "calc1-w07-rec-chain-rule-visual-video",
                 "Chain rule and product rule, visualized",
                 "calc1-3blue1brown",
                 "https://www.youtube.com/watch?v=YG15m2VwSjA",
-                "See a visual explanation of what the product rule and chain rule mean and why they are true",
+                "See a visual explanation of what the product rule and chain rule mean "
+                "and why they are true",
             ),
             recommended(
                 "calc1-w08-rec-related-rates-video",
                 "Lecture 12: Related Rates",
                 "calc1-mit-18-01-fall-2006",
                 f"{MIT_18_01}/resources/lecture-12-related-rates/",
-                "Watch the full modeling workflow from a geometric relationship to a rate equation",
+                "Watch the full modeling workflow from a geometric relationship to a "
+                "rate equation",
             ),
         ],
     },
@@ -967,7 +1016,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "calc1-openstax-calculus-volume-1",
                 "Section 4.3",
                 f"{OPENSTAX}/4-3-maxima-and-minima",
-                "Locate local and absolute extrema using critical points and endpoint analysis",
+                "Locate local and absolute extrema using critical points and endpoint "
+                "analysis",
             ),
             reading(
                 "calc1-w08-read-optimization",
@@ -975,7 +1025,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "calc1-openstax-calculus-volume-1",
                 "Section 4.7",
                 f"{OPENSTAX}/4-7-applied-optimization-problems",
-                "Build an objective function, impose constraints, and verify the optimal solution in context",
+                "Build an objective function, impose constraints, and verify the "
+                "optimal solution in context",
             ),
         ],
         "exercises": [
@@ -986,7 +1037,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "Section 2C, exercises 1, 2, 4, 10, and 13",
                 f"{MIT_18_01SC}/pages/unit-2-applications-of-differentiation/"
                 "part-b-optimization-related-rates-and-newtons-method/problem-set-4/",
-                "Find extrema on closed intervals and justify classifications with derivative tests",
+                "Find extrema on closed intervals and justify classifications with "
+                "derivative tests",
             ),
             exercise(
                 "calc1-w08-ex-graph-shape",
@@ -994,7 +1046,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "calc1-openstax-calculus-volume-1",
                 "Section 4.5, Exercises",
                 f"{OPENSTAX}/4-5-derivatives-and-the-shape-of-a-graph",
-                "Use first and second derivative tests to identify extrema and inflection points",
+                "Use first and second derivative tests to identify extrema and "
+                "inflection points",
                 kind="textbook",
             ),
         ],
@@ -1006,14 +1059,16 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 f"{MIT_18_01SC}/pages/unit-2-applications-of-differentiation/"
                 "part-b-optimization-related-rates-and-newtons-method/"
                 "session-29-optimization-problems/",
-                "Practice identifying the objective, constraint, and feasible domain before differentiating",
+                "Practice identifying the objective, constraint, and feasible domain "
+                "before differentiating",
             ),
             recommended(
                 "calc1-w08-rec-optimization-notes",
                 "Optimization worked examples",
                 "calc1-pauls-online-math-notes",
                 "https://tutorial.math.lamar.edu/Classes/CalcI/Optimization.aspx",
-                "Follow full optimization solutions that set up the objective, apply derivative tests, and justify the answer",
+                "Follow full optimization solutions that set up the objective, apply "
+                "derivative tests, and justify the answer",
             ),
         ],
     },
@@ -1025,7 +1080,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "calc1-openstax-calculus-volume-1",
                 "Section 4.10",
                 f"{OPENSTAX}/4-10-antiderivatives",
-                "Reverse differentiation rules and account for the arbitrary constant in every antiderivative",
+                "Reverse differentiation rules and account for the arbitrary constant "
+                "in every antiderivative",
             ),
             reading(
                 "calc1-w09-read-integration-formulas",
@@ -1033,7 +1089,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "calc1-openstax-calculus-volume-1",
                 "Section 5.4",
                 f"{OPENSTAX}/5-4-integration-formulas-and-the-net-change-theorem",
-                "Organize standard antiderivatives and connect rates of change to accumulated change",
+                "Organize standard antiderivatives and connect rates of change to "
+                "accumulated change",
             ),
         ],
         "exercises": [
@@ -1050,11 +1107,13 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "calc1-w09-ex-mit-indefinite",
                 "MIT indefinite integration practice",
                 "calc1-mit-18-01sc-fall-2010",
-                "Section 3A, exercises 1d, 1e, 2a, 2c, 2e, 2g, 2i, 2k, 3a, 3c, 3e, and 3g",
+                "Section 3A, exercises 1d, 1e, 2a, 2c, 2e, 2g, 2i, 2k, 3a, 3c, 3e, and "
+                "3g",
                 f"{MIT_18_01SC}/pages/unit-2-applications-of-differentiation/"
                 "part-c-mean-value-theorem-antiderivatives-and-differential-equations/"
                 "problem-set-5/",
-                "Compute differentials and integrate elementary algebraic and trigonometric functions",
+                "Compute differentials and integrate elementary algebraic and "
+                "trigonometric functions",
             ),
         ],
         "recommended": [
@@ -1063,14 +1122,16 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "Lecture 15: Antiderivatives",
                 "calc1-mit-18-01-fall-2006",
                 f"{MIT_18_01}/resources/lecture-15-antiderivatives/",
-                "Practice reversing derivative rules and checking each antiderivative by differentiation",
+                "Practice reversing derivative rules and checking each antiderivative "
+                "by differentiation",
             ),
             recommended(
                 "calc1-w09-rec-indefinite-notes",
                 "Indefinite integrals notes",
                 "calc1-pauls-online-math-notes",
                 "https://tutorial.math.lamar.edu/Classes/CalcI/IndefiniteIntegrals.aspx",
-                "Review the indefinite integral definitions and properties with antiderivative examples checked by differentiation",
+                "Review the indefinite integral definitions and properties with "
+                "antiderivative examples checked by differentiation",
             ),
         ],
     },
@@ -1082,7 +1143,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "calc1-openstax-calculus-volume-1",
                 "Section 5.5",
                 f"{OPENSTAX}/5-5-substitution",
-                "Recognize chain-rule patterns and change variables for indefinite and definite integrals",
+                "Recognize chain-rule patterns and change variables for indefinite and "
+                "definite integrals",
             ),
             reading(
                 "calc1-w10-read-trig-powers",
@@ -1092,7 +1154,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 f"{MIT_18_01SC}/pages/unit-4-techniques-of-integration/"
                 "part-a-trigonometric-powers-trigonometric-substitution-and-completing-the-square/"
                 "session-68-integral-of-sin-n-x-cos-m-x-odd-exponents/",
-                "Choose a substitution by inspecting the parity of sine and cosine powers",
+                "Choose a substitution by inspecting the parity of sine and cosine "
+                "powers",
             ),
             reading(
                 "calc1-w10-read-parts",
@@ -1102,7 +1165,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 f"{MIT_18_01SC}/pages/unit-4-techniques-of-integration/"
                 "part-b-partial-fractions-integration-by-parts-arc-length-and-surface-area/"
                 "session-76-integration-by-parts/",
-                "Select u and dv strategically and recognize when repeated parts or reduction formulas help",
+                "Select u and dv strategically and recognize when repeated parts or "
+                "reduction formulas help",
             ),
         ],
         "exercises": [
@@ -1112,18 +1176,21 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "calc1-openstax-calculus-volume-1",
                 "Section 5.5, Exercises 261-287",
                 f"{OPENSTAX}/5-5-substitution",
-                "Choose and execute substitutions for algebraic and trigonometric integrands",
+                "Choose and execute substitutions for algebraic and trigonometric "
+                "integrands",
                 kind="textbook",
             ),
             exercise(
                 "calc1-w10-ex-mit-trig-substitution",
                 "MIT substitution and trigonometric integrals",
                 "calc1-mit-18-01sc-fall-2010",
-                "Sections 5B and 5C, exercises 5B-9, 5B-11, 5B-13, 5B-16, 5C-5, 5C-7, 5C-9, and 5C-11",
+                "Sections 5B and 5C, exercises 5B-9, 5B-11, 5B-13, 5B-16, 5C-5, 5C-7, "
+                "5C-9, and 5C-11",
                 f"{MIT_18_01SC}/pages/unit-4-techniques-of-integration/"
                 "part-a-trigonometric-powers-trigonometric-substitution-and-completing-the-square/"
                 "problem-set-9/",
-                "Combine direct substitution with parity and power-reduction strategies",
+                "Combine direct substitution with parity and power-reduction "
+                "strategies",
             ),
             exercise(
                 "calc1-w10-ex-mit-parts",
@@ -1133,7 +1200,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 f"{MIT_18_01SC}/pages/unit-4-techniques-of-integration/"
                 "part-b-partial-fractions-integration-by-parts-arc-length-and-surface-area/"
                 "problem-set-10/",
-                "Apply parts to logarithmic, exponential, and inverse trigonometric integrands and derive a reduction formula",
+                "Apply parts to logarithmic, exponential, and inverse trigonometric "
+                "integrands and derive a reduction formula",
             ),
         ],
         "recommended": [
@@ -1142,21 +1210,24 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "Lecture 27: Trig Integrals",
                 "calc1-mit-18-01-fall-2006",
                 f"{MIT_18_01}/resources/lecture-27-trig-integrals/",
-                "Compare parity and power-reduction strategies before committing to a substitution",
+                "Compare parity and power-reduction strategies before committing to a "
+                "substitution",
             ),
             recommended(
                 "calc1-w10-rec-substitution-notes",
                 "Substitution rule notes",
                 "calc1-pauls-online-math-notes",
                 "https://tutorial.math.lamar.edu/Classes/CalcI/SubstitutionRuleIndefinite.aspx",
-                "Practice choosing u, rewriting the differential, and checking an indefinite integral by differentiating the result",
+                "Practice choosing u, rewriting the differential, and checking an "
+                "indefinite integral by differentiating the result",
             ),
             recommended(
                 "calc1-w10-rec-parts-examples-video",
                 "Integration by parts worked examples",
                 "calc1-blackpenredpen",
                 "https://www.youtube.com/watch?v=8tBykI6Ndj0",
-                "Derive the parts formula and follow two complete examples, one with a polynomial times sine and one with a logarithm",
+                "Derive the parts formula and follow two complete examples, one with a "
+                "polynomial times sine and one with a logarithm",
             ),
         ],
     },
@@ -1170,7 +1241,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 f"{MIT_18_01SC}/pages/unit-4-techniques-of-integration/"
                 "part-a-trigonometric-powers-trigonometric-substitution-and-completing-the-square/"
                 "session-72-trig-substitution/",
-                "Match radical forms to sine, tangent, or secant substitutions and simplify the resulting integral",
+                "Match radical forms to sine, tangent, or secant substitutions and "
+                "simplify the resulting integral",
             ),
             reading(
                 "calc1-w11-read-partial-fractions",
@@ -1180,7 +1252,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 f"{MIT_18_01SC}/pages/unit-4-techniques-of-integration/"
                 "part-b-partial-fractions-integration-by-parts-arc-length-and-surface-area/"
                 "session-74-integration-by-partial-fractions/",
-                "Decompose proper rational functions into linear and irreducible quadratic factors",
+                "Decompose proper rational functions into linear and irreducible "
+                "quadratic factors",
             ),
         ],
         "exercises": [
@@ -1192,7 +1265,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 f"{MIT_18_01SC}/pages/unit-4-techniques-of-integration/"
                 "part-a-trigonometric-powers-trigonometric-substitution-and-completing-the-square/"
                 "problem-set-9/",
-                "Select trigonometric substitutions and rewrite limits when the integrals are definite",
+                "Select trigonometric substitutions and rewrite limits when the "
+                "integrals are definite",
             ),
             exercise(
                 "calc1-w11-ex-mit-partial-fractions",
@@ -1202,7 +1276,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 f"{MIT_18_01SC}/pages/unit-4-techniques-of-integration/"
                 "part-b-partial-fractions-integration-by-parts-arc-length-and-surface-area/"
                 "problem-set-10/",
-                "Use polynomial division, factor matching, and completing the square before integration",
+                "Use polynomial division, factor matching, and completing the square "
+                "before integration",
             ),
         ],
         "recommended": [
@@ -1211,14 +1286,16 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "Lecture 29: Partial Fractions",
                 "calc1-mit-18-01-fall-2006",
                 f"{MIT_18_01}/resources/lecture-29-partial-fractions/",
-                "See how factoring and coefficient matching turn a rational integrand into simpler terms",
+                "See how factoring and coefficient matching turn a rational integrand "
+                "into simpler terms",
             ),
             recommended(
                 "calc1-w11-rec-trig-substitution-notes",
                 "Trig substitution notes",
                 "calc1-pauls-online-math-notes",
                 "https://tutorial.math.lamar.edu/Classes/CalcII/TrigSubstitutions.aspx",
-                "Match radical forms to sine, tangent, or secant substitutions and review the reference triangle for back-substitution",
+                "Match radical forms to sine, tangent, or secant substitutions and "
+                "review the reference triangle for back-substitution",
             ),
         ],
     },
@@ -1230,7 +1307,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "calc1-openstax-calculus-volume-1",
                 "Section 5.1",
                 f"{OPENSTAX}/5-1-approximating-areas",
-                "Approximate signed area with left, right, midpoint, and other Riemann sums",
+                "Approximate signed area with left, right, midpoint, and other Riemann "
+                "sums",
             ),
             reading(
                 "calc1-w12-read-definite-integral",
@@ -1238,7 +1316,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "calc1-openstax-calculus-volume-1",
                 "Section 5.2",
                 f"{OPENSTAX}/5-2-the-definite-integral",
-                "Define the definite integral as a limit of sums and apply its geometric properties",
+                "Define the definite integral as a limit of sums and apply its "
+                "geometric properties",
             ),
             reading(
                 "calc1-w12-read-fundamental-theorem",
@@ -1246,7 +1325,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "calc1-openstax-calculus-volume-1",
                 "Section 5.3",
                 f"{OPENSTAX}/5-3-the-fundamental-theorem-of-calculus",
-                "Connect accumulation functions with antiderivatives and evaluate definite integrals",
+                "Connect accumulation functions with antiderivatives and evaluate "
+                "definite integrals",
             ),
         ],
         "exercises": [
@@ -1256,7 +1336,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "calc1-openstax-calculus-volume-1",
                 "Section 5.2, Exercises",
                 f"{OPENSTAX}/5-2-the-definite-integral",
-                "Compute signed area and apply properties of the definite integral such as additivity",
+                "Compute signed area and apply properties of the definite integral "
+                "such as additivity",
                 kind="textbook",
             ),
             exercise(
@@ -1267,7 +1348,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 f"{MIT_18_01SC}/pages/unit-3-the-definite-integral-and-its-applications/"
                 "part-a-definition-of-the-definite-integral-and-first-fundamental-theorem/"
                 "problem-set-6/",
-                "Write sums in sigma notation and connect Riemann sums to definite integrals",
+                "Write sums in sigma notation and connect Riemann sums to definite "
+                "integrals",
             ),
             exercise(
                 "calc1-w12-ex-mit-ftc",
@@ -1277,7 +1359,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 f"{MIT_18_01SC}/pages/unit-3-the-definite-integral-and-its-applications/"
                 "part-a-definition-of-the-definite-integral-and-first-fundamental-theorem/"
                 "problem-set-6/",
-                "Evaluate definite integrals and areas with antiderivatives using the fundamental theorem",
+                "Evaluate definite integrals and areas with antiderivatives using the "
+                "fundamental theorem",
             ),
         ],
         "recommended": [
@@ -1293,7 +1376,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "Integration and the fundamental theorem, visually",
                 "calc1-3blue1brown",
                 "https://www.youtube.com/watch?v=rfG8ce4nNh0",
-                "See how areas under graphs connect to the fundamental theorem and why integration reverses differentiation",
+                "See how areas under graphs connect to the fundamental theorem and why "
+                "integration reverses differentiation",
             ),
         ],
     },
@@ -1305,7 +1389,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "calc1-openstax-calculus-volume-1",
                 "Section 5.2, Average Value of a Function",
                 f"{OPENSTAX}/5-2-the-definite-integral",
-                "Interpret the average value as total signed area divided by interval length",
+                "Interpret the average value as total signed area divided by interval "
+                "length",
             ),
             reading(
                 "calc1-w13-read-improper-integrals",
@@ -1314,7 +1399,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "Session 91, video excerpts 1-4",
                 f"{MIT_18_01SC}/pages/unit-5-exploring-the-infinite/"
                 "part-a-lhospitals-rule-and-improper-integrals/session-91-improper-integrals/",
-                "Set convergence tests for infinite intervals, illustrated with exponential and 1/x integrands",
+                "Set convergence tests for infinite intervals, illustrated with "
+                "exponential and 1/x integrands",
             ),
             reading(
                 "calc1-w13-read-integral-comparison",
@@ -1323,7 +1409,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "Session 92",
                 f"{MIT_18_01SC}/pages/unit-5-exploring-the-infinite/"
                 "part-a-lhospitals-rule-and-improper-integrals/session-92-integral-comparison/",
-                "Use direct and limit comparison to decide convergence without evaluating the integral",
+                "Use direct and limit comparison to decide convergence without "
+                "evaluating the integral",
             ),
         ],
         "exercises": [
@@ -1334,7 +1421,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "Section 4D, exercises 2, 3, and 5",
                 f"{MIT_18_01SC}/pages/unit-3-the-definite-integral-and-its-applications/"
                 "part-c-average-value-probability-and-numerical-integration/problem-set-8/",
-                "Compute average values, interpret average velocity, and recover a function from its average value",
+                "Compute average values, interpret average velocity, and recover a "
+                "function from its average value",
             ),
             exercise(
                 "calc1-w13-ex-mit-improper",
@@ -1342,7 +1430,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "calc1-mit-18-01-fall-2006",
                 "Problem Set 8B, Part II, problems 1b-1d (1e optional)",
                 f"{MIT_18_01}/ps8b.pdf",
-                "Use limit comparison and integration by parts to establish convergence and evaluate a family of improper integrals",
+                "Use limit comparison and integration by parts to establish "
+                "convergence and evaluate a family of improper integrals",
             ),
         ],
         "recommended": [
@@ -1353,21 +1442,24 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 f"{MIT_18_01SC}/pages/unit-3-the-definite-integral-and-its-applications/"
                 "part-c-average-value-probability-and-numerical-integration/"
                 "session-60-integrals-and-averages/",
-                "Interpret average value as a rectangle with the same signed area on the same interval",
+                "Interpret average value as a rectangle with the same signed area on "
+                "the same interval",
             ),
             recommended(
                 "calc1-w13-rec-improper-video",
                 "Lecture 36: Improper Integrals",
                 "calc1-mit-18-01-fall-2006",
                 f"{MIT_18_01}/resources/lecture-36-improper-integrals/",
-                "Watch convergence tests applied to infinite intervals and singularities",
+                "Watch convergence tests applied to infinite intervals and "
+                "singularities",
             ),
             recommended(
                 "calc1-w13-rec-improper-notes",
                 "Improper integrals notes",
                 "calc1-pauls-online-math-notes",
                 "https://tutorial.math.lamar.edu/Classes/CalcII/ImproperIntegrals.aspx",
-                "Work through infinite-interval and discontinuous-integrand cases with 1/x^p convergence and comparison guidance",
+                "Work through infinite-interval and discontinuous-integrand cases with "
+                "1/x^p convergence and comparison guidance",
             ),
         ],
     },
@@ -1379,7 +1471,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "calc1-openstax-calculus-volume-1",
                 "Section 6.1",
                 f"{OPENSTAX}/6-1-areas-between-curves",
-                "Set up integrals for regions bounded by curves in x or y and account for changing boundaries",
+                "Set up integrals for regions bounded by curves in x or y and account "
+                "for changing boundaries",
             ),
             reading(
                 "calc1-w14-read-volumes-slicing",
@@ -1395,7 +1488,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "calc1-openstax-calculus-volume-1",
                 "Section 6.3",
                 f"{OPENSTAX}/6-3-volumes-of-revolution-cylindrical-shells",
-                "Choose shells when they simplify the integral and compare them with slicing methods",
+                "Choose shells when they simplify the integral and compare them with "
+                "slicing methods",
             ),
         ],
         "exercises": [
@@ -1405,7 +1499,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "calc1-openstax-calculus-volume-1",
                 "Section 6.1, Exercises",
                 f"{OPENSTAX}/6-1-areas-between-curves",
-                "Find bounded areas and decide when the region must be split at intersection points",
+                "Find bounded areas and decide when the region must be split at "
+                "intersection points",
                 kind="textbook",
             ),
             exercise(
@@ -1424,7 +1519,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "Section 4C, exercises 2 and 3",
                 f"{MIT_18_01SC}/pages/unit-3-the-definite-integral-and-its-applications/"
                 "part-b-second-fundamental-theorem-areas-volumes/problem-set-7/",
-                "Set up shell integrals around the y-axis and compare them with disks and washers",
+                "Set up shell integrals around the y-axis and compare them with disks "
+                "and washers",
             ),
         ],
         "recommended": [
@@ -1433,14 +1529,16 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "Lecture 22: Volumes",
                 "calc1-mit-18-01-fall-2006",
                 f"{MIT_18_01}/resources/lecture-22-volumes/",
-                "Visualize disks, washers, and shells before choosing an integration variable",
+                "Visualize disks, washers, and shells before choosing an integration "
+                "variable",
             ),
             recommended(
                 "calc1-w14-rec-disc-method-video",
                 "Volume of revolution, disc method",
                 "calc1-blackpenredpen",
                 "https://www.youtube.com/watch?v=BeVQKkUJCVg",
-                "Watch a complete disc-method setup and evaluation for a solid of revolution",
+                "Watch a complete disc-method setup and evaluation for a solid of "
+                "revolution",
             ),
         ],
     },
@@ -1452,7 +1550,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "calc1-openstax-calculus-volume-1",
                 "Section 6.4",
                 f"{OPENSTAX}/6-4-arc-length-of-a-curve-and-surface-area",
-                "Derive and apply arc-length and surface-area integrals for smooth curves",
+                "Derive and apply arc-length and surface-area integrals for smooth "
+                "curves",
             ),
             reading(
                 "calc1-w15-read-mit-arc-length",
@@ -1472,7 +1571,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 f"{MIT_18_01SC}/pages/unit-4-techniques-of-integration/"
                 "part-b-partial-fractions-integration-by-parts-arc-length-and-surface-area/"
                 "session-79-surface-area/",
-                "Rotate curve elements to derive the surface-area formula and compare axes of revolution",
+                "Rotate curve elements to derive the surface-area formula and compare "
+                "axes of revolution",
             ),
         ],
         "exercises": [
@@ -1500,7 +1600,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "calc1-mit-18-01-fall-2006",
                 "Problem Set 8B, Part II, problem 2b",
                 f"{MIT_18_01}/ps8b.pdf",
-                "Derive a surface-area formula and check the empty, hemisphere, and full-sphere cases",
+                "Derive a surface-area formula and check the empty, hemisphere, and "
+                "full-sphere cases",
             ),
         ],
         "recommended": [
@@ -1509,14 +1610,16 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "Lecture 31: Parametric Equations",
                 "calc1-mit-18-01-fall-2006",
                 f"{MIT_18_01}/resources/lecture-31-parametric-equations/",
-                "Watch the parametric perspective to understand the arc-length integrand before rotating a curve",
+                "Watch the parametric perspective to understand the arc-length "
+                "integrand before rotating a curve",
             ),
             recommended(
                 "calc1-w15-rec-arc-length-surface-video",
                 "Arc length and surface area examples",
                 "calc1-blackpenredpen",
                 "https://www.youtube.com/watch?v=hM6Zq4f68yU",
-                "Follow worked arc length and surface area integrals for rotation about both axes",
+                "Follow worked arc length and surface area integrals for rotation "
+                "about both axes",
             ),
         ],
     },

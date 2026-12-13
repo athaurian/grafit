@@ -19,6 +19,7 @@ lint: lint-python lint-web format-check
 lint-python:
 	uv run ruff check .
 	uv run ruff format --check .
+	uv run mypy src/grafit_engine src/grafit_server
 
 lint-web:
 	cd web && bun run lint

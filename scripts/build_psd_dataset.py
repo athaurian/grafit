@@ -580,7 +580,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "Assignments, Sample Solution to Assignment 1, Problem 1",
                 f"{MIT_S096}/pages/assignments/"
                 "sample-solution-to-assignment-1-problem-1/",
-                "Compare bit extraction and special-value handling after attempting the task",
+                "Compare bit extraction and special-value handling after attempting "
+                "the task",
             ),
             recommended(
                 "psd-w02-rec-float-myths",
@@ -588,7 +589,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "psd-mit-18-335j-s19",
                 "Lecture 2 further reading, full handout",
                 FLOAT_MYTHS_PDF,
-                "Extend the representation material with rounding, precision, and accuracy myths",
+                "Extend the representation material with rounding, precision, and "
+                "accuracy myths",
             ),
             recommended(
                 "psd-w02-rec-float-representation",
@@ -596,7 +598,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "psd-neso-academy",
                 "Full video",
                 f"{YOUTUBE}/watch?v=yvdtwKF87Ts",
-                "Walk through normalization and exponent bias in binary floating-point representation",
+                "Walk through normalization and exponent bias in binary floating-point "
+                "representation",
             ),
             recommended(
                 "psd-w02-rec-float-problems",
@@ -652,7 +655,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "psd-mit-6-004-s17",
                 "Chapter 4, topic video 4.2.3",
                 f"{MIT_17}/pages/c4/c4s2/c4s2v3/",
-                "Watch bubble cancellation and DeMorgan transformations in circuit form",
+                "Watch bubble cancellation and DeMorgan transformations in circuit "
+                "form",
             ),
             recommended(
                 "psd-w03-rec-crash-course-boolean",
@@ -660,7 +664,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "psd-crash-course-cs",
                 "Full video",
                 f"{YOUTUBE}/watch?v=gI-qXk7XojA",
-                "Connect Boolean operations to real gate circuits with a visual walkthrough",
+                "Connect Boolean operations to real gate circuits with a visual "
+                "walkthrough",
             ),
             recommended(
                 "psd-w03-rec-boolean-examples",
@@ -763,7 +768,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "psd-mit-6-004-s17",
                 "Combinational Logic Worksheet, Problems 7 and 8",
                 COMBINATIONAL_PDF,
-                "Derive equations, universality, and truth tables for complete circuits",
+                "Derive equations, universality, and truth tables for complete "
+                "circuits",
             ),
             exercise(
                 "psd-w05-ex-rom-decoder",
@@ -781,7 +787,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "psd-logisim-evolution",
                 "README, Getting started and Features sections",
                 LOGISIM,
-                "Follow the first-circuit walkthrough to place inputs, gates, and probes",
+                "Follow the first-circuit walkthrough to place inputs, gates, and "
+                "probes",
             ),
             recommended(
                 "psd-w05-rec-encoder-decoder-intro",
@@ -885,7 +892,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "psd-ben-eater",
                 "Full video",
                 f"{YOUTUBE}/watch?v=4qH4unVtJkE",
-                "Compare sign-magnitude, ones' complement, and two's complement representations",
+                "Compare sign-magnitude, ones' complement, and two's complement "
+                "representations",
             ),
         ],
     },
@@ -923,7 +931,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "psd-mit-6-004-s09",
                 "Lab 2, mission statement and design tasks 1, 4, and 5",
                 LAB02_PDF,
-                "Complete the paper gate-level design. Legacy JSim checkoff is optional",
+                "Complete the paper gate-level design. Legacy JSim checkoff is "
+                "optional",
                 kind="lab",
             ),
             exercise(
@@ -940,7 +949,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "psd-mit-6-004-s17",
                 "Basics of Information Worksheet, Problem 2, parts I through K",
                 INFO_PDF,
-                "Compute 8-bit sums, state the signed range, and subtract in two's complement",
+                "Compute 8-bit sums, state the signed range, and subtract in two's "
+                "complement",
             ),
         ],
         "recommended": [
@@ -1014,7 +1024,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "psd-logisim-evolution",
                 "README, Features section",
                 f"{LOGISIM}#features",
-                "Use the chronogram viewer to inspect signal changes in a simulated latch circuit",
+                "Use the chronogram viewer to inspect signal changes in a simulated "
+                "latch circuit",
             ),
             recommended(
                 "psd-w09-rec-sequential-intro",
@@ -1022,7 +1033,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "psd-neso-academy",
                 "Full video",
                 f"{YOUTUBE}/watch?v=AaN72s5WfOM",
-                "Contrast combinational and sequential behavior and see why state needs memory",
+                "Contrast combinational and sequential behavior and see why state "
+                "needs memory",
             ),
             recommended(
                 "psd-w09-rec-d-latch-build",
@@ -1086,7 +1098,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "psd-neso-academy",
                 "Full video",
                 f"{YOUTUBE}/watch?v=NNOSWnTHakY",
-                "Connect state tables, state diagrams, and state equations as one model",
+                "Connect state tables, state diagrams, and state equations as one "
+                "model",
             ),
             recommended(
                 "psd-w10-rec-sequence-detector",
@@ -1124,7 +1137,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "psd-mit-6-004-s17",
                 "Finite State Machines Worksheet, Problem 5, parts A and B",
                 FSM_PDF,
-                "Recover a combination from clues and finish the state and truth tables",
+                "Recover a combination from clues and finish the state and truth "
+                "tables",
             ),
             exercise(
                 "psd-w11-ex-vending-fsm",
@@ -1214,7 +1228,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "psd-logisim-evolution",
                 "Documentation, Limitations section",
                 f"{LOGISIM}/blob/main/docs/docs.md#limitations",
-                "Check the memory element initialization option before simulating a register file",
+                "Check the memory element initialization option before simulating a "
+                "register file",
             ),
             recommended(
                 "psd-w12-rec-register-stage",
@@ -1295,7 +1310,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "psd-logisim-evolution",
                 "README, Features section",
                 f"{LOGISIM}#features",
-                "Use the chronogram feature to observe signal evolution in a clocked circuit",
+                "Use the chronogram feature to observe signal evolution in a clocked "
+                "circuit",
             ),
             recommended(
                 "psd-w13-rec-universal-shift",
@@ -1367,7 +1383,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "psd-mit-6-004-s17",
                 "Chapter 20, topic videos 20.2",
                 f"{MIT_17}/pages/c20/c20s2/",
-                "Survey system-level interfaces, buses, and point-to-point communication",
+                "Survey system-level interfaces, buses, and point-to-point "
+                "communication",
             ),
             recommended(
                 "psd-w14-rec-bus-transfers",
@@ -1432,7 +1449,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "psd-logisim-evolution",
                 "Documentation, Limitations section",
                 f"{LOGISIM}/blob/main/docs/docs.md#limitations",
-                "Check how memory elements initialize at simulation start before testing a RAM array",
+                "Check how memory elements initialize at simulation start before "
+                "testing a RAM array",
             ),
             recommended(
                 "psd-w15-rec-registers-ram",
@@ -1448,7 +1466,8 @@ STUDY_BY_TOPIC: dict[str, dict] = {
                 "psd-neso-academy",
                 "Full video",
                 f"{YOUTUBE}/watch?v=PujjqfUhtNo",
-                "Compare cache, primary memory, and secondary storage by architecture and use",
+                "Compare cache, primary memory, and secondary storage by architecture "
+                "and use",
             ),
         ],
     },

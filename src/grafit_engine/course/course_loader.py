@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from functools import lru_cache
 from pathlib import Path
-from typing import Any
+from typing import Any, overload
 
 import jsonschema
 
@@ -165,7 +165,17 @@ def _optional_string(raw: dict[str, Any], key: str, where: str) -> str | None:
 LANGUAGES = {"en", "id"}
 
 
-def _language(raw: dict[str, Any], where: str, default: str | None) -> str | None:
+@overload
+def _language(raw: dict[str, Any], where: str, default: str) -> str: ...
+
+
+@overload
+def _language(raw: dict[str, Any], where: str, default: None = None) -> str | None: ...
+
+
+def _language(
+    raw: dict[str, Any], where: str, default: str | None = None
+) -> str | None:
     value = raw.get("language", default)
     if value is None:
         return None

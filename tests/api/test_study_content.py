@@ -59,7 +59,8 @@ def test_every_topic_meets_the_published_coverage_baseline(course_id: str) -> No
         for section, minimum in MINIMUM_COUNTS.items():
             count = len(published(study.get(section, [])))
             assert count >= minimum, (
-                f"{node['id']} has {count} published {section}, expected at least {minimum}"
+                f"{node['id']} has {count} published {section}, expected at least "
+                f"{minimum}"
             )
 
 
@@ -114,7 +115,8 @@ def test_study_item_ids_are_globally_unique_and_course_scoped() -> None:
                         f"{item_id} is not scoped to {course_id}"
                     )
                     assert item_id not in seen, (
-                        f"{item_id} is duplicated in {seen.get(item_id)} and {course_id}"
+                        f"{item_id} is duplicated in {seen.get(item_id)} and "
+                        f"{course_id}"
                     )
                     seen[item_id] = course_id
 

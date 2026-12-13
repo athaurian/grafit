@@ -190,7 +190,7 @@ def test_progression_includes_non_adjacent_conceptual_links():
     raw = read_json(DATASET)
     actual = {(edge["from"], edge["to"]) for edge in raw["edges"]}
 
-    assert NON_ADJACENT_CONCEPTUAL_EDGES <= actual
+    assert actual >= NON_ADJACENT_CONCEPTUAL_EDGES
 
 
 def test_every_non_root_topic_has_an_incoming_edge():
