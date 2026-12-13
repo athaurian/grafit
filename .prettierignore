@@ -17,3 +17,6 @@ web/states/
 # Curated data
 data/**/*.json
 
+
+# Agent-facing docs use compact tables
+AGENTS.md
