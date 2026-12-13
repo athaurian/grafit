@@ -6,16 +6,16 @@ These rules apply to every file in this repository. They describe current behavi
 
 Run these from the repository root unless a row says otherwise.
 
-| Task                     | Command                                         |
-| :----------------------- | :---------------------------------------------- |
-| Install both toolchains  | `make install`                                  |
-| Run every check          | `make check`                                    |
-| Apply fixes              | `make format`                                   |
-| Sync Python dependencies | `uv sync`                                       |
-| Run the API with reload  | `uv run uvicorn grafit_server.app:app --reload` |
-| Build the frontend       | `cd web && bun run build`                       |
-| Run the backend tests    | `uv run pytest`                                 |
-| Run the frontend tests   | `cd web && bun test`                            |
+| Task | Command |
+| :--- | :--- |
+| Install both toolchains | `make install` |
+| Run every check | `make check` |
+| Apply fixes | `make format` |
+| Sync Python dependencies | `uv sync` |
+| Run the API with reload | `uv run uvicorn grafit_server.app:app --reload` |
+| Build the frontend | `cd web && bun run build` |
+| Run the backend tests | `uv run pytest` |
+| Run the frontend tests | `cd web && bun test` |
 
 Use `uv run` for every Python command so the locked environment is used. Use `bun` for frontend installs and scripts. Run `make check` before finishing a change. All checks and builds must pass.
 
@@ -64,10 +64,10 @@ Use `uv run` for every Python command so the locked environment is used. Use `bu
 
 `data/courses/course.schema.json` is the single canonical definition of a course JSON file. Update it in the same change as any structural edit to a course file. Validate a course against it before committing a new course.
 
-| File     | Top level keys                               |
-| :------- | :------------------------------------------- |
-| Course   | `schema_version`, `course`, `nodes`, `edges` |
-| Progress | `schema_version`, `courses`                  |
+| File | Top level keys |
+| :--- | :--- |
+| Course | `schema_version`, `course`, `nodes`, `edges` |
+| Progress | `schema_version`, `courses` |
 
 - Node `title` preserves source wording, while `display_title` is the curated sentence-case label used by the API and frontend
 - Node `sub_cpmks` is a nonempty array of curriculum outcome labels
